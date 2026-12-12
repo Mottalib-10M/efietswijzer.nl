@@ -194,8 +194,8 @@
   "exemple": {
     "_regle": "Un seul personnage d'exemple (MASTERFACTORY §9.3).",
     "description": {
-      "nl": "Voorbeeld: een e-bike van € 3.000 met een accu van 500 Wh, 3.000 km per jaar, een bruto jaarloon van € 45.000 en een kind geboren in 2012",
-      "en": "Example: a €3,000 e-bike with a 500 Wh battery, 3,000 km a year, a gross salary of €45,000 and a child born in 2012"
+      "nl": "Voorbeeld: een e-bike van € 3.000 en 3.000 km per jaar",
+      "en": "Example: a €3,000 e-bike ridden 3,000 km a year"
     },
     "valeurs": {
       "prijs": 3000,

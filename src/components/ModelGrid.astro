@@ -3,6 +3,11 @@
 import { MODELLEN, type Categorie } from '../lib/engine/params';
 import { route, type Locale } from '../i18n/routes';
 import { formatMoney, formatNumber } from '../lib/format';
+import { kostenJaar, whPerKm, mediaanWhKm } from '../lib/engine/fiets';
+import { P } from '../lib/engine/params';
+const X = P.exemple.valeurs;
+// Coût par an au même exemple que l'outil de l'accueil (testeurs du 2026-12-12 : « combien par an pour CE vélo ? »).
+const perJaar = (m: (typeof MODELLEN)[number]) => kostenJaar({ prijs: m.prijs, km: X.km, whkm: whPerKm(m) ?? mediaanWhKm(), onderhoud: X.onderhoud, verzekeringMaand: X.verzekering }).totaal;
 interface Props { lang: Locale; titel: string; categorie?: Categorie; max?: number }
 const { lang, titel, categorie, max = 99 } = Astro.props;
 const nl = lang === 'nl';
@@ -18,7 +23,7 @@ const CAT: Record<Categorie, [string, string]> = { stad: ['Stad en toer', 'City 
           <figure class="m-0"><img src={`/fotos/${m.foto.bestand}`} alt={`${m.merk} ${m.model}`} width="900" height="600" loading="lazy" class="aspect-[3/2] h-auto w-full object-cover" /></figure>
           <span class="block px-3 pt-2 text-xs font-semibold uppercase tracking-wide text-accent-700">{CAT[m.categorie][nl ? 0 : 1]}</span>
           <span class="block px-3 text-base font-semibold text-navy-900">{m.merk} {m.model}</span>
-          <span class="block px-3 pb-3 text-sm text-navy-700">{nl ? 'vanaf' : 'from'} {formatMoney(m.prijs, 0, lang)}{m.wh.length > 0 && ` · ${formatNumber(m.wh[m.wh.length - 1], 0, lang)} Wh`}</span>
+          <span class="block px-3 pb-3 text-sm text-navy-700">{nl ? 'vanaf' : 'from'} {formatMoney(m.prijs, 0, lang)}{m.wh.length > 0 && ` · ${formatNumber(m.wh[m.wh.length - 1], 0, lang)} Wh`}<br />{nl ? `± ${formatMoney(perJaar(m), 0, lang)} per jaar bij ${formatNumber(X.km, 0, lang)} km` : `± ${formatMoney(perJaar(m), 0, lang)} a year at ${formatNumber(X.km, 0, lang)} km`}</span>
         </a>
       </article></li>
     ))}

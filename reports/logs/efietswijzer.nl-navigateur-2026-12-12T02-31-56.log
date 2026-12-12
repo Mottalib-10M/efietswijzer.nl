@@ -1,0 +1,23 @@
+
+> efietswijzer.nl@0.1.0 check:navigateur
+> $HOME/Documents/GitHub/_trame/avec-verrou-playwright.sh sh -c 'node scripts/check-layout.mjs . && node scripts/check-url-propre.mjs . && node scripts/check-premier-ecran.mjs . && node scripts/check-nombres.mjs . && node scripts/check-contraste.mjs . && node scripts/check-saisie.mjs . && node scripts/check-rendu.mjs .'
+
+check-layout: 40 pages × 4 largeurs, 0 défaut(s)
+check-url-propre: 40 page(s) du sitemap, 0 défaut(s)
+✗ /en/models/stromer-st5/
+   - ordinateur : premier champ à 462 px (limite 461)
+✗ /en/models/tern-gsd/
+   - ordinateur : premier champ à 462 px (limite 461)
+✗ /en/models/urban-arrow-family/
+   - ordinateur : premier champ à 462 px (limite 461)
+✗ /en/models/vanmoof-s5/
+   - ordinateur : premier champ à 462 px (limite 461)
+✗ /nl/modellen/stromer-st5/
+   - ordinateur : premier champ à 462 px (limite 461)
+✗ /nl/modellen/tern-gsd/
+   - ordinateur : premier champ à 462 px (limite 461)
+✗ /nl/modellen/urban-arrow-family/
+   - ordinateur : premier champ à 462 px (limite 461)
+✗ /nl/modellen/vanmoof-s5/
+   - ordinateur : premier champ à 462 px (limite 461)
+check-premier-ecran : 8 page(s) fautive(s) sur 36 page(s) à simulateur (40 pages lues)

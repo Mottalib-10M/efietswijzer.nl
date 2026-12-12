@@ -1,0 +1,12 @@
+01 / → /nl/
+02 menu ☰ ouvert (rubriques dépliées)
+01 même page, replis ouverts (« 01-accueil-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+03 /nl/fiets-van-de-zaak/ (gestes : taper=#m-bijtelling-prijs=3500 · taper=#m-bijtelling-loon=52000)
+03 même page, replis ouverts (« 03-nl-fiets-van-de-zaak-3500-52000-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+04 /nl/fatbike/ (gestes : taper=#m-fatbike-jaar=2002 · taper=#m-fatbike-kmh=32)
+04 même page, replis ouverts (« 04-nl-fatbike-2002-32-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+05 /nl/ (gestes : taper=#m-kosten-prijs=2800 · taper=#m-kosten-km=2000)
+05 même page, replis ouverts (« 05-nl-2800-2000-replis-… »)

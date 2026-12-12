@@ -1,8 +1,8 @@
 /** Accueil : ce que coûte une e-bike par an et par kilomètre (décote ANWB, courant CBS, accu de réserve). */
 import type { MiniSpec } from '../mini-types';
 import { P, PRIJZEN } from '../engine/params';
-import { kostenJaar, mediaanWhKm, accuReserveJaar } from '../engine/fiets';
-import { T, eur, num, fPrijs, fKm, fVerzekering, fOnderhoud, type L } from './_kit';
+import { kostenJaar, mediaanWhKm } from '../engine/fiets';
+import { T, eur, fPrijs, fKm, fVerzekering, fOnderhoud, type L } from './_kit';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Wat kost een elektrische fiets u per jaar?', 'What does an electric bike cost you a year?'),
   cta: T(l, 'Vergelijk modellen', 'Compare models'),
@@ -12,20 +12,23 @@ export default (l: L): MiniSpec => ({
   inputs: [fPrijs(l), fKm(l), fVerzekering(l), fOnderhoud(l)],
   run: (v) => {
     const k = kostenJaar({ prijs: v.prijs, km: v.km, whkm: mediaanWhKm(), onderhoud: v.onderhoud, verzekeringMaand: v.verz });
+    const zak = k.stroom + k.accu + k.verzekering + k.onderhoud;
     return {
       head: [T(l, 'Kosten per jaar, de eerste drie jaar', 'Cost a year, first three years'), eur(k.totaal, l)],
+      // Testeurs du 2026-12-12 : le waardeverlies n'est pas une dépense de l'année ; on sépare ce qui sort de la poche.
+      alert: T(l, `Hierin zit de aankoopprijs, verdeeld over drie jaar (${eur(k.afschrijving, l)} waardeverlies per jaar). Wat u elk jaar echt betaalt: ${eur(zak, l)}.`, `This includes the purchase price, spread over three years (${eur(k.afschrijving, l)} loss of value a year). What you actually pay each year: ${eur(zak, l)}.`),
       rows: [
-        [T(l, 'Waardeverlies per jaar', 'Loss of value a year'), eur(k.afschrijving, l)],
-        [T(l, 'Verzekering en onderhoud per jaar', 'Insurance and maintenance a year'), eur(k.verzekering + k.onderhoud, l)],
-        [T(l, 'Per kilometer', 'Per kilometre'), k.perKm === null ? T(l, 'geen kilometers ingevuld', 'no kilometres entered') : eur(k.perKm, l, 2)],
+        [T(l, 'Uit eigen zak per jaar: stroom, accu, verzekering, onderhoud', 'Out of pocket a year: electricity, battery, insurance, maintenance'), eur(zak, l)],
+        [T(l, 'Waardeverlies per jaar (de aankoop, verdeeld)', 'Loss of value a year (the purchase, spread)'), eur(k.afschrijving, l)],
+        [T(l, 'Per maand, alles samen', 'A month, everything together'), eur(k.perMaand, l)],
       ],
       details: [
         [T(l, 'Stroom per jaar', 'Electricity a year'), eur(k.stroom, l)],
         [T(l, 'Opzij voor een nieuwe accu, per jaar', 'Set aside for a new battery, a year'), eur(k.accu, l)],
-        [T(l, 'Per maand', 'A month'), eur(k.perMaand, l)],
+        [T(l, 'Verzekering en onderhoud per jaar', 'Insurance and maintenance a year'), eur(k.verzekering + k.onderhoud, l)],
+        [T(l, 'Per kilometer', 'Per kilometre'), k.perKm === null ? T(l, 'geen kilometers ingevuld', 'no kilometres entered') : eur(k.perKm, l, 2)],
       ],
-      alert: T(l, 'Stroom is de kleinste post: het waardeverlies weegt het zwaarst.', 'Electricity is the smallest item: loss of value weighs most.'),
-      note: T(l, `Waardeverlies volgens de ANWB: ${P.kosten.afschrijving_pct.join(', ')}% in jaar 1, 2 en 3. Stroom: ${num(mediaanWhKm(), l, 1)} Wh per km (middelste verbruik van de modellen op deze site) tegen ${eur(PRIJZEN.stroom.per_kwh, l, 2)} per kWh (CBS). Nieuwe accu: ${eur(P.kosten.accu_vervangen_min, l)} tot ${eur(P.kosten.accu_vervangen_max, l)} na ${P.kosten.accu_jaren_min} tot ${P.kosten.accu_jaren_max} jaar (ANWB), dus ${eur(accuReserveJaar(), l)} per jaar. Schatting.`, `Loss of value as the ANWB gives it: ${P.kosten.afschrijving_pct.join(', ')}% in years 1, 2 and 3. Electricity: ${num(mediaanWhKm(), l, 1)} Wh per km (median consumption of the models on this site) at ${eur(PRIJZEN.stroom.per_kwh, l, 2)} per kWh (CBS). New battery: ${eur(P.kosten.accu_vervangen_min, l)} to ${eur(P.kosten.accu_vervangen_max, l)} after ${P.kosten.accu_jaren_min} to ${P.kosten.accu_jaren_max} years (ANWB), so ${eur(accuReserveJaar(), l)} a year. An estimate.`),
+      note: T(l, `Na drie jaar daalt het: dan betaalt u vooral verzekering, onderhoud en de accu. Waardeverlies volgens de ANWB: ${P.kosten.afschrijving_pct.join(', ')}% in jaar 1, 2 en 3. Stroom kost ongeveer ${eur(mediaanWhKm() * 100 / 1000 * PRIJZEN.stroom.per_kwh, l, 2)} per 100 km (CBS-prijs). Nieuwe accu: ${eur(P.kosten.accu_vervangen_min, l)} tot ${eur(P.kosten.accu_vervangen_max, l)} na ${P.kosten.accu_jaren_min} tot ${P.kosten.accu_jaren_max} jaar (ANWB). Schatting.`, `After three years it drops: you then mainly pay insurance, maintenance and the battery. Loss of value as the ANWB gives it: ${P.kosten.afschrijving_pct.join(', ')}% in years 1, 2 and 3. Electricity costs about ${eur(mediaanWhKm() * 100 / 1000 * PRIJZEN.stroom.per_kwh, l, 2)} per 100 km (CBS price). New battery: ${eur(P.kosten.accu_vervangen_min, l)} to ${eur(P.kosten.accu_vervangen_max, l)} after ${P.kosten.accu_jaren_min} to ${P.kosten.accu_jaren_max} years (ANWB). An estimate.`),
     };
   },
 });

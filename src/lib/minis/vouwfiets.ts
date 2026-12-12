@@ -2,7 +2,7 @@
 import type { MiniSpec } from '../mini-types';
 import { P } from '../engine/params';
 import { vouwGratis } from '../engine/fiets';
-import { T, X, eur, num, type L } from './_kit';
+import { T, datum, X, eur, num, type L } from './_kit';
 const G = P.trein.vouw_max_cm;
 export default (l: L): MiniSpec => ({
   title: T(l, 'Mag uw vouwfiets gratis mee in de trein?', 'Can your folding bike ride the train for free?'),
@@ -21,7 +21,7 @@ export default (l: L): MiniSpec => ({
       head: [T(l, 'Grens van NS, gevouwen', 'NS limit, folded'), `${G.map((x) => num(x, l)).join(' × ')} cm`],
       rows: gratis ? [[T(l, 'Fietskaart per jaar', 'Bike tickets a year'), eur(0, l)]] : [[T(l, `Fietskaarten per jaar bij ${num(v.ritten, l)} ritten per week`, `Bike tickets a year at ${num(v.ritten, l)} trips a week`), eur(jaar, l)], [T(l, 'Eén Fietskaart Dal', 'One off-peak bike ticket'), eur(P.trein.fietskaart_dal, l, 2)]],
       details: gratis ? undefined : [[T(l, 'Fiets mee op werkdagen', 'Bike allowed on weekdays'), T(l, `voor 6.30, van ${P.trein.dal_ochtend} tot ${P.trein.dal_middag} en na ${P.trein.dal_avond}`, `before 6.30, ${P.trein.dal_ochtend} to ${P.trein.dal_middag} and after ${P.trein.dal_avond}`)]],
-      note: T(l, `NS-regel gelezen op ${P.retrieved_at}: een volledig ingeklapte vouwfiets kleiner dan ${G.join(' × ')} cm mag gratis mee. Jaarbedrag: ${num(46, l)} werkweken.`, `NS rule read on ${P.retrieved_at}: a fully folded bike smaller than ${G.join(' × ')} cm travels free. Yearly amount: ${num(46, l)} working weeks.`),
+      note: T(l, `NS-regel gelezen op ${datum(P.retrieved_at, l)}: een volledig ingeklapte vouwfiets kleiner dan ${G.join(' × ')} cm mag gratis mee. Jaarbedrag: ${num(46, l)} werkweken.`, `NS rule read on ${datum(P.retrieved_at, l)}: a fully folded bike smaller than ${G.join(' × ')} cm travels free. Yearly amount: ${num(46, l)} working weeks.`),
     };
   },
 });
