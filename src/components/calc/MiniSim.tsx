@@ -209,6 +209,7 @@ function Lignes({ rows, fort }: { rows: Array<[string, string]>; fort?: boolean 
 }
 
 /** Valeur d'un champ telle que le lecteur la lit : libellé de l'option choisie, ou nombre et unité (langue de la page). */
+const symboleDevant = (lang?: string) => { try { return new Intl.NumberFormat(localeDe(lang), { style: 'currency', currency: 'EUR' }).formatToParts(1)[0]?.type === 'currency'; } catch { return false; } };
 export function valeurAffichee(i: MiniInput, x: number, lang?: string): string {
   if (i.options) return i.options.find((o) => o.value === String(x))?.label ?? String(x);
   const n = groupeDe(i) ? formatNumber(x, Number.isInteger(x) ? 0 : (i.decimals ?? 0), lang) : nombreBrut(x, lang);
@@ -219,5 +220,8 @@ export function valeurAffichee(i: MiniInput, x: number, lang?: string): string {
     if (/^(?:[A-Z]{1,2})?[$£€¥₹]$|^R$/.test(i.unit)) return `${i.unit}${n}`;
     if (i.unit === '%') return `${n}%`;
   }
+  // 2026-12-12 (efietswijzer.nl) : une devise suit la place que lui donne la langue (« € 10 » en néerlandais, comme
+  // formatMoney), sinon le repli affichait « 10 € » à côté d'un résultat « € 810 ».
+  if (/^(?:[A-Z]{1,2})?[$£€¥₹]$/.test(i.unit) && symboleDevant(lang)) return `${i.unit}\u00a0${n}`;
   return `${n}\u00a0${i.unit}`;
 }

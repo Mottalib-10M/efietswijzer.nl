@@ -30,9 +30,10 @@ type Src = { url: string; label: Record<string, string>; published?: string; ret
 const tag = LANG_TAGS[lang] ?? lang;
 const jour = (d: string) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? displayDate(d, tag) : d);
 const [motPub, motLu, sansDate] = L.sourcesDates;
-const quand = (s: Src) => `${s.published ? `${motPub} ${jour(s.published)}` : sansDate}, ${motLu} ${jour(s.retrieved ?? P.retrieved_at)}`;
-// Date de lecture calculée ici : l'expression régulière écrite dans le gabarit faisait échouer le build (esbuild, « Duplicate flag m »).
+// 2026-12-12 (efietswijzer.nl) : date de lecture calculée ici ; l'expression régulière écrite dans le gabarit faisait
+// échouer le build (esbuild, « Duplicate flag m »).
 const lu = jour(P.retrieved_at);
+const quand = (s: Src) => `${s.published ? `${motPub} ${jour(s.published)}` : sansDate}, ${motLu} ${jour(s.retrieved ?? P.retrieved_at)}`;
 const sources: Src[] = Object.values((P as { sources?: Record<string, Src> }).sources ?? {});
 ---
 {sources.length > 0 && (
