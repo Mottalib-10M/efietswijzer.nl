@@ -3,11 +3,13 @@
 import { MODELLEN, type Categorie } from '../lib/engine/params';
 import { route, type Locale } from '../i18n/routes';
 import { formatMoney, formatNumber } from '../lib/format';
-import { kostenJaar, whPerKm, mediaanWhKm } from '../lib/engine/fiets';
+import { kostenJaar, whPerKm, mediaanWhKm, stroomPrijs } from '../lib/engine/fiets';
 import { P } from '../lib/engine/params';
 const X = P.exemple.valeurs;
 // Coût par an au même exemple que l'outil de l'accueil (testeurs du 2026-12-12 : « combien par an pour CE vélo ? »).
 const perJaar = (m: (typeof MODELLEN)[number]) => kostenJaar({ prijs: m.prijs, km: X.km, whkm: whPerKm(m) ?? mediaanWhKm(), onderhoud: X.onderhoud, verzekeringMaand: X.verzekering }).totaal;
+// Seule l'électricité dépend des km : coût par km, pour recalculer la carte avec les km retenus du lecteur.
+const stroomKm = (m: (typeof MODELLEN)[number]) => ((whPerKm(m) ?? mediaanWhKm()) / 1000) * stroomPrijs();
 interface Props { lang: Locale; titel: string; categorie?: Categorie; max?: number }
 const { lang, titel, categorie, max = 99 } = Astro.props;
 const nl = lang === 'nl';
@@ -23,9 +25,25 @@ const CAT: Record<Categorie, [string, string]> = { stad: ['Stad en toer', 'City 
           <figure class="m-0"><img src={`/fotos/${m.foto.bestand}`} alt={`${m.merk} ${m.model}`} width="900" height="600" loading="eager" decoding="async" class="aspect-[3/2] h-auto w-full object-cover" /></figure>
           <span class="block px-3 pt-2 text-xs font-semibold uppercase tracking-wide text-accent-700">{CAT[m.categorie][nl ? 0 : 1]}</span>
           <span class="block px-3 text-base font-semibold text-navy-900">{m.merk} {m.model}</span>
-          <span class="block px-3 pb-3 text-sm text-navy-700">{nl ? 'vanaf' : 'from'} {formatMoney(m.prijs, 0, lang)}{m.wh.length > 0 && ` · ${formatNumber(m.wh[m.wh.length - 1], 0, lang)} Wh`}<br />{nl ? `± ${formatMoney(perJaar(m), 0, lang)} per jaar bij ${formatNumber(X.km, 0, lang)} km` : `± ${formatMoney(perJaar(m), 0, lang)} a year at ${formatNumber(X.km, 0, lang)} km`}</span>
+          <span class="block px-3 pb-3 text-sm text-navy-700">{nl ? 'vanaf' : 'from'} {formatMoney(m.prijs, 0, lang)}{m.wh.length > 0 && ` · ${formatNumber(m.wh[m.wh.length - 1], 0, lang)} Wh`}<br /><span data-kaart-kosten={perJaar(m) - stroomKm(m) * X.km} data-per-km={stroomKm(m)}>± <span data-k-bedrag>{formatMoney(perJaar(m), 0, lang)}</span> {nl ? 'per jaar bij' : 'a year at'} <span data-k-km>{formatNumber(X.km, 0, lang)}</span> km</span></span>
         </a>
       </article></li>
     ))}
   </ul>
 </section>
+<script>
+  // Cartes au kilométrage du lecteur (testeurs du 2026-12-12 : « bij 3.000 km » contre sa saisie) : même clé que l'outil.
+  import { formatMoney, formatNumber } from '../lib/format';
+  const maj = () => {
+    let km = NaN; try { km = Number(localStorage.getItem('efw-km')); } catch { /* stockage bloqué : exemple gardé */ }
+    if (!(km > 0)) return;
+    const lang = document.documentElement.lang.startsWith('en') ? 'en' : 'nl';
+    for (const el of document.querySelectorAll<HTMLElement>('[data-kaart-kosten]')) {
+      el.querySelector('[data-k-bedrag]')!.textContent = formatMoney(Number(el.dataset.kaartKosten) + Number(el.dataset.perKm) * km, 0, lang);
+      el.querySelector('[data-k-km]')!.textContent = formatNumber(km, 0, lang);
+    }
+  };
+  maj();
+  // L'outil écrit la mémoire à chaque saisie ; on relit juste après.
+  for (const t of ['input', 'change']) document.addEventListener(t, () => setTimeout(maj, 0));
+</script>

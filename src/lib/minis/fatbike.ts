@@ -2,7 +2,7 @@
 import type { MiniSpec } from '../mini-types';
 import { P } from '../engine/params';
 import { categorie, helm } from '../engine/fiets';
-import { T, X, num, datum, fGeboorte, type L } from './_kit';
+import { T, X, num, datum, verjaardag, fGeboorte, type L } from './_kit';
 const R = P.regels;
 export default (l: L): MiniSpec => ({
   title: T(l, 'Mag deze fatbike de weg op, en met of zonder helm?', 'Is this fat bike road-legal, and is a helmet needed?'),
@@ -18,7 +18,7 @@ export default (l: L): MiniSpec => ({
     const soort = categorie({ ondersteuningKmh: v.kmh, watt: R.ebike_max_w, gashendelKmh: gas ? 25 : 0 });
     const h = helm(v.jaar, v.maand);
     const ok = soort === 'ebike';
-    const helmRegel = h.plichtig ? T(l, `verplicht van ${datum(h.vanaf, l)} tot ${datum(h.tot, l)} (voorstel)`, `required from ${datum(h.vanaf, l)} to ${datum(h.tot, l)} (proposal)`)
+    const helmRegel = h.plichtig ? T(l, `verplicht van ${datum(h.vanaf, l)} tot ${verjaardag(h.tot, l)}, als het voorstel doorgaat; nu aangeraden`, `required from ${datum(h.vanaf, l)} until ${verjaardag(h.tot, l)} if the proposal goes through; advised now`)
       : T(l, `de helm onder ${R.helm_plicht_tot} (voorstel, ${datum(R.helm_start, l)}) geldt niet voor u: u bent dan ${num(h.leeftijdBijStart, l)}`, `the under-${R.helm_plicht_tot} helmet rule (proposal, ${datum(R.helm_start, l)}) does not apply to you: you will be ${num(h.leeftijdBijStart, l)}`);
     // La raison affichée suit la saisie (testeurs du 2026-12-12) : vitesse trop haute, ou poignée.
     const reden = v.kmh > R.ebike_max_kmh

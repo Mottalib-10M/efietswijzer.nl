@@ -2,7 +2,7 @@
 import type { MiniSpec } from '../mini-types';
 import { P } from '../engine/params';
 import { helm } from '../engine/fiets';
-import { T, num, datum, fGeboorte, type L } from './_kit';
+import { T, num, datum, verjaardag, fGeboorte, type L } from './_kit';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Moet uw kind vanaf 2027 een helm op de e-bike?', 'Will your child need a helmet on an e-bike from 2027?'),
   cta: '',
@@ -15,11 +15,11 @@ export default (l: L): MiniSpec => ({
     const h = helm(v.jaar, v.maand);
     return {
       verdict: true,
-      reponse: h.plichtig ? T(l, 'Ja, helm verplicht', 'Yes, helmet required') : T(l, 'Nee, niet verplicht', 'No, not required'),
-      ton: h.plichtig ? 'attention' : 'favorable',
-      head: h.plichtig ? [T(l, 'Van tot', 'From to'), `${datum(h.vanaf, l)} – ${datum(h.tot, l)}`] : [T(l, 'Leeftijd op 1 september 2027', 'Age on 1 September 2027'), T(l, `${num(h.leeftijdBijStart, l)} jaar`, `${num(h.leeftijdBijStart, l)} years`)],
+      reponse: h.plichtig ? T(l, 'Ja, als het voorstel doorgaat', 'Yes, if the proposal goes through') : T(l, 'Nee, niet verplicht', 'No, not required'),
+      ...(h.plichtig ? { alert: T(l, 'Nu nog niet verplicht, wel aangeraden: het is een voorstel, nog geen wet.', 'Not compulsory yet, but advised: it is a proposal, not yet law.') } : { ton: 'favorable' as const }),
+      head: h.plichtig ? [T(l, 'Verplicht vanaf', 'Required from'), T(l, `${datum(h.vanaf, l)} tot ${verjaardag(h.tot, l)}`, `${datum(h.vanaf, l)} until ${verjaardag(h.tot, l)}`)] : [T(l, 'Leeftijd op 1 september 2027', 'Age on 1 September 2027'), T(l, `${num(h.leeftijdBijStart, l)} jaar`, `${num(h.leeftijdBijStart, l)} years`)],
       rows: [[T(l, 'Geldt voor', 'Applies to'), T(l, 'e-bike, fatbike, elektrische bakfiets (ook achterop of in de bak), e-step', 'e-bike, fat bike, electric cargo bike (also as passenger), e-scooter')]],
-      note: T(l, `Voorstel van 13 november 2026: helm voor iedereen onder de ${P.regels.helm_plicht_tot} op een elektrisch voertuig, beoogde ingang ${datum(P.regels.helm_start, l)}. Boetebedrag nog niet bekend. Gerekend met de 1e van de geboortemaand.`, `Proposal of 13 November 2026: helmet for everyone under ${P.regels.helm_plicht_tot} on an electric vehicle, intended start ${datum(P.regels.helm_start, l)}. Fine not yet set. Worked out from the 1st of the birth month.`),
+      note: T(l, `Voorstel van 13 november 2026: helm voor iedereen onder de ${P.regels.helm_plicht_tot} op een elektrisch voertuig, beoogde ingang ${datum(P.regels.helm_start, l)}. Boetebedrag nog niet bekend.`, `Proposal of 13 November 2026: helmet for everyone under ${P.regels.helm_plicht_tot} on an electric vehicle, intended start ${datum(P.regels.helm_start, l)}. Fine not yet set.`),
     };
   },
 });

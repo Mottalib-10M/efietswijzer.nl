@@ -13,6 +13,11 @@ export const km = (x: number, l: L) => `${formatNumber(x, 0, l)} km`;
 export const min = (x: number, l: L) => `${formatNumber(x, 0, l)} min`;
 /** Date ISO en toutes lettres dans la langue de la page (« 1 september 2027 »). */
 export const datum = (iso: string, l: L) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(T(l, 'nl-NL', 'en-GB'), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+/** Fin de la plicht casque : le jour exact est l'anniversaire des 18 ans ; on n'a que le mois, on n'invente pas le jour. */
+export const verjaardag = (iso: string, l: L) => {
+  const mj = new Date(`${iso}T12:00:00Z`).toLocaleDateString(T(l, 'nl-NL', 'en-GB'), { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  return T(l, `de ${P.regels.helm_plicht_tot}e verjaardag, in ${mj}`, `the ${P.regels.helm_plicht_tot}th birthday, in ${mj}`);
+};
 export const MAANDEN = (l: L) => Array.from({ length: 12 }, (_, i) => ({ value: String(i + 1), label: new Date(Date.UTC(2026, i, 15)).toLocaleDateString(T(l, 'nl-NL', 'en-GB'), { month: 'long', timeZone: 'UTC' }) }));
 // Champs communs : même identifiant, même unité, même clé de mémoire sur tout le site.
 export const fPrijs = (l: L, nl = 'Prijs van de fiets', en = 'Price of the bike', help?: string): MiniInput => ({ id: 'prijs', label: T(l, nl, en), help, def: X.prijs, unit: '€', max: 30000, remember: 'efw-prijs' });
