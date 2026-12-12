@@ -58,7 +58,7 @@ export function modelTexte(m: Model, lang: 'nl' | 'en', h: Helpers) {
     if (d.length >= 150 && d.length <= 160) { description = d; break zoek; }
   }
   const h1 = nl ? `${n}: prijs, accu en kosten` : `${n}: price, battery and cost`;
-  const intro = nl ? `Wat kost de ${n} u per jaar? De gegevens van ${m.merk}, nagerekend.` : `What does the ${n} cost you a year? ${m.merk}’s figures, worked out.`;
+  const intro = nl ? `Wat kost de ${n} u per jaar?` : `What does the ${n} cost you a year?`;
   const bereikZin = !m.bereik_min && m.bereik_max
     ? (nl ? `${m.merk} noemt een bereik tot ${h.num(m.bereik_max)} km, zonder ondergrens; wij rekenen daarom met het middelste verbruik van de modellen op deze site, ${h.num(wk, 1)} Wh per kilometer.` : `${m.merk} quotes a range of up to ${h.num(m.bereik_max)} km, with no lower figure, so we use the median consumption of the models on this site, ${h.num(wk, 1)} Wh per kilometre.`)
     : m.bereik_min && m.bereik_max && mw
