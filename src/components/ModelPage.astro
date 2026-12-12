@@ -39,7 +39,7 @@ const rijen: Array<[string, string]> = [
 ];
 ---
 <PageLayout faqChrome title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={[bronFabrikant, ...bronnen(['anwbOnderhoud', 'cbsEnergie'], lang), bronFoto]} breadcrumbs={[{ label: nl ? 'Modellen' : 'Models', href: vergelijk }, { label: M.naam(m) }]} hero={{ h1: x.h1, intro: x.intro, outil: true }}>
-  <div class="relative -mt-14 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+  <div class="relative -mt-14 grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
     <div id="outil" data-outil class="carte-outil scroll-mt-24"><MiniSim client:load kind="model" lang={lang} href={vergelijk} defaults={{ m: nr }} locked={['m']} /></div>
     <figure class="carte-outil m-0 overflow-hidden bg-white p-0" data-photo-modele>
       <img src={`/fotos/${m.foto.bestand}`} alt={nl ? `${M.naam(m)}, ${m.foto.toont.nl}` : `${M.naam(m)}, ${m.foto.toont.en}`} width="900" height="600" class="aspect-[3/2] h-auto w-full object-cover" loading="eager" />
