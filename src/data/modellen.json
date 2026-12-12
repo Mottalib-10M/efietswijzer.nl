@@ -1,0 +1,262 @@
+{
+ "bron": "pages des fabricants, lues le 2026-12-12",
+ "modellen": [
+  {
+   "id": "vanmoof-s5",
+   "merk": "VanMoof",
+   "model": "S5",
+   "categorie": "stad",
+   "prijs": 2998,
+   "prijs_max": 2998,
+   "wh": [
+    487
+   ],
+   "motor": "VanMoof Gen 5, 250 W",
+   "positie": "voor",
+   "nm": 68,
+   "gewicht": 23,
+   "gewicht_toelichting": {
+    "nl": "zoals de fabrikant het opgeeft",
+    "en": "as stated by the manufacturer"
+   },
+   "bereik_min": 60,
+   "bereik_max": 150,
+   "kmh": 25,
+   "versnelling": "automatische 3-versnellingen (E-shifter)",
+   "lage_instap": false,
+   "kenmerken": {
+    "nl": [
+     "Kick Lock met alarm, gps en Apple Find My",
+     "Turbo Boost-knop en automatische drieversnellingsnaaf",
+     "volgens VanMoof online uitverkocht (december 2026); de S6 is het huidige model"
+    ],
+    "en": [
+     "Kick Lock with alarm, GPS and Apple Find My",
+     "Turbo Boost button and automatic three-speed hub",
+     "sold out online according to VanMoof (December 2026); the S6 is the current model"
+    ]
+   },
+   "bron": "https://www.vanmoof.com/nl-NL/our-rides/s5",
+   "gelezen": "2026-12-12",
+   "foto": {
+    "bestand": "vanmoof-s5.webp",
+    "auteur": "Sanderadio",
+    "licentie": "CC BY-SA 4.0",
+    "licentie_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:VanMoof_S,_S2,_S3_and_S5.jpg",
+    "toont": {
+     "nl": "een VanMoof S5 (uitsnede van een foto met vier generaties VanMoof)",
+     "en": "a VanMoof S5 (cropped from a photo of four VanMoof generations)"
+    }
+   },
+   "angle": {
+    "nl": "VanMoof is het bekendste Nederlandse e-bikemerk van het afgelopen decennium, en na een faillissement in 2023 een merk dat kopers met vragen achterlaat. De S5 is een eigenzinnige stadsfiets: geen losse accu, geen display met knoppen, maar een fiets die u met een app en een trapslot bedient, met een alarm en gps tegen diefstal. VanMoof meldt de S5 in december 2026 als online uitverkocht; de S6 is het huidige model. Wie een S5 overweegt, koopt dus meestal uit voorraad bij een dealer of tweedehands. Het grote voordeel is de diefstalbeveiliging; het risico zit in onderdelen die alleen VanMoof levert. Vraag bij aankoop wie de fiets onderhoudt en hoe lang onderdelen leverbaar blijven.",
+    "en": "VanMoof is the best-known Dutch e-bike brand of the past decade, and since its 2023 bankruptcy a brand that leaves buyers with questions. The S5 is an unconventional city bike: no removable battery, no button display, but a bike you operate with an app and a kick lock, with an alarm and GPS against theft. In December 2026 VanMoof lists the S5 as sold out online; the S6 is the current model. If you consider an S5, you will usually buy from dealer stock or second-hand. The great advantage is theft protection; the risk lies in parts only VanMoof supplies. When buying, ask who will service the bike and how long parts will remain available."
+   },
+   "meer": {
+    "nl": [
+     "Voor wie is de S5 bedoeld? Voor iemand die in de stad woont, de fiets buiten moet stallen en vooral bang is voor diefstal. Het slot zit in het achterwiel en gaat met een tik van de voet dicht; wordt de fiets toch verplaatst, dan gaat er een alarm af en is hij via gps en Apple Find My terug te vinden. De automatische naaf met drie versnellingen schakelt zelf, wat in de stad prettig is: bij elk stoplicht staat de fiets in een lichte stand klaar om weg te rijden. Wie liever zelf schakelt of veel heuvels rijdt, heeft aan drie standen minder.",
+     "Let op drie punten. De accu zit vast in het frame: u laadt de fiets dus waar hij staat, of u moet hem een trap op tillen. Onderhoud gaat via VanMoof en de dealers waarmee het merk werkt; een gewone fietsenmaker heeft de onderdelen meestal niet. En omdat de S5 volgens VanMoof online is uitverkocht, is de prijs in de winkel of op de tweedehandsmarkt een andere dan de adviesprijs in de tabel. Vergelijk een tweedehands S5 met de waarde na afschrijving op de tweedehandspagina."
+    ],
+    "en": [
+     "Who is the S5 for? Someone who lives in town, has to park the bike outside and mainly worries about theft. The lock sits in the rear wheel and closes with a tap of the foot; if the bike is moved anyway, an alarm sounds and it can be traced through GPS and Apple Find My. The automatic three-speed hub shifts by itself, which is pleasant in town: at every traffic light the bike is in a light gear, ready to pull away. If you prefer to shift yourself or ride many hills, three gears give you less.",
+     "Mind three points. The battery is fixed in the frame: you charge the bike where it stands, or you carry it up the stairs. Servicing goes through VanMoof and the dealers the brand works with; an ordinary bike mechanic usually does not stock the parts. And because VanMoof lists the S5 as sold out online, the shop or second-hand price differs from the recommended price in the table. Compare a used S5 with the value after depreciation on the used-bike page."
+    ]
+   },
+   "_bron_foto": "vanmoof-s5-reel.jpg"
+  },
+  {
+   "id": "urban-arrow-family",
+   "merk": "Urban Arrow",
+   "model": "Family",
+   "categorie": "bakfiets",
+   "prijs": 4999,
+   "prijs_max": 4999,
+   "wh": [],
+   "motor": "",
+   "positie": null,
+   "nm": null,
+   "gewicht": 50,
+   "gewicht_toelichting": {
+    "nl": "eigen gewicht volgens Urban Arrow",
+    "en": "own weight according to Urban Arrow"
+   },
+   "bereik_min": null,
+   "bereik_max": 50,
+   "kmh": 25,
+   "versnelling": "traploos schakelen (type niet vermeld op de fabrikantpagina)",
+   "lage_instap": true,
+   "kenmerken": {
+    "nl": [
+     "EPP-bak met driepuntsgordels, tot drie kinderen",
+     "maximaal totaalgewicht 250 kg",
+     "Urban Arrow noemt motor en accu niet op de productpagina; gemiddeld 50 km per volle accu"
+    ],
+    "en": [
+     "EPP box with three-point belts, up to three children",
+     "maximum total weight 250 kg",
+     "Urban Arrow does not state motor and battery on the product page; 50 km per full battery on average"
+    ]
+   },
+   "bron": "https://www.urbanarrow.com/nl/familie-fietsen/family",
+   "gelezen": "2026-12-12",
+   "foto": {
+    "bestand": "urban-arrow-family.webp",
+    "auteur": "Tiia Monto",
+    "licentie": "CC BY 4.0",
+    "licentie_url": "https://creativecommons.org/licenses/by/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Urban_Arrow.jpg",
+    "toont": {
+     "nl": "een Urban Arrow Family met regenhuif",
+     "en": "an Urban Arrow Family with rain cover"
+    }
+   },
+   "angle": {
+    "nl": "De Urban Arrow Family is de bakfiets die het straatbeeld in Amsterdam en Utrecht is gaan bepalen: een lange tweewieler met een bak van schuim die plaats biedt aan drie kinderen met gordels. Het schuim is licht en veert mee bij een stootje, wat de bak veiliger maakt dan een houten. Urban Arrow noemt op de productpagina wel het eigen gewicht van 50 kilo en een gemiddeld bereik van 50 km, maar niet welke motor en accu erin zitten. Wij nemen daarom geen accucapaciteit over uit een winkel en rekenen het verbruik met het middelste verbruik van de modellen op deze site; de accu staat in de tabel als niet opgegeven. Vraag motor en accu na bij de dealer.",
+    "en": "The Urban Arrow Family is the cargo bike that has come to define the streets of Amsterdam and Utrecht: a long two-wheeler with a foam box that seats three children with belts. The foam is light and gives a little on impact, which makes the box safer than a wooden one. On its product page Urban Arrow gives the bike’s own weight of 50 kilos and an average range of 50 km, but not which motor and battery it uses. We therefore do not copy a battery size from a shop and use the median consumption of the models on this site; the battery shows as not stated. Ask the dealer about motor and battery."
+   },
+   "meer": {
+    "nl": [
+     "Voor wie is de Family bedoeld? Voor gezinnen met jonge kinderen die de auto vaker willen laten staan: naar school, de opvang, de supermarkt. De bak is breed genoeg voor drie kinderen naast en tegenover elkaar en heeft driepuntsgordels. Met een regenhuif blijven ze droog. Volgens Urban Arrow mag de fiets met lading en rijder samen 250 kilo wegen, genoeg voor drie kinderen en de boodschappen. Rijdt u vooral met één kind, dan is een longtail zoals de Tern GSD korter en past hij makkelijker in een fietsenstalling.",
+     "Let op de stalling en de helm. Een bakfiets van deze lengte past niet in elke schuur of rek; meet uw plek vooraf. In een elektrische bakfiets draagt volgens het voorstel van november 2026 vanaf 1 september 2027 elk kind onder de 18 een helm, dus ook peuters in de bak. Reken bij de aanschaf een passende helm per kind mee. En vraag de dealer naar motor en accu: Urban Arrow noemt ze niet op de productpagina, terwijl ze bepalen hoe ver u komt met een volle bak."
+    ],
+    "en": [
+     "Who is the Family for? Families with young children who want to leave the car at home more often: school, childcare, the supermarket. The box is wide enough for three children side by side and facing each other and has three-point belts. With a rain cover they stay dry. According to Urban Arrow the bike may weigh 250 kilos with load and rider together, enough for three children and the shopping. If you mostly carry one child, a longtail such as the Tern GSD is shorter and fits more easily into a bike shed.",
+     "Mind parking and helmets. A cargo bike this long does not fit every shed or rack; measure your space first. Under the November 2026 proposal, from 1 September 2027 every child under 18 in an electric cargo bike wears a helmet, toddlers in the box included. Budget for a fitting helmet per child. And ask the dealer about the motor and battery: Urban Arrow does not state them on the product page, yet they decide how far you get with a full box."
+    ]
+   },
+   "kinderen": 3,
+   "_bron_foto": "urban-arrow-family.jpg"
+  },
+  {
+   "id": "tern-gsd",
+   "merk": "Tern",
+   "model": "GSD",
+   "categorie": "bakfiets",
+   "prijs": 5399,
+   "prijs_max": 8999,
+   "wh": [
+    400,
+    545,
+    800
+   ],
+   "motor": "Bosch Cargo Line (S10)",
+   "positie": "midden",
+   "nm": 85,
+   "gewicht": 37.32,
+   "gewicht_toelichting": {
+    "nl": "uitvoering S10",
+    "en": "S10 version"
+   },
+   "bereik_min": 45,
+   "bereik_max": 196,
+   "kmh": 25,
+   "versnelling": "S10: Shimano Deore 1x10; ook Enviolo CVT + Gates riem en Rohloff E14",
+   "lage_instap": true,
+   "kenmerken": {
+    "nl": [
+     "compacte longtail: lading en kinderen achterop in plaats van in een bak",
+     "Bosch ABS op de S10 en R14",
+     "dubbele accu tot 2 × 800 Wh, maximaal totaalgewicht 210 kg"
+    ],
+    "en": [
+     "compact longtail: cargo and children on the back instead of in a box",
+     "Bosch ABS on the S10 and R14",
+     "dual battery up to 2 × 800 Wh, maximum total weight 210 kg"
+    ]
+   },
+   "bron": "https://www.ternbicycles.com/nl/bikes/473/gsd-s10",
+   "gelezen": "2026-12-12",
+   "foto": {
+    "bestand": "tern-gsd.webp",
+    "auteur": "TaipeiCyclist",
+    "licentie": "CC BY 4.0",
+    "licentie_url": "https://creativecommons.org/licenses/by/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:GSD_S10_at_Eurobike_2025.png",
+    "toont": {
+     "nl": "een Tern GSD S10 (derde generatie) op de Eurobike 2025",
+     "en": "a Tern GSD S10 (third generation) at Eurobike 2025"
+    }
+   },
+   "angle": {
+    "nl": "De GSD van Tern is geen bakfiets met een bak voorop, maar een longtail: een verlengde achterkant waarop kinderen, tassen of een krat passen. Hij is niet langer dan een gewone fiets en past daardoor in een lift of fietsenrek waar een bakfiets niet past. Dat is het grootste verschil met de Urban Arrow of de Load. Tern noemt een bereik van 45 tot 98 km met één accu en tot 196 km met twee, wat de GSD geschikt maakt voor gezinnen die ook verder rijden dan de school. De goedkoopste uitvoering is duurder dan de Urban Arrow; de S10 met ABS kost nog meer. Hoeveel kinderen achterop passen, hangt af van de gekozen zitjes; Tern noemt dat niet op de productpagina.",
+    "en": "The Tern GSD is not a cargo bike with a box at the front but a longtail: an extended rear on which children, bags or a crate fit. It is no longer than an ordinary bike and so fits in a lift or bike rack where a box bike does not. That is the main difference with the Urban Arrow or the Load. Tern quotes a range of 45 to 98 km with one battery and up to 196 km with two, which makes the GSD suitable for families who ride further than the school gate. The cheapest version costs more than the Urban Arrow; the S10 with ABS costs more still. How many children fit on the back depends on the seats chosen; Tern does not state it on the product page."
+   },
+   "meer": {
+    "nl": [
+     "Voor wie is de GSD bedoeld? Voor wie kinderen of lading vervoert maar geen ruimte heeft voor een bakfiets. De GSD is ongeveer zo lang als een gewone fiets en kan rechtop op zijn achterkant staan, zodat hij in een lift of smalle gang past. Achterop passen zitjes, tassen of een bankje met handgrepen voor oudere kinderen; Tern verkoopt daarvoor eigen accessoires. Wie lange afstanden rijdt, kan twee accu’s plaatsen en komt dan volgens Tern tot 196 km.",
+     "Let op het zwaartepunt en de prijs van de accessoires. Met twee kinderen achterop ligt het gewicht hoger dan in een bak voorop; dat vraagt in het begin even wennen bij langzaam rijden en stilstaan. De dubbele standaard houdt de fiets stabiel bij het in- en uitstappen. De adviesprijs in de tabel geldt voor de fiets zelf: zitjes, tassen en een regenhoes komen erbij. Vraag een complete prijs voor de uitvoering die u nodig hebt."
+    ],
+    "en": [
+     "Who is the GSD for? Anyone carrying children or cargo without room for a box bike. The GSD is about as long as an ordinary bike and can stand upright on its rear end, so it fits in a lift or a narrow hallway. Seats, bags or a bench with handrails for older children fit on the back; Tern sells its own accessories for this. For long distances you can fit two batteries and, according to Tern, reach up to 196 km.",
+     "Mind the centre of gravity and the cost of accessories. With two children on the back the weight sits higher than in a front box; that takes some getting used to at low speed and when stopping. The double kickstand keeps the bike stable while children get on and off. The recommended price in the table is for the bike itself: seats, bags and a rain cover come on top. Ask for a complete price for the version you need."
+    ]
+   },
+   "_bron_foto": "tern-gsd.jpg"
+  },
+  {
+   "id": "stromer-st5",
+   "merk": "Stromer",
+   "model": "ST5 Pinion",
+   "categorie": "speed",
+   "prijs": 11990,
+   "prijs_max": 11990,
+   "wh": [
+    983
+   ],
+   "motor": "Stromer SYNO Sport, 850 W",
+   "positie": "achter",
+   "nm": 48,
+   "gewicht": null,
+   "gewicht_toelichting": {
+    "nl": "niet opgegeven",
+    "en": "not stated"
+   },
+   "bereik_min": null,
+   "bereik_max": 180,
+   "kmh": 45,
+   "versnelling": "Pinion 9 versnellingen, Smart.Shift elektronisch",
+   "lage_instap": false,
+   "kenmerken": {
+    "nl": [
+     "speed pedelec (L1e-B): kenteken en helm verplicht",
+     "elektronisch schakelende Pinion-bak (Smart.Shift)",
+     "ABS"
+    ],
+    "en": [
+     "speed pedelec (L1e-B): plate and helmet compulsory",
+     "electronically shifting Pinion gearbox (Smart.Shift)",
+     "ABS"
+    ]
+   },
+   "bron": "https://www.stromerbike.com/nl/st5",
+   "gelezen": "2026-12-12",
+   "foto": {
+    "bestand": "stromer-st5.webp",
+    "auteur": "Pokemonprime",
+    "licentie": "CC BY 4.0",
+    "licentie_url": "https://creativecommons.org/licenses/by/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Stromer_ST5,_Electrify_Expo_Orlando.jpg",
+    "toont": {
+     "nl": "een Stromer ST5 in de eerdere uitvoering met derailleur, op een beurs; de huidige ST5 Pinion heeft een versnellingsbak",
+     "en": "a Stromer ST5 in the earlier derailleur version, at a show; the current ST5 Pinion has a gearbox"
+    }
+   },
+   "angle": {
+    "nl": "De ST5 is de duurste fiets op deze site en het topmodel van Stromer. Tegenover de ST3 krijgt u een sterkere motor met meer koppel, een versnellingsbak die elektronisch schakelt en ABS. Voor de weg verandert er niets: ook de ST5 is een speed pedelec en dus een bromfiets, die op het fiets/bromfietspad 30 km/h binnen en 40 km/h buiten de bebouwde kom mag. De extra prijs koopt vooral comfort en techniek, geen hogere snelheid; die blijft wettelijk 45 km/h. Wie twijfelt tussen de ST3 en de ST5, kan op de speed-pedelecpagina uitrekenen hoeveel tijd een speed pedelec op de eigen route wint; dat verschil is voor beide modellen gelijk.",
+    "en": "The ST5 is the most expensive bike on this site and Stromer’s top model. Compared with the ST3 you get a stronger motor with more torque, a gearbox that shifts electronically and ABS. On the road nothing changes: the ST5 is also a speed pedelec and so a moped, allowed 30 km/h in and 40 km/h outside built-up areas on a cycle/moped path. The extra money buys mainly comfort and technology, not more speed; that stays at the legal 45 km/h. If you are torn between the ST3 and ST5, the speed pedelec page works out how much time a speed pedelec saves on your own route; that gap is the same for both."
+   },
+   "meer": {
+    "nl": [
+     "Voor wie is de ST5 bedoeld? Voor wie elke dag twintig kilometer of meer naar het werk rijdt en daarmee een auto of de trein wil vervangen. Bij die afstanden scheelt de hogere snelheid echt tijd, zeker buiten de bebouwde kom, waar u op het fiets/bromfietspad 40 km/h mag. De grote accu van 983 Wh maakt een retourrit zonder tussendoor laden mogelijk. Rekent u de rit na op de speed-pedelecpagina: binnen de bebouwde kom wint u weinig, omdat u daar op het fietspad niet harder mag dan 30 km/h.",
+     "Let op de kosten naast de aanschaf. Een speed pedelec heeft een kenteken en een verplichte WA-verzekering, en u draagt een goedgekeurde helm. Over de adviesprijs van ruim elfduizend euro betaalt u bij een fiets van de zaak 7% bijtelling, wat netto per maand meer is dan bij een gewone e-bike. Door de hogere snelheid slijten banden en remmen sneller. En de foto toont de eerdere uitvoering met derailleur; de huidige ST5 Pinion heeft een versnellingsbak bij de trapas, zoals de tabel vermeldt."
+    ],
+    "en": [
+     "Who is the ST5 for? Anyone riding twenty kilometres or more to work every day who wants to replace a car or the train with it. Over such distances the higher speed really saves time, especially outside built-up areas, where you may ride 40 km/h on the cycle/moped path. The large 983 Wh battery allows a round trip without charging in between. Check your route on the speed pedelec page: in town you gain little, because on the cycle path you may not go faster than 30 km/h.",
+     "Mind the costs beyond the purchase. A speed pedelec has a number plate and compulsory third-party insurance, and you wear an approved helmet. On a recommended price of over eleven thousand euros, a company bike means a 7% addition, which costs more net a month than an ordinary e-bike. At higher speeds tyres and brakes wear faster. And the photo shows the earlier derailleur version; the current ST5 Pinion has a gearbox at the bottom bracket, as the table states."
+    ]
+   },
+   "_bron_foto": "stromer-st5.jpg"
+  }
+ ]
+}

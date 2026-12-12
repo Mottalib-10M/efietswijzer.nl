@@ -1,0 +1,11 @@
+[
+ {"page": "/en/company-bike-scheme/", "chiffre": "Box 1 tax brackets 2027 (provisional-assessment figures) confirmed for wage tax", "source": "Belastingdienst, tarieven 2027 / Belastingplan 2027 (Staatsblad)", "relireLe": "2027-01-05"},
+ {"page": "/nl/fiets-van-de-zaak/", "chiffre": "Schijven box 1 2027 (voorlopige aanslag) definitief", "source": "Belastingdienst, tarieven 2027 / Belastingplan 2027 (Staatsblad)", "relireLe": "2027-01-05"},
+ {"page": "/en/", "chiffre": "Box 1 tax brackets 2027 and helmet bill (start 1 September 2027)", "source": "Belastingdienst; Rijksoverheid / Tweede Kamer", "relireLe": "2027-01-05"},
+ {"page": "/en/method/", "chiffre": "Box 1 tax brackets 2027", "source": "Belastingdienst, tarieven 2027", "relireLe": "2027-01-05"},
+ {"page": "/nl/methode/", "chiffre": "Schijven box 1 2027", "source": "Belastingdienst, tarieven 2027", "relireLe": "2027-01-05"},
+ {"page": "/nl/helmplicht-e-bike-2027/", "chiffre": "Helmplicht onder 18 (wetsvoorstel 13-11-2026, beoogd 1-9-2027): stand in de Kamer, boetebedrag", "source": "Rijksoverheid / Tweede Kamer", "relireLe": "2027-02-01"},
+ {"page": "/en/e-bike-helmet-law-2027/", "chiffre": "Helmet bill (13-11-2026, intended 1-9-2027): parliamentary stage, fine", "source": "Rijksoverheid / Tweede Kamer", "relireLe": "2027-02-01"},
+ {"page": "/nl/fatbike/", "chiffre": "Aparte categorie fatbike, minimumleeftijd 14, grenzen (aangekondigd 4-12-2026)", "source": "Rijksoverheid", "relireLe": "2027-02-01"},
+ {"page": "/en/fat-bike-rules/", "chiffre": "Separate fat-bike category, minimum age 14, thresholds (announced 4-12-2026)", "source": "Rijksoverheid", "relireLe": "2027-02-01"}
+]

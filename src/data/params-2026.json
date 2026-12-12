@@ -1,0 +1,230 @@
+{
+  "_lisezmoi": "Tous les paramètres du site (MASTERFACTORY §4). Chaque valeur relue sur la source citée le 2026-12-12. Les fiches modèles vivent dans modellen.json (pages des fabricants), le prix du courant dans prijzen.json (CBS).",
+  "year": 2026,
+  "retrieved_at": "2026-12-12",
+  "valid_from": "2026-01-01",
+  "valid_to": "2027-12-31",
+  "sources": {
+    "rvoRegels": {
+      "url": "https://www.rijksoverheid.nl/onderwerpen/fiets/vraag-en-antwoord/welke-regels-gelden-voor-mijn-elektrische-fiets-e-bike",
+      "label": {
+        "nl": "Rijksoverheid: welke regels gelden voor mijn elektrische fiets (e-bike)?",
+        "en": "Dutch government (Rijksoverheid): which rules apply to my electric bike?"
+      }
+    },
+    "rvoSpeed": {
+      "url": "https://www.rijksoverheid.nl/onderwerpen/voertuigen-op-de-weg/bromfiets/speed-pedelec",
+      "label": {
+        "nl": "Rijksoverheid: speed pedelec (regels, helm, rijbewijs, snelheden)",
+        "en": "Dutch government (Rijksoverheid): speed pedelec rules, helmet, licence and speed limits"
+      }
+    },
+    "rvoHelm": {
+      "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/11/13/helmplicht-voor-jongeren-op-fatbikes-en-andere-e-bikes-gaat-naar-tweede-kamer",
+      "label": {
+        "nl": "Rijksoverheid: helmplicht voor jongeren op fatbikes en andere e-bikes gaat naar Tweede Kamer",
+        "en": "Dutch government: helmet rule for young people on fat bikes and other e-bikes sent to parliament"
+      },
+      "published": "2026-11-13"
+    },
+    "rvoCategorie": {
+      "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/04/aparte-categorie-voor-fatbikes-maakt-minimumleeftijd-en-fatbikevrije-zones-mogelijk",
+      "label": {
+        "nl": "Rijksoverheid: aparte categorie voor fatbikes maakt minimumleeftijd en fatbikevrije zones mogelijk",
+        "en": "Dutch government: a separate category for fat bikes makes a minimum age and fat-bike-free zones possible"
+      },
+      "published": "2026-12-04"
+    },
+    "rvoAanpak": {
+      "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/04/24/kabinet-presenteert-aanpak-fatbikes",
+      "label": {
+        "nl": "Rijksoverheid: kabinet presenteert aanpak fatbikes",
+        "en": "Dutch government: cabinet presents its approach to fat bikes"
+      },
+      "published": "2026-04-24"
+    },
+    "bdFietsplan": {
+      "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/personeel-en-loon/content/mijn-werkgever-heeft-een-fietsplan-hoe-werkt-dat",
+      "label": {
+        "nl": "Belastingdienst: mijn werkgever heeft een fietsplan, hoe werkt dat?",
+        "en": "Dutch Tax Administration (Belastingdienst): my employer has a bike scheme, how does it work?"
+      }
+    },
+    "bdTarief2026": {
+      "url": "https://belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/hoeveel-inkomstenbelasting-betalen",
+      "label": {
+        "nl": "Belastingdienst: hoeveel inkomstenbelasting moet ik betalen? (tarieven box 1, 2025 en 2026)",
+        "en": "Dutch Tax Administration: how much income tax do I pay? (box 1 rates, 2025 and 2026)"
+      }
+    },
+    "bdTarief2027": {
+      "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+      "label": {
+        "nl": "Belastingdienst: voorlopige aanslag 2027, gebruikte tarieven en heffingskortingen",
+        "en": "Dutch Tax Administration: 2027 provisional assessment, rates and tax credits used"
+      }
+    },
+    "cbsEnergie": {
+      "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85592NED/table",
+      "label": {
+        "nl": "CBS StatLine 85592NED: gemiddelde energietarieven voor consumenten",
+        "en": "Statistics Netherlands (CBS) StatLine 85592NED: average energy prices for consumers"
+      }
+    },
+    "nsFiets": {
+      "url": "https://www.ns.nl/reisinformatie/fiets-in-de-trein.html",
+      "label": {
+        "nl": "NS: fiets in de trein (vouwfiets, Fietskaart Dal, tijden)",
+        "en": "NS (Dutch Railways): bikes on the train (folding bikes, off-peak bike ticket, times)"
+      }
+    },
+    "eu168": {
+      "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32013R0168",
+      "label": {
+        "nl": "Verordening (EU) nr. 168/2013 over de goedkeuring van twee- of driewielige voertuigen, artikel 2",
+        "en": "Regulation (EU) No 168/2013 on the approval of two- or three-wheel vehicles, article 2"
+      },
+      "published": "2013-03-02"
+    },
+    "anwbOnderhoud": {
+      "url": "https://www.anwb.nl/fiets/soorten-fietsen/elektrische-fietsen/kosten-onderhoud-elektrische-fiets",
+      "label": {
+        "nl": "ANWB: kosten en onderhoud van een elektrische fiets (geen overheidsbron)",
+        "en": "ANWB motoring club: cost and maintenance of an electric bike (not a government source)"
+      }
+    },
+    "anwbKopen": {
+      "url": "https://www.anwb.nl/fiets/soorten-fietsen/elektrische-fietsen/e-bike-kopen-bespaartips",
+      "label": {
+        "nl": "ANWB: e-bike kopen, bespaartips (verzekering ca. € 120 per jaar; geen overheidsbron)",
+        "en": "ANWB: buying an e-bike, money-saving tips (insurance about €120 a year; not a government source)"
+      }
+    },
+    "bosch": {
+      "url": "https://www.bosch-ebike.com/nl/nieuws/12-vragen-over-de-ebike-accu",
+      "label": {
+        "nl": "Bosch eBike Systems: 12 vragen over je eBike-accu (fabrikant)",
+        "en": "Bosch eBike Systems: 12 questions about your eBike battery (manufacturer)"
+      }
+    },
+    "babboe": {
+      "url": "https://www.babboe.nl/klantenservice/recall-faillissement",
+      "label": {
+        "nl": "Babboe: terugroepactie en faillissement Accell NL (5 en 11 augustus 2026)",
+        "en": "Babboe: recall and bankruptcy of Accell NL (5 and 11 August 2026)"
+      }
+    }
+  },
+  "regels": {
+    "ebike_max_kmh": 25,
+    "ebike_max_w": 250,
+    "gashendel_max_kmh": 6,
+    "speed_max_kmh": 45,
+    "speed_max_w": 4000,
+    "speed_min_leeftijd": 16,
+    "speed_kmh_rijbaan": 45,
+    "speed_kmh_fietspad_buiten": 40,
+    "speed_kmh_fietspad_binnen": 30,
+    "boete_opgevoerd": 320,
+    "helm_plicht_tot": 18,
+    "helm_start": "2027-09-01",
+    "fatbike_min_leeftijd": 14,
+    "bakfiets_kinderopvang_min_leeftijd_nu": 16,
+    "bakfiets_kinderopvang_min_leeftijd_straks": 18,
+    "ongevallen_fatbike_2024": 301,
+    "ongevallen_fatbike_2025": 481
+  },
+  "fiscaal": {
+    "bijtelling_pct": 7,
+    "km_vergoeding": 0.25,
+    "tarieven": {
+      "2026": {
+        "grenzen": [
+          38883,
+          78426
+        ],
+        "pct": [
+          35.75,
+          37.56,
+          49.5
+        ]
+      },
+      "2027": {
+        "grenzen": [
+          39337,
+          80819
+        ],
+        "pct": [
+          35.84,
+          38.02,
+          49.5
+        ]
+      }
+    }
+  },
+  "kosten": {
+    "onderhoud_min": 50,
+    "onderhoud_max": 80,
+    "accu_vervangen_min": 350,
+    "accu_vervangen_max": 600,
+    "accu_jaren_min": 6,
+    "accu_jaren_max": 8,
+    "afschrijving_pct": [
+      30,
+      20,
+      20
+    ],
+    "verzekering_jaar": 120,
+    "opslag_min_c": 0,
+    "opslag_max_c": 20,
+    "opslag_lading_min": 30,
+    "opslag_lading_max": 60
+  },
+  "trein": {
+    "vouw_max_cm": [
+      45,
+      86,
+      80
+    ],
+    "fietskaart_dal": 8.5,
+    "dal_ochtend": "9.00",
+    "dal_middag": "16.00",
+    "dal_avond": "18.30"
+  },
+  "exemple": {
+    "_regle": "Un seul personnage d'exemple (MASTERFACTORY §9.3).",
+    "description": {
+      "nl": "Voorbeeld: een e-bike van € 3.000 met een accu van 500 Wh, 3.000 km per jaar, een bruto jaarloon van € 45.000 en een kind geboren in 2012",
+      "en": "Example: a €3,000 e-bike with a 500 Wh battery, 3,000 km a year, a gross salary of €45,000 and a child born in 2012"
+    },
+    "valeurs": {
+      "prijs": 3000,
+      "wh": 500,
+      "km": 3000,
+      "loon": 45000,
+      "jaar": 2012,
+      "maand": 6,
+      "verzekering": 10,
+      "onderhoud": 65,
+      "afstand": 15,
+      "binnen": 40,
+      "leeftijd_occasion": 2,
+      "vraag": 1800,
+      "lease": 99,
+      "maanden": 36,
+      "kinderen": 2,
+      "budget_bak": 6000,
+      "gewicht": 28,
+      "vouw": [
+        60,
+        58,
+        28
+      ],
+      "ritten": 4,
+      "kmh": 25,
+      "watt": 250,
+      "belastingjaar": 2026,
+      "polisjaar": 1
+    }
+  }
+}

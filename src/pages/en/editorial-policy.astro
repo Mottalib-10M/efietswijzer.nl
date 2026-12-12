@@ -1,0 +1,26 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+import { CONTACT_EMAIL } from '../../data/site-config';
+const lang = 'en';
+---
+<ServicePage lang={lang} id="editorial" title="E-fiets Wijzer editorial policy: sources and corrections" description="How E-fiets Wijzer reads and checks manufacturer data and Dutch rules, how announcements differ from law, how often we update, and what we do when a figure turns out wrong." h1="Editorial policy and corrections" intro="Which sources we read, how we keep announced rules apart from law, and how an error gets fixed.">
+  <p>Anyone who buys a bike or lets a child ride a fat bike based on this site must be able to rely on a rule being right and a price coming from the manufacturer. Here is how we make sure of that.</p>
+  <h2>Who is responsible</h2>
+  <p>Radif Partners answers for every price, figure and summarised rule. Reports: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+  <h2>Which sources</h2>
+  <ul>
+    <li><strong>Rules</strong>: pages and news releases of the Dutch government and EU Regulation 168/2013. A proposal or announcement is named as such, with its date, and never presented as law.</li>
+    <li><strong>Tax</strong>: the Dutch Tax Administration, with the brackets of the year they apply to.</li>
+    <li><strong>Models</strong>: the manufacturer’s own site only. No shop prices, no data from comparison sites.</li>
+    <li><strong>Costs</strong>: Statistics Netherlands for the electricity price; the ANWB for depreciation, maintenance and battery, labelled as a non-official source.</li>
+    <li><strong>Photos</strong>: free licences only, with author and licence under each photo.</li>
+  </ul>
+  <h2>Estimates</h2>
+  <p>Yearly cost, residual value and time saved are estimates; they are labelled as such and can be adjusted in the calculators. Consumption per kilometre is derived from battery and stated range: a yardstick, not a measurement.</p>
+  <h2>Updates</h2>
+  <p>We follow the fat-bike and helmet rules at every step in parliament. Product pages are re-read with each new model year and at least every six months; the electricity price whenever Statistics Netherlands publishes a new month. Every page gives the date read.</p>
+  <h2>When something is wrong</h2>
+  <ol><li>We check the source.</li><li>We correct the parameter file and rerun the tests.</li><li>The page gets a new date.</li></ol>
+  <h2>Independence</h2>
+  <p>There is no business tie with any bike brand, shop, lease firm or insurer. Should that change, it will say so here.</p>
+</ServicePage>

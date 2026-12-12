@@ -1,0 +1,9 @@
+{
+ "gelezen": "2026-12-12",
+ "maand": "2026-11",
+ "stroom": {
+  "levering_incl": 0.17,
+  "energiebelasting_incl": 0.11085,
+  "per_kwh": 0.2809
+ }
+}

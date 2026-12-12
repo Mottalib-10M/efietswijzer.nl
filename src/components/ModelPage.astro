@@ -1,0 +1,55 @@
+---
+/** Fiche modèle : photo libre de droits (crédit et licence sous la photo), données du fabricant datées, coût par an de CE
+ *  modèle (outil `model`, modèle donné par la page), texte propre au modèle (`angle`), puis blocs choisis par les données. */
+import PageLayout from '../layouts/PageLayout.astro';
+import MiniSim from './calc/MiniSim';
+import Clamp from './Clamp.astro';
+import { route, type Locale } from '../i18n/routes';
+import { helpers } from '../lib/helpers';
+import { MODELLEN, type Model } from '../lib/engine/params';
+import * as M from '../lib/engine/index';
+import { modelTexte } from '../lib/model-texte';
+import { bronnen } from '../lib/bronnen';
+import { exempleEnLigne } from '../lib/exemple-page';
+import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema } from '../lib/seo';
+interface Props { m: Model; lang: Locale }
+const { m, lang } = Astro.props;
+const nl = lang === 'nl';
+const H = helpers(lang);
+const x = modelTexte(m, lang, H);
+const path = route(`model-${m.id}`, lang);
+const nr = M.nrVan(m.id);
+const andere = MODELLEN.filter((o) => o.categorie === m.categorie && o.id !== m.id);
+const related = andere.slice(0, 3).map((o) => ({ href: route(`model-${o.id}`, lang), name: M.naam(o), description: nl ? `Vanaf ${H.eur(o.prijs)}${o.wh.length ? `, accu tot ${H.num(o.wh[o.wh.length - 1])} Wh` : ''}.` : `From ${H.eur(o.prijs)}${o.wh.length ? `, battery up to ${H.num(o.wh[o.wh.length - 1])} Wh` : ''}.` }));
+const vergelijk = route('elektrische-fiets-vergelijken', lang);
+const bronFabrikant = { name: nl ? `${m.merk}: productpagina ${m.model} (fabrikant, gelezen op ${H.date(m.gelezen)})` : `${m.merk}: ${m.model} product page (manufacturer, read on ${H.date(m.gelezen)})`, url: m.bron };
+const bronFoto = { name: nl ? `Foto: ${m.foto.auteur}, ${m.foto.licentie}` : `Photo: ${m.foto.auteur}, ${m.foto.licentie}`, url: m.foto.pagina };
+const faqs = x.faqs;
+const jsonLd = [webPageSchema({ name: x.h1, description: x.description, path, lang }), articleSchema({ title: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: nl ? 'Start' : 'Home', path: route('home', lang) }, { name: nl ? 'Modellen' : 'Models', path: vergelijk }, { name: M.naam(m), path }]), faqSchema(faqs, lang)];
+const rijen: Array<[string, string]> = [
+  [nl ? 'Adviesprijs' : 'Recommended price', m.prijs_max > m.prijs ? `${H.eur(m.prijs)} – ${H.eur(m.prijs_max)}` : H.eur(m.prijs)],
+  [nl ? 'Accu' : 'Battery', m.wh.length ? `${m.wh.map((w) => H.num(w)).join(' / ')} Wh` : (nl ? 'niet opgegeven' : 'not stated')],
+  [nl ? 'Motor' : 'Motor', m.motor ? `${m.motor}${m.nm ? `, ${H.num(m.nm)} Nm` : ''}` : (nl ? 'niet opgegeven' : 'not stated')],
+  [nl ? 'Ondersteuning tot' : 'Assistance up to', `${m.kmh} km/h`],
+  [nl ? 'Gewicht' : 'Weight', m.gewicht ? `${H.num(m.gewicht, m.gewicht % 1 ? 1 : 0)} kg (${m.gewicht_toelichting[lang]})` : (nl ? 'niet opgegeven' : 'not stated')],
+  [nl ? 'Bereik volgens de fabrikant' : 'Range according to the manufacturer', m.bereik_max ? (m.bereik_min ? `${H.num(m.bereik_min)} – ${H.num(m.bereik_max)} km` : `${nl ? 'tot' : 'up to'} ${H.num(m.bereik_max)} km`) : (nl ? 'niet opgegeven' : 'not stated')],
+  [nl ? 'Versnellingen' : 'Gears', m.versnelling],
+  ...(m.kinderen ? [[nl ? 'Kinderen in de bak' : 'Children in the box', H.num(m.kinderen)] as [string, string]] : []),
+  ...(m.vouwmaat_cm ? [[nl ? 'Gevouwen (fabrikant)' : 'Folded (manufacturer)', `${m.vouwmaat_cm.map((c) => H.num(c)).join(' × ')} cm`] as [string, string]] : []),
+];
+---
+<PageLayout faqChrome title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={[bronFabrikant, ...bronnen(['anwbOnderhoud', 'cbsEnergie'], lang), bronFoto]} breadcrumbs={[{ label: nl ? 'Modellen' : 'Models', href: vergelijk }, { label: M.naam(m) }]} hero={{ h1: x.h1, intro: x.intro, outil: true }}>
+  <div class="relative -mt-12 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <figure class="carte-outil m-0 overflow-hidden bg-white p-0" data-photo-modele>
+      <img src={`/fotos/${m.foto.bestand}`} alt={nl ? `${M.naam(m)}, ${m.foto.toont.nl}` : `${M.naam(m)}, ${m.foto.toont.en}`} width="900" height="600" class="aspect-[3/2] h-auto w-full object-cover" loading="eager" />
+      <figcaption data-chrome class="px-4 py-2 text-xs text-navy-700">{nl ? 'Foto' : 'Photo'}: {m.foto.toont[lang]}. {m.foto.auteur}, <a href={m.foto.licentie_url} rel="license nofollow noopener" target="_blank" class="underline">{m.foto.licentie}</a>, <a href={m.foto.pagina} rel="nofollow noopener" target="_blank" class="underline">{nl ? 'bron' : 'source'}</a>.</figcaption>
+    </figure>
+    <div id="outil" data-outil class="carte-outil scroll-mt-24"><MiniSim client:load kind="model" lang={lang} href={vergelijk} defaults={{ m: nr }} locked={['m']} /></div>
+  </div>
+  <div class="not-prose mt-6" data-chrome>
+    <table class="w-full text-sm"><caption class="text-left text-sm font-semibold text-navy-900">{nl ? `${M.naam(m)}: gegevens van de fabrikant, gelezen op ${H.date(m.gelezen)}` : `${M.naam(m)}: manufacturer data, read on ${H.date(m.gelezen)}`}</caption>
+      <tbody>{rijen.map(([k, v]) => <tr class="border-b border-navy-100"><th scope="row" class="py-1.5 pr-4 text-left font-medium text-navy-700">{k}</th><td class="py-1.5 text-navy-900">{v}</td></tr>)}</tbody></table>
+  </div>
+  <div data-chrome><Clamp text={exempleEnLigne(x.resume, 'model', lang)} lang={lang} id={`clamp-${m.id}`} sentences={2} class="mt-6 border-t border-navy-200 pt-4" /></div>
+  <Fragment slot="fond"><Fragment set:html={x.body} /></Fragment>
+</PageLayout>

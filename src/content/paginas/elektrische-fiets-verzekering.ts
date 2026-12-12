@@ -1,0 +1,47 @@
+import { definePage } from '../../lib/guide-types';
+import type { Helpers } from '../../lib/guide-types';
+const K = (h: Helpers) => h.P.kosten;
+const X = (h: Helpers) => h.P.exemple.valeurs;
+export default definePage({
+  id: 'elektrische-fiets-verzekering', group: 'kosten', order: 3, mini: 'verzekering', related: ['elektrische-fiets-tweedehands', 'elektrische-fiets-lease', 'speed-pedelec'], sources: ['anwbKopen', 'anwbOnderhoud', 'rvoRegels', 'rvoSpeed'],
+  nl: {
+    slug: 'elektrische-fiets-verzekering', nav: 'E-bikeverzekering: het waard?', menu: 'Verzekering', card: 'Premie tegenover de waarde van uw fiets, jaar na jaar.',
+    title: 'Elektrische fiets verzekering 2026: nodig, en hoe lang?',
+    description: 'Elektrische fiets verzekering 2026: niet verplicht voor een e-bike, wel voor een speed pedelec. Zie per jaar welk deel van de waarde de premie dan opeet.',
+    h1: 'Elektrische fiets verzekeren: tot welk jaar is het de premie waard?',
+    intro: 'Een elektrische fiets verzekering is niet verplicht. Vul de prijs van de fiets en uw premie per maand in. U ziet welk deel van de waarde van de fiets u in dat jaar aan premie betaalt.',
+    resume: (h) => `Een verzekering voor een gewone elektrische fiets is niet verplicht; voor een speed pedelec is een WA-verzekering wel verplicht, omdat die als bromfiets geldt. De vraag is dus vooral of een diefstal- en schadeverzekering voor uw e-bike de moeite waard is. Daarvoor telt hoe de premie zich verhoudt tot wat de fiets nog waard is. Een nieuwe fiets verliest volgens de ANWB ${K(h).afschrijving_pct[0]}% in het eerste jaar en ${K(h).afschrijving_pct[1]}% in het tweede en derde jaar. De premie daalt meestal niet mee, behalve bij een aflopende polis. Zo loopt het aandeel van de premie in de waarde elk jaar op. De ANWB noemt ongeveer ${h.eur(K(h).verzekering_jaar)} per jaar voor een verzekering. Wat het meest uitmaakt, is of de polis bij diefstal de nieuwwaarde vergoedt of de dagwaarde, en hoeveel jaar. <!--ex-->Bij een fiets van ${h.eur(X(h).prijs)} en ${h.eur(X(h).verzekering)} per maand is de premie in het eerste jaar ${h.pct(h.M.verzekering({ prijs: X(h).prijs, premieMaand: X(h).verzekering, jaar: 1 }).aandeel * 100, 1)} van de waarde en in het vierde jaar ${h.pct(h.M.verzekering({ prijs: X(h).prijs, premieMaand: X(h).verzekering, jaar: 4 }).aandeel * 100, 1)}.<!--/ex-->`,
+    faqs: (h) => [
+      { q: 'Is mijn e-bike al verzekerd via mijn inboedelverzekering?', a: 'Soms, maar beperkt. Veel inboedelpolissen dekken een fiets alleen als hij uit een afgesloten ruimte in of bij uw woning wordt gestolen, en vaak tot een maximumbedrag. Diefstal op straat of bij het station valt er meestal buiten. Lees de voorwaarden van uw eigen polis.' },
+      { q: 'Wat is het verschil tussen nieuwwaarde en dagwaarde?', a: `Bij nieuwwaarde krijgt u na diefstal het bedrag van een vergelijkbare nieuwe fiets, bij dagwaarde wat uw fiets op dat moment nog waard was. Na drie jaar is dat volgens de ANWB-afschrijving ${h.pct(h.M.waardeNa(100, 3), 0)} van de nieuwprijs. Veel polissen vergoeden de eerste één tot drie jaar nieuwwaarde en daarna dagwaarde.` },
+      { q: 'Moet een speed pedelec verzekerd zijn?', a: 'Ja. Een speed pedelec is wettelijk een bromfiets en moet een WA-verzekering hebben voordat hij de openbare weg op gaat. Die dekt schade aan anderen. Diefstal en schade aan de fiets zelf vallen daar niet onder; daarvoor is een aanvullende dekking nodig.' },
+    ],
+    body: (h) => `
+<h2>Elektrische fiets verzekering: premie tegenover waarde, vier jaar lang</h2>
+<p>De tabel houdt de premie gelijk en laat de waarde van de fiets dalen volgens de ANWB. Na het derde jaar geeft de ANWB geen afschrijving meer; het vierde jaar rekenen we daarom met de waarde na drie jaar, zodat het percentage eerder te laag dan te hoog is.</p>
+${h.table(['Jaar', 'Waarde aan het begin', 'Premie per jaar', 'Premie als deel van de waarde'], [1, 2, 3, 4].map((j) => { const x = h.M.verzekering({ prijs: X(h).prijs, premieMaand: X(h).verzekering, jaar: j }); return [String(j), h.eur(x.waarde), h.eur(x.premie), h.pct(x.aandeel * 100, 1)]; }), `Fiets van ${h.eur(X(h).prijs)}, premie ${h.eur(X(h).verzekering)} per maand`)}
+<h2>Wanneer verzekeren slim is</h2>
+<p>De eerste twee jaar is het vrijwel altijd verstandig: de fiets is dan het meest waard en het meest gewild bij dieven. Daarna hangt het af van waar u de fiets stalt. Staat hij elke dag bij een station of op straat, dan weegt het risico zwaarder dan als hij 's nachts in een afgesloten schuur staat. Een goed slot met een ART-keurmerk is bij veel verzekeraars een voorwaarde; zonder het juiste slot keren ze niet uit.</p>
+<p>Let ook op de accu. Een nieuwe accu kost volgens de ANWB ${h.eur(K(h).accu_vervangen_min)} tot ${h.eur(K(h).accu_vervangen_max)}. Wordt alleen de accu gestolen, dan vergoedt niet elke polis dat. Kijk wat uw polis zegt over losse onderdelen. Wat de accu doet en hoe lang hij meegaat, staat op ${h.a('elektrische-fiets-accu', 'de accupagina')}.</p>`,
+  },
+  en: {
+    slug: 'e-bike-insurance', nav: 'E-bike insurance: worth it?', menu: 'Insurance', card: 'Premium against your bike’s value, year by year.',
+    title: 'E-bike insurance Netherlands 2026: needed, and how long?',
+    description: 'E-bike insurance in the Netherlands 2026: optional for an e-bike, compulsory for a speed pedelec. See each year what share of its value the premium takes.',
+    h1: 'E-bike insurance in the Netherlands: up to which year is the premium worth it?',
+    intro: 'E-bike insurance is optional in the Netherlands. Enter the bike’s price and your monthly premium. You see what share of the bike’s value you pay in premium that year.',
+    resume: (h) => `Insurance for an ordinary electric bike is not compulsory in the Netherlands; for a speed pedelec, third-party insurance is, because it counts as a moped. So the real question is whether theft and damage cover for your e-bike is worth it. What counts is how the premium compares with what the bike is still worth. According to the ANWB, a new bike loses ${K(h).afschrijving_pct[0]}% of its value in the first year and ${K(h).afschrijving_pct[1]}% in the second and third. The premium usually does not fall with it, except on a declining policy. So the premium’s share of the value rises every year. The ANWB cites about ${h.eur(K(h).verzekering_jaar)} a year for insurance. What matters most is whether the policy pays the new value or the current value after theft, and for how many years. <!--ex-->For a ${h.eur(X(h).prijs)} bike at ${h.eur(X(h).verzekering)} a month, the premium is ${h.pct(h.M.verzekering({ prijs: X(h).prijs, premieMaand: X(h).verzekering, jaar: 1 }).aandeel * 100, 1)} of the value in year one and ${h.pct(h.M.verzekering({ prijs: X(h).prijs, premieMaand: X(h).verzekering, jaar: 4 }).aandeel * 100, 1)} in year four.<!--/ex-->`,
+    faqs: (h) => [
+      { q: 'Is my e-bike already covered by my Dutch home contents insurance?', a: 'Sometimes, but only partly. Many contents policies (inboedelverzekering) cover a bike only if it is stolen from a locked space in or at your home, often up to a maximum. Theft in the street or at the station is usually excluded. Read the terms of your own policy.' },
+      { q: 'What is the difference between new value and current value?', a: `With new value you receive the price of a comparable new bike after theft; with current value, what your bike was worth at that moment. After three years that is ${h.pct(h.M.waardeNa(100, 3), 0)} of the new price under the ANWB depreciation. Many policies pay new value for the first one to three years and current value after that.` },
+      { q: 'Does a speed pedelec have to be insured?', a: 'Yes. A speed pedelec is legally a moped and must have third-party insurance before it goes on a public road. That covers damage to others. Theft of and damage to the bike itself are not included; for that you need extra cover.' },
+    ],
+    body: (h) => `
+<h2>E-bike insurance: premium against value, over four years</h2>
+<p>The table keeps the premium flat and lets the bike’s value fall as the ANWB describes. After year three the ANWB gives no further depreciation, so for year four we use the value after three years, which makes the percentage too low rather than too high.</p>
+${h.table(['Year', 'Value at the start', 'Premium a year', 'Premium as share of value'], [1, 2, 3, 4].map((j) => { const x = h.M.verzekering({ prijs: X(h).prijs, premieMaand: X(h).verzekering, jaar: j }); return [String(j), h.eur(x.waarde), h.eur(x.premie), h.pct(x.aandeel * 100, 1)]; }), `${h.eur(X(h).prijs)} bike, premium ${h.eur(X(h).verzekering)} a month`)}
+<h2>When insuring makes sense</h2>
+<p>For the first two years it is nearly always sensible: the bike is then worth most and most wanted by thieves. After that, it depends on where you park it. If it stands at a station or in the street every day, the risk weighs more than if it spends the night in a locked shed. A good lock with the Dutch ART quality mark is a condition at many insurers; without the right lock they do not pay out.</p>
+<p>Mind the battery too. A new battery costs ${h.eur(K(h).accu_vervangen_min)} to ${h.eur(K(h).accu_vervangen_max)} according to the ANWB. If only the battery is stolen, not every policy covers it. Check what your policy says about separate parts. What the battery does and how long it lasts is on ${h.a('elektrische-fiets-accu', 'the battery page')}.</p>`,
+  },
+});

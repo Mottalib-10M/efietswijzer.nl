@@ -1,0 +1,25 @@
+---
+/** Insluitbare pagina (iframe) : de kostenrekenhulp zonder navigatie. noindex, niet in de sitemap (astro.config). */
+import '../../styles/global.css';
+import MiniSim from '../../components/calc/MiniSim';
+import { SITE_URL, SITE_NAMES, LANG_TAGS } from '../../data/site-config';
+import { P } from '../../lib/engine/params';
+import { displayDate } from '../../lib/format';
+const lang = 'en';
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{SITE_NAMES[lang]} – widget</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={`${SITE_URL}/${lang}/`} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  </head>
+  <body class="bg-white p-2 text-navy-900">
+    <MiniSim client:load kind="kosten" lang={lang} />
+    <p class="mt-2 text-center text-xs text-navy-700"><a href={`${SITE_URL}/${lang}/`} target="_blank" rel="noopener" class="underline">{SITE_NAMES[lang]}</a> · {lang === 'nl' ? 'onafhankelijke rekenhulp van Radif Partners, gegevens gelezen op' : 'independent calculator by Radif Partners, data read on'} {displayDate(P.retrieved_at, LANG_TAGS[lang])}</p>
+    <p class="mt-1 text-center text-xs text-navy-700">{lang === 'nl' ? 'Zonder foto’s; foto’s op de site onder vrije licentie (CC BY / CC BY-SA, ' : 'No photos here; photos on the site under free licences (CC BY / CC BY-SA, '}<a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank" class="underline">CC BY 4.0</a>{lang === 'nl' ? '), aangepast door Radif Partners.' : '), adapted by Radif Partners.'}</p>
+  </body>
+</html>

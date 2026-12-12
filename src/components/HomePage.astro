@@ -1,0 +1,30 @@
+---
+/** Startpagina (pijlerpagina, MASTERFACTORY §5 en §10.5) : de vraag op de band, de rekenhulp erop, het citeerbare blok,
+ *  de modellen in foto's, de ingangen per situatie en de volledige tekst uit src/content/accueil.ts. */
+import PageLayout from '../layouts/PageLayout.astro';
+import Kop from './Kop.astro';
+import ModelGrid from './ModelGrid.astro';
+import { HOME, HOME_SOURCES } from '../content/accueil';
+import { route, type Locale } from '../i18n/routes';
+import { navCategories } from '../i18n/nav';
+import { helpers } from '../lib/helpers';
+import { bronnen } from '../lib/bronnen';
+import { faqSchema, organizationSchema, websiteSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const x = HOME[lang];
+const H = helpers(lang);
+const nl = lang === 'nl';
+const path = route('home', lang);
+const faqs = x.faqs(H);
+const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ name: x.h1, description: x.description, path, lang }), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), faqSchema(faqs, lang)];
+---
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} sources={bronnen(HOME_SOURCES, lang)} hero={{ h1: x.h1, intro: x.intro, outil: true }}>
+  <Kop lang={lang} kind="kosten" resume={x.resume(H)} id="home" href={route('elektrische-fiets-vergelijken', lang)} />
+  <ModelGrid lang={lang} titel={nl ? 'De modellen waar Nederland naar zoekt' : 'The models the Netherlands searches for'} />
+  <aside class="bloc-teinte mt-8" aria-label={nl ? 'Rekenhulpen per situatie' : 'Calculators by situation'}>
+    <p class="text-sm font-semibold text-navy-900">{nl ? 'Andere vraag? Kies uw situatie:' : 'Another question? Pick your situation:'}</p>
+    <div class="mt-2 grid gap-4 sm:grid-cols-3">{navCategories(lang).map((c) => <article><p class="text-sm font-semibold text-navy-900">{c.label}</p><ol class="mt-1 list-none space-y-1 pl-0 text-sm">{c.links.filter((l) => l.href !== path).map((l) => <li><a href={l.href} class="text-accent-700 underline">{l.label}</a></li>)}</ol></article>)}</div>
+  </aside>
+  <Fragment slot="fond"><Fragment set:html={x.body(H)} /></Fragment>
+</PageLayout>

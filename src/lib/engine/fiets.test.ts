@@ -1,0 +1,42 @@
+/** Moteur : règles aux bornes (Rijksoverheid, règlement 168/2013), barème Belastingdienst, décote ANWB, casque 2027. */
+import { describe, expect, it } from 'vitest';
+import * as M from './fiets';
+describe('catégorie', () => {
+  it('25 km/h, 250 W, gashendel 6 km/h : e-bike ; juste au-dessus : speed ; au-delà de 45 : bromfiets', () => {
+    expect(M.categorie({ ondersteuningKmh: 25, watt: 250, gashendelKmh: 6 })).toBe('ebike');
+    expect(M.categorie({ ondersteuningKmh: 26, watt: 250, gashendelKmh: 0 })).toBe('speed');
+    expect(M.categorie({ ondersteuningKmh: 25, watt: 251, gashendelKmh: 0 })).toBe('speed');
+    expect(M.categorie({ ondersteuningKmh: 25, watt: 250, gashendelKmh: 7 })).toBe('bromfiets');
+    expect(M.categorie({ ondersteuningKmh: 46, watt: 1000, gashendelKmh: 0 })).toBe('bromfiets');
+    expect(M.categorie({ ondersteuningKmh: 45, watt: 4001, gashendelKmh: 0 })).toBe('bromfiets');
+  });
+});
+describe('belasting box 1', () => {
+  it('2026 : 35,75 % jusqu’à 38 883, puis 37,56 %, puis 49,50 %', () => {
+    expect(M.belasting(38883, '2026')).toBeCloseTo(38883 * 0.3575, 2);
+    expect(M.belasting(78426, '2026')).toBeCloseTo(38883 * 0.3575 + (78426 - 38883) * 0.3756, 2);
+    expect(M.belasting(100000, '2026') - M.belasting(99000, '2026')).toBeCloseTo(495, 2);
+    expect(M.marginaal(45000, '2027')).toBe(38.02);
+  });
+  it('bijtelling 7 %, eigen bijdrage jamais sous zéro', () => {
+    const b = M.bijtelling({ prijs: 2000, loon: 30000, eigenBijdrageJaar: 0, jaar: '2026' });
+    expect(b.bruto).toBe(140); expect(b.extraBelasting).toBeCloseTo(140 * 0.3575, 6);
+    expect(M.bijtelling({ prijs: 2000, loon: 30000, eigenBijdrageJaar: 500, jaar: '2026' }).netto).toBe(0);
+  });
+});
+describe('décote, coûts, casque', () => {
+  it('ANWB : 30 %, 20 %, 20 % puis arrêt', () => {
+    expect(M.waardeNa(1000, 1)).toBeCloseTo(700); expect(M.waardeNa(1000, 3)).toBeCloseTo(448); expect(M.waardeNa(1000, 9)).toBeCloseTo(448);
+  });
+  it('coût par an : 0 km donne un coût par km absent, jamais NaN', () => {
+    expect(M.kostenJaar({ prijs: 3000, km: 0, whkm: 10, onderhoud: 0, verzekeringMaand: 0 }).perKm).toBeNull();
+  });
+  it('casque : né juin 2009 → 18 ans avant le 1-9-2027, pas concerné ; né octobre 2009 → jusqu’au 1-10-2027', () => {
+    expect(M.helm(2009, 6).plichtig).toBe(false);
+    const x = M.helm(2009, 10); expect(x.plichtig).toBe(true); expect(x.tot).toBe('2027-10-01');
+    expect(M.helm(2012, 6).leeftijdBijStart).toBe(15);
+  });
+  it('vouwfiets NS : 45 × 86 × 80, dans n’importe quel ordre', () => {
+    expect(M.vouwGratis([80, 45, 86])).toBe(true); expect(M.vouwGratis([46, 80, 80])).toBe(false);
+  });
+});

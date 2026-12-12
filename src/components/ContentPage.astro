@@ -1,0 +1,34 @@
+---
+/** Weergave van een pagina uit src/content/paginas : titel en antwoord op de band, rekenhulp, citeerbaar blok,
+ *  daarna de volledige tekst opgevouwen (MASTERFACTORY §5). FAQ, verwante pagina's, bronnen en auteur : PageLayout. */
+import PageLayout from '../layouts/PageLayout.astro';
+import MiniSim from './calc/MiniSim';
+import Kop from './Kop.astro';
+import ModelGrid from './ModelGrid.astro';
+import { route, ROUTES, type Locale } from '../i18n/routes';
+import { label } from '../i18n/nav';
+import { t } from '../i18n/ui';
+import { pageById } from '../lib/guides';
+import { helpers } from '../lib/helpers';
+import { P } from '../lib/engine/params';
+import { bronnen } from '../lib/bronnen';
+import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
+import type { PageDef } from '../lib/guide-types';
+interface Props { page: PageDef; lang: Locale }
+const { page, lang } = Astro.props;
+const x = page[lang];
+const ui = t(lang);
+const path = route(page.id, lang);
+const H = helpers(lang);
+const parts = x.body(H).split(/<!--mini:([A-Za-z0-9_]+)-->/);
+const faqs = x.faqs(H);
+const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }]), faqSchema(faqs, lang)];
+const related = page.related.filter((id) => ROUTES.some((r) => r.id === id)).map((id) => ({ href: route(id, lang), name: label(id, lang), description: pageById(id)?.[lang].card ?? (lang === 'nl' ? 'Wat kost een e-bike per jaar en per kilometer?' : 'What does an e-bike cost a year and per kilometre?') }));
+---
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={bronnen(page.sources, lang)} breadcrumbs={[{ label: x.nav }]} hero={{ h1: x.h1, intro: x.intro, outil: true }}>
+  <article>
+    <Kop lang={lang} kind={page.mini} resume={x.resume(H)} id={page.id} />
+  </article>
+  {page.galerie && <ModelGrid lang={lang} titel={lang === 'nl' ? 'De modellen in foto’s' : 'The models in photos'} categorie={page.galerie === 'alle' ? undefined : page.galerie} />}
+  <Fragment slot="fond">{parts.map((p, i) => i % 2 === 0 ? <Fragment set:html={p} /> : <div class="not-prose"><MiniSim client:load kind={p} lang={lang} /></div>)}</Fragment>
+</PageLayout>

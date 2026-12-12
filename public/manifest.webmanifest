@@ -1,0 +1,21 @@
+{
+ "name": "E-fiets Wijzer",
+ "short_name": "E-fiets Wijzer",
+ "description": "Elektrische fiets 2026-2027: modellen met prijs en accu, regels voor fatbike en speed pedelec, kosten per jaar en de bijtelling van de fiets van de zaak.",
+ "start_url": "/nl/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#21468B",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

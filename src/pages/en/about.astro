@@ -1,0 +1,24 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+import { AUTHOR_NAME, AUTHOR_ROLE, CONTACT_EMAIL, LANG_TAGS } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { displayDate } from '../../lib/format';
+import { P, MODELLEN } from '../../lib/engine/params';
+const lang = 'en';
+---
+<ServicePage lang={lang} id="about" title="E-fiets Wijzer: who runs the site, and with which data" description="Who publishes E-fiets Wijzer, why we work from manufacturer data and official Dutch rules, where the photos come from and how to report a wrong price or rule." h1="About E-fiets Wijzer" intro="An independent guide to electric bikes in the Netherlands, with no sales, no commission and no account.">
+  <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+  <p>E-fiets Wijzer is published by Radif Partners. It answers the questions that come up as soon as someone considers an e-bike in the Netherlands: which type suits my trips, what does it cost a year, may my child ride a fat bike, and what does a company bike mean for my salary?</p>
+  <h2>Why this site</h2>
+  <p>Most of what you read about e-bikes comes from shops, brands, lease firms and insurers. Their information is often right, but it serves a sale. We wanted one place where the data of {MODELLEN.length} widely searched models sits side by side on the same basis, where the yearly cost is calculated, and where the rules for fat bikes and speed pedelecs appear as the government sets them, including what changes in 2027.</p>
+  <h2>Where the data comes from</h2>
+  <p>Models: the manufacturers’ product pages, read on the date shown on each model page. Rules: the Dutch government and EU Regulation 168/2013. Company-bike tax and tax brackets: the Dutch Tax Administration. Electricity price: Statistics Netherlands (CBS). Loss of value, maintenance and battery cost: the ANWB motoring club, the only non-official source, labelled as such. Updated on {displayDate(P.retrieved_at, LANG_TAGS[lang])}; the method is on the <a href={route('method', lang)}>method page</a>.</p>
+  <h2>The photos</h2>
+  <p>Every photo comes from Wikimedia Commons or Flickr under a free licence that allows reuse. The author and licence appear under each photo. We would rather show no photo than one whose origin or model is uncertain.</p>
+  <h2>What we do not do</h2>
+  <p>We sell no bikes, arrange no lease or insurance and receive nothing from brands or shops. We do not road-test bikes: for ride comfort, see consumer organisations. Everything runs in your browser; what you enter never leaves your device.</p>
+  <h2>In Dutch too</h2>
+  <p>Every page also exists in Dutch, the language of the official sources we cite.</p>
+  <h2>Report an error</h2>
+  <p>If a price, battery or rule is out of date: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See also the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+</ServicePage>

@@ -1,0 +1,31 @@
+import { route, type Locale } from './routes';
+import { PAGES, pageById } from '../lib/guides';
+import { MODELLEN, type Model } from '../lib/engine/params';
+export interface NavLink { href: string; label: string } export interface NavCategory { label: string; links: NavLink[] }
+const CORE: Record<Locale, Record<string, string>> = {
+  nl: { home: 'Kosten van een e-bike', method: 'Methode en bronnen', about: 'Over ons', widget: 'Rekenhulp insluiten', contact: 'Contact', editorial: 'Redactiebeleid', privacy: 'Privacy', terms: 'Colofon', cookies: 'Cookies' },
+  en: { home: 'Cost of an e-bike', method: 'Method and sources', about: 'About', widget: 'Embed the calculator', contact: 'Contact', editorial: 'Editorial policy', privacy: 'Privacy', terms: 'Legal notice', cookies: 'Cookies' },
+};
+const modelLabel = (id: string) => { const m = MODELLEN.find((x: Model) => `model-${x.id}` === id); return m ? `${m.merk} ${m.model}` : undefined; };
+export const label = (id: string, lang: Locale) => CORE[lang][id] ?? pageById(id)?.[lang].nav ?? modelLabel(id) ?? id;
+const link = (id: string, lang: Locale): NavLink => ({ href: route(id, lang), label: label(id, lang) });
+/** Menu par situation du lecteur (trame 2026-11-25) : 3 rubriques, chaque lien dit la question qu'il règle. */
+const SITUATIONS: Record<Locale, Array<{ label: string; sub: string; group: string }>> = {
+  nl: [
+    { label: 'Fiets kiezen', sub: 'Welke e-bike past bij mij?', group: 'kiezen' },
+    { label: 'Regels', sub: 'Wat mag ik, met of zonder helm?', group: 'regels' },
+    { label: 'Kosten', sub: 'Wat kost hij per jaar of per maand?', group: 'kosten' },
+  ],
+  en: [
+    { label: 'Choose a bike', sub: 'Which e-bike suits me?', group: 'kiezen' },
+    { label: 'Rules', sub: 'What is allowed, helmet or not?', group: 'regels' },
+    { label: 'Costs', sub: 'What does it cost a year or a month?', group: 'kosten' },
+  ],
+};
+export const navCategories = (lang: Locale): Array<NavCategory & { sub: string }> => SITUATIONS[lang].map((c) => ({ label: c.label, sub: c.sub,
+  links: [...(c.group === 'kosten' ? [{ href: route('home', lang), label: CORE[lang].home }] : []), ...PAGES.filter((p) => p.group === c.group).map((p) => ({ href: route(p.id, lang), label: p[lang].menu }))] }));
+export const navDirect = (_lang: Locale): NavLink[] => [];
+export const footerColumns = (lang: Locale): NavCategory[] => [...navCategories(lang),
+  { label: lang === 'nl' ? 'Modellen' : 'Models', links: MODELLEN.map((m) => ({ href: route(`model-${m.id}`, lang), label: `${m.merk} ${m.model}` })) },
+  { label: lang === 'nl' ? 'De site' : 'Site', links: ['home', 'method', 'about', 'contact', 'editorial', 'widget', 'terms', 'privacy', 'cookies'].map((i) => link(i, lang)) }];
+export const popularLinks = (_lang: Locale): NavLink[] => [];

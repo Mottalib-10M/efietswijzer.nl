@@ -1,0 +1,70 @@
+---
+/** Methode en bronnen (vertrouwenspagina, MASTERFACTORY §8.2) : gegevens, formules, aannames, grenzen, bronnen met datum. */
+import PageLayout from '../layouts/PageLayout.astro';
+import Sources from './Sources.astro';
+import { route, type Locale } from '../i18n/routes';
+import { P, PRIJZEN, MODELLEN } from '../lib/engine/params';
+import * as M from '../lib/engine/index';
+import { helpers } from '../lib/helpers';
+import { breadcrumbSchema, webPageSchema } from '../lib/seo';
+import { CONTACT_EMAIL } from '../data/site-config';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const nl = lang === 'nl';
+const h = helpers(lang);
+const title = nl ? 'E-fiets Wijzer: methode, formules en bronnen voor 2026' : 'E-fiets Wijzer: method, formulas and sources for 2026';
+const description = nl ? 'Hoe E-fiets Wijzer rekent: fabrieksgegevens per model, kosten per jaar met ANWB-afschrijving en CBS-stroomprijs, de bijtelling en de regels van de overheid.' : 'How E-fiets Wijzer calculates: manufacturer data per model, yearly cost with ANWB depreciation and CBS electricity price, company-bike tax and the Dutch rules.';
+const h1 = nl ? 'Methode en bronnen' : 'Method and sources';
+const path = route('method', lang);
+const v = P.exemple.valeurs, K = P.kosten, F = P.fiscaal, T26 = F.tarieven['2026'], T27 = F.tarieven['2027'];
+const k = M.kostenJaar({ prijs: v.prijs, km: v.km, whkm: M.mediaanWhKm(), onderhoud: v.onderhoud, verzekeringMaand: v.verzekering });
+const b = M.bijtelling({ prijs: v.prijs, loon: v.loon, eigenBijdrageJaar: 0, jaar: '2026' });
+const merken = [...new Set(MODELLEN.map((m) => m.merk))].join(', ');
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: nl ? 'Start' : 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]} hero={{ h1, intro: nl ? 'Hoe elk getal op deze site tot stand komt: de bron, de formule en de datum waarop we de bron lazen.' : 'How every figure on this site is produced: the source, the formula and the date we read the source.' }}>
+  {nl ? (
+  <div class="prose prose-slate max-w-none">
+    <p>Regels, bedragen en modelgegevens staan in drie bestanden: de parameters (gelezen op {h.date(P.retrieved_at)}), de stroomprijs van het CBS en de modellen. Geen pagina typt een getal met de hand: tekst, tabellen en rekenhulpen gebruiken dezelfde functies.</p>
+    <h2>1. Modellen: de productpagina van de fabrikant</h2>
+    <p>Voor elk van de {MODELLEN.length} modellen ({merken}) lazen we de pagina van het merk zelf: de laagste en hoogste adviesprijs, de aangeboden accu’s, de motor en het koppel, het gewicht (met of zonder accu, zoals het merk het zegt), het opgegeven bereik en de versnelling. Wat het merk niet noemt, laten we leeg. Een model zonder foto onder een vrije licentie nemen we niet op.</p>
+    <h2>2. Verbruik</h2>
+    <p>Verbruik per kilometer = grootste accu (Wh) gedeeld door het midden van het opgegeven bereik. Het middelste verbruik van alle modellen met een opgegeven bereik is {h.num(M.mediaanWhKm(), 1)} Wh per km; dat gebruiken we waar een fiets geen bereik noemt of waar u zelf een prijs invult. Het is een vergelijkingsmaat: fabrikanten meten onder gunstige omstandigheden.</p>
+    <h2>3. Kosten per jaar</h2>
+    <p>Waardeverlies = (prijs min waarde na drie jaar) gedeeld door drie, met de afschrijving van de ANWB: {K.afschrijving_pct.join(', ')}% in jaar 1, 2 en 3. Stroom = kilometers × verbruik ÷ 1000 × {h.eur(PRIJZEN.stroom.per_kwh, 4)} per kWh (CBS, variabel leveringstarief plus energiebelasting inclusief btw, {h.maand(PRIJZEN.maand)}). Accu = ({h.eur(K.accu_vervangen_min)} + {h.eur(K.accu_vervangen_max)}) ÷ 2 gedeeld door ({K.accu_jaren_min} + {K.accu_jaren_max}) ÷ 2 jaar = {h.eur(M.accuReserveJaar())} per jaar. Onderhoud en verzekering vult u in; de voorbeeldwaarden ({h.eur(v.onderhoud)} en {h.eur(v.verzekering)} per maand) volgen de ANWB. Voorbeeld: {h.eur(v.prijs)}, {h.num(v.km)} km geeft {h.eur(k.totaal)} per jaar.</p>
+    <h2>4. Fiets van de zaak</h2>
+    <p>Bijtelling = {F.bijtelling_pct}% van de adviesprijs, min een eigen bijdrage (nooit onder nul). Extra belasting = belasting over (loon + bijtelling) min belasting over het loon, met de schijven van 2026 ({h.num(T26.pct[0], 2)}%, {h.num(T26.pct[1], 2)}%, {h.num(T26.pct[2], 2)}%; grenzen {h.eur(T26.grenzen[0])} en {h.eur(T26.grenzen[1])}) of van de voorlopige aanslag 2027 ({h.num(T27.pct[0], 2)}%, {h.num(T27.pct[1], 2)}%, {h.num(T27.pct[2], 2)}%; grenzen {h.eur(T27.grenzen[0])} en {h.eur(T27.grenzen[1])}). Heffingskortingen rekenen we niet mee. Voorbeeld: {h.eur(v.prijs)} bij {h.eur(v.loon)} loon geeft {h.eur(b.perMaand, 2)} per maand.</p>
+    <h2>5. Regels</h2>
+    <p>De indeling e-bike, speed pedelec of bromfiets volgt de grenzen van de Rijksoverheid en verordening 168/2013: ondersteuning tot {P.regels.ebike_max_kmh} km/h, {P.regels.ebike_max_w} W, gashendel tot {P.regels.gashendel_max_kmh} km/h; speed pedelec tot {P.regels.speed_max_kmh} km/h en {h.num(P.regels.speed_max_w)} W. De helmplicht onder de {P.regels.helm_plicht_tot} rekent met de beoogde ingang van {h.date(P.regels.helm_start)} uit het voorstel, en met de eerste dag van de geboortemaand. Een aankondiging, zoals de minimumleeftijd van {P.regels.fatbike_min_leeftijd} jaar voor fatbikes, staat altijd als aankondiging vermeld.</p>
+    <h2>6. Trein en tijd</h2>
+    <p>Vouwfiets: gratis als alle drie de gevouwen maten binnen {P.trein.vouw_max_cm.join(' × ')} cm vallen (NS). Fietskaarten per jaar = ritten per week × 46 werkweken × {h.eur(P.trein.fietskaart_dal, 2)}; het aantal werkweken is onze aanname. Speed pedelec: rijtijd bij {P.regels.speed_kmh_fietspad_binnen} km/h binnen en {P.regels.speed_kmh_fietspad_buiten} km/h buiten de bebouwde kom, tegen {P.regels.ebike_max_kmh} km/h op een e-bike, zonder stoplichten en wind.</p>
+    <h2>7. Wat we niet meenemen</h2>
+    <ul><li>Kortingen, inruil, financiering en accessoires.</li><li>Gemeentelijke subsidies en regelingen van werkgevers buiten het fietsplan.</li><li>Afschrijving na het derde jaar: daarvoor geeft de ANWB geen cijfer.</li><li>Ritten in de praktijk: wind, kou en gewicht.</li></ul>
+    <h2>8. Controle</h2>
+    <p>De rekenfuncties worden automatisch getest: de belastingschijven op hun grenzen, de afschrijving, de categorieën op de randen (25 en 45 km/h, 6 km/h gashendel), de helmplicht rond de achttiende verjaardag, en dat elke rekenhulp nooit een leeg of onmogelijk getal toont.</p>
+    <Sources lang={lang} ouvert intro="Elk getal op deze site komt uit een van deze bronnen, gelezen op" />
+    <p>Fout gezien? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+  </div>
+  ) : (
+  <div class="prose prose-slate max-w-none">
+    <p>Rules, amounts and model data live in three files: the parameters (read on {h.date(P.retrieved_at)}), the Statistics Netherlands electricity price and the models. No page types a number by hand: text, tables and calculators use the same functions.</p>
+    <h2>1. Models: the manufacturer’s product page</h2>
+    <p>For each of the {MODELLEN.length} models ({merken}) we read the brand’s own page: the lowest and highest recommended price, the batteries offered, the motor and its torque, the weight (with or without battery, as the brand says), the stated range and the gears. What the brand does not state, we leave blank. A model without a freely licensed photo is not included.</p>
+    <h2>2. Consumption</h2>
+    <p>Consumption per kilometre = largest battery (Wh) divided by the middle of the stated range. The median across all models with a stated range is {h.num(M.mediaanWhKm(), 1)} Wh per km; we use it where a bike gives no range or where you enter your own price. It is a yardstick: manufacturers measure in favourable conditions.</p>
+    <h2>3. Yearly cost</h2>
+    <p>Loss of value = (price minus value after three years) divided by three, with the ANWB depreciation: {K.afschrijving_pct.join(', ')}% in years 1, 2 and 3. Electricity = kilometres × consumption ÷ 1000 × {h.eur(PRIJZEN.stroom.per_kwh, 4)} per kWh (CBS, variable supply tariff plus energy tax including VAT, {h.maand(PRIJZEN.maand)}). Battery = ({h.eur(K.accu_vervangen_min)} + {h.eur(K.accu_vervangen_max)}) ÷ 2 divided by ({K.accu_jaren_min} + {K.accu_jaren_max}) ÷ 2 years = {h.eur(M.accuReserveJaar())} a year. You enter maintenance and insurance; the example values ({h.eur(v.onderhoud)} and {h.eur(v.verzekering)} a month) follow the ANWB. Example: {h.eur(v.prijs)}, {h.num(v.km)} km gives {h.eur(k.totaal)} a year.</p>
+    <h2>4. Company bike</h2>
+    <p>Addition = {F.bijtelling_pct}% of the recommended price, minus any own contribution (never below zero). Extra tax = tax on (salary + addition) minus tax on salary, with the 2026 brackets ({h.num(T26.pct[0], 2)}%, {h.num(T26.pct[1], 2)}%, {h.num(T26.pct[2], 2)}%; limits {h.eur(T26.grenzen[0])} and {h.eur(T26.grenzen[1])}) or those of the 2027 provisional assessment ({h.num(T27.pct[0], 2)}%, {h.num(T27.pct[1], 2)}%, {h.num(T27.pct[2], 2)}%; limits {h.eur(T27.grenzen[0])} and {h.eur(T27.grenzen[1])}). Tax credits are not included. Example: {h.eur(v.prijs)} at a {h.eur(v.loon)} salary gives {h.eur(b.perMaand, 2)} a month.</p>
+    <h2>5. Rules</h2>
+    <p>The e-bike, speed pedelec or moped categories follow the limits of the Dutch government and Regulation 168/2013: assistance up to {P.regels.ebike_max_kmh} km/h, {P.regels.ebike_max_w} W, throttle up to {P.regels.gashendel_max_kmh} km/h; speed pedelec up to {P.regels.speed_max_kmh} km/h and {h.num(P.regels.speed_max_w)} W. The helmet rule under {P.regels.helm_plicht_tot} uses the intended start of {h.date(P.regels.helm_start)} from the proposal, and the first day of the birth month. An announcement, such as the minimum age of {P.regels.fatbike_min_leeftijd} for fat bikes, is always labelled as one.</p>
+    <h2>6. Train and time</h2>
+    <p>Folding bike: free if all three folded dimensions are within {P.trein.vouw_max_cm.join(' × ')} cm (NS). Bike tickets a year = trips a week × 46 working weeks × {h.eur(P.trein.fietskaart_dal, 2)}; the number of working weeks is our assumption. Speed pedelec: riding time at {P.regels.speed_kmh_fietspad_binnen} km/h in and {P.regels.speed_kmh_fietspad_buiten} km/h outside built-up areas, against {P.regels.ebike_max_kmh} km/h on an e-bike, without traffic lights or wind.</p>
+    <h2>7. What we leave out</h2>
+    <ul><li>Discounts, trade-ins, financing and accessories.</li><li>Municipal subsidies and employer schemes outside the bike plan.</li><li>Depreciation after year three: the ANWB gives no figure for it.</li><li>Real-world riding: wind, cold and weight.</li></ul>
+    <h2>8. Checks</h2>
+    <p>The calculation functions are tested automatically: the tax brackets at their limits, the depreciation, the categories at their edges (25 and 45 km/h, 6 km/h throttle), the helmet rule around the eighteenth birthday, and that no calculator ever shows an empty or impossible figure.</p>
+    <Sources lang={lang} ouvert intro="Every figure on this site comes from one of these sources, read on" />
+    <p>Spotted an error? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+  </div>
+  )}
+</PageLayout>

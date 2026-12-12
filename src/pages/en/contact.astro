@@ -1,0 +1,18 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { CONTACT_EMAIL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<ServicePage lang={lang} id="contact" title="Contact E-fiets Wijzer: errors, questions, embedding" description="Write to E-fiets Wijzer: report a changed price or rule, ask a question about a calculation, or place the e-bike cost calculator on your own site free of charge." h1="Contact" intro="One email address for errors, questions about a calculation and embedding the calculator.">
+  <p>Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>; we read messages every week. We are not a bike shop and cannot reserve, repair or recommend a bike.</p>
+  <h2>Report an error</h2>
+  <p>Name the page and the figure you believe is wrong, ideally with the source: the manufacturer’s or the government’s page. We do not need personal papers such as a payslip. How we handle reports is in the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+  <h2>What we cannot help with</h2>
+  <p>No personal tax advice on your bike scheme and no legal advice after a fine: for that, see the Dutch Tax Administration, your employer or a lawyer. No brokering of purchases, leases or insurance.</p>
+  <h2>The calculator on your site</h2>
+  <p>Cycling associations, employers and local media may embed the cost calculator free of charge: see <a href={route('widget', lang)}>embed the calculator</a>.</p>
+  <h2>Publisher</h2>
+  <LegalIdentity lang={lang} />
+</ServicePage>

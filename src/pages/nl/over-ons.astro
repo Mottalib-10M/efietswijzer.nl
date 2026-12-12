@@ -1,0 +1,24 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+import { AUTHOR_NAME, AUTHOR_ROLE, CONTACT_EMAIL, LANG_TAGS } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { displayDate } from '../../lib/format';
+import { P, MODELLEN } from '../../lib/engine/params';
+const lang = 'nl';
+---
+<ServicePage lang={lang} id="about" title="E-fiets Wijzer: wie de site maakt, en met welke gegevens" description="Wie E-fiets Wijzer uitgeeft, waarom we met fabrieksgegevens en officiële regels werken, waar de foto’s vandaan komen en hoe u een verkeerde prijs meldt." h1="Over E-fiets Wijzer" intro="Een onafhankelijke gids over de elektrische fiets in Nederland, zonder verkoop, zonder provisie en zonder account.">
+  <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+  <p>E-fiets Wijzer is een site van Radif Partners. Hij beantwoordt de vragen die opkomen zodra iemand een e-bike overweegt: welke soort past bij mijn ritten, wat kost hij per jaar, mag mijn kind op een fatbike, en wat betekent een fiets van de zaak voor mijn loon?</p>
+  <h2>Waarom deze site</h2>
+  <p>Over e-bikes leest u vooral bij winkels, merken, leasebedrijven en verzekeraars. Hun informatie klopt vaak, maar dient een verkoop. Wij wilden één plek waar de gegevens van {MODELLEN.length} veelgezochte modellen op dezelfde manier naast elkaar staan, waar de kosten per jaar worden uitgerekend, en waar de regels voor fatbike en speed pedelec staan zoals de overheid ze vastlegt, met wat er in 2027 verandert.</p>
+  <h2>Waar de gegevens vandaan komen</h2>
+  <p>Modellen: de productpagina’s van de fabrikanten, gelezen op de datum die op elke fiche staat. Regels: de Rijksoverheid en de Europese verordening 168/2013. Bijtelling en belastingschijven: de Belastingdienst. Stroomprijs: het CBS. Waardeverlies, onderhoud en accukosten: de ANWB, als enige niet-officiële bron, en zo vermeld. Bijgewerkt op {displayDate(P.retrieved_at, LANG_TAGS[lang])}; de rekenwijze staat in de <a href={route('method', lang)}>methode</a>.</p>
+  <h2>De foto’s</h2>
+  <p>Elke foto komt van Wikimedia Commons of Flickr, onder een vrije licentie die hergebruik toestaat. Onder elke foto staan de maker en de licentie. We tonen liever geen foto dan een foto waarvan de herkomst of het model niet vaststaat.</p>
+  <h2>Wat we niet doen</h2>
+  <p>We verkopen geen fietsen, sluiten geen lease of verzekering af en krijgen niets van merken of winkels. We testen geen fietsen op de weg: een oordeel over rijcomfort vindt u bij consumentenorganisaties. Alles rekent in uw browser; wat u invult, verlaat uw toestel niet.</p>
+  <h2>Ook in het Engels</h2>
+  <p>Elke pagina staat ook in het Engels, voor wie in Nederland woont of werkt en de Nederlandse termen als bijtelling en speed pedelec nog niet kent.</p>
+  <h2>Een fout melden</h2>
+  <p>Klopt een prijs, accu of regel niet meer: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Zie ook het <a href={route('editorial', lang)}>redactiebeleid</a>.</p>
+</ServicePage>

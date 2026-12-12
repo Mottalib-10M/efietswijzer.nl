@@ -1,0 +1,20 @@
+{
+ "accent": "#21468B",
+ "symbol": "e",
+ "variants": [
+  {
+   "file": "og-nl.png",
+   "title": "Elektrische fiets 2026-2027\nmodellen, regels en kosten",
+   "subtitle": "Fatbike · speed pedelec · bakfiets · fiets van de zaak",
+   "badge": "Rijksoverheid, RDW, Belastingdienst en fabrikanten, gedateerd",
+   "brand": "E-fiets Wijzer"
+  },
+  {
+   "file": "og-en.png",
+   "title": "Electric bikes in the Netherlands 2026-2027\nmodels, rules and costs",
+   "subtitle": "Fat bike · speed pedelec · cargo bike · company bike",
+   "badge": "Dutch government, RDW, Tax Administration, dated",
+   "brand": "E-fiets Wijzer"
+  }
+ ]
+}

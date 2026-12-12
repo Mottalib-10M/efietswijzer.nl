@@ -1,0 +1,50 @@
+import { definePage } from '../../lib/guide-types';
+import type { Helpers } from '../../lib/guide-types';
+const alle = (h: Helpers) => [...h.M.MODELLEN].sort((a, b) => a.prijs - b.prijs);
+const verbruik = (h: Helpers, nl: boolean) => { const l = h.M.MODELLEN.filter((m) => h.M.whPerKm(m) !== null).sort((a, b) => (h.M.whPerKm(a) ?? 0) - (h.M.whPerKm(b) ?? 0));
+  return h.table(nl ? ['Model', 'Grootste accu', 'Bereik (fabrikant)', 'Afgeleid verbruik'] : ['Model', 'Largest battery', 'Range (manufacturer)', 'Derived consumption'],
+    l.map((m) => [h.fiche(m), `${h.num(h.M.maxWh(m) ?? 0)} Wh`, `${h.num(m.bereik_min ?? 0)}–${h.num(m.bereik_max ?? 0)} km`, `${h.num(h.M.whPerKm(m) ?? 0, 1)} Wh/km`]),
+    nl ? 'Verbruik afgeleid uit accu en opgegeven bereik, zuinigste eerst' : 'Consumption derived from battery and stated range, most economical first'); };
+export default definePage({
+  id: 'elektrische-fiets-vergelijken', group: 'kiezen', order: 2, galerie: 'alle', mini: 'vergelijk', related: ['beste-elektrische-fiets', 'elektrische-fiets-accu', 'elektrische-bakfiets'], sources: ['cbsEnergie', 'anwbOnderhoud', 'rvoRegels'],
+  nl: {
+    slug: 'elektrische-fiets-vergelijken', nav: 'Elektrische fietsen vergelijken', menu: 'Modellen vergelijken', card: 'Twee modellen naast elkaar: prijs, accu, gewicht, kosten.',
+    title: 'Elektrische fiets vergelijken 2026: alle modellen met foto',
+    description: 'Elektrische fiets vergelijken in 2026: zet twee modellen naast elkaar op prijs, accu, gewicht en kosten per jaar, met gegevens van de fabrikant en een foto.',
+    h1: 'Elektrische fietsen vergelijken: twee modellen naast elkaar',
+    intro: 'Elektrische fietsen vergelijken doet u hier op fabrieksgegevens. Kies twee modellen: u ziet het verschil in kosten per jaar, en prijs, accu en gewicht naast elkaar; daaronder alle modellen in foto’s.',
+    resume: (h) => { const l = alle(h); return `Vergelijken loont alleen als de getallen op dezelfde manier zijn gemeten. Daarom staan hier alleen gegevens van de fabrikanten zelf: de adviesprijs zoals die op de site van het merk staat, de accu’s die het merk aanbiedt, de motor, het gewicht en het bereik zoals het merk het opgeeft. Elke fiche noemt de datum waarop we de pagina lazen. Waar een fabrikant iets niet noemt, staat er een streepje in plaats van een gok. De ${l.length} modellen lopen van ${h.eur(l[0].prijs)} (${h.naam(l[0])}) tot ${h.eur(l[l.length - 1].prijs)} (${h.naam(l[l.length - 1])}). De rekenhulp zet de kosten per jaar van twee modellen tegenover elkaar, met hetzelfde voorbeeld van kilometers, verzekering en onderhoud, zodat alleen de fiets verschilt. Het verbruik leiden we af uit accu en bereik; het is een vergelijkingsmaat, geen meting op de weg. <!--ex-->Kies twee modellen om het verschil te zien.<!--/ex-->`; },
+    faqs: (h) => [
+      { q: 'Waarom verschilt het bereik zo sterk tussen merken?', a: 'Elke fabrikant meet op zijn eigen manier: in de zuinigste of de sterkste stand, met een lichte of zware rijder, met of zonder wind. Gazelle geeft een tabel per stand, andere merken alleen een maximum. Daarom rekenen wij ook het verbruik per kilometer uit; dat maakt de belofte van de fabrikant beter vergelijkbaar, al blijft het een belofte.' },
+      { q: 'Hoe vaak worden de gegevens bijgewerkt?', a: `We lazen alle productpagina’s op ${h.date(h.P.retrieved_at)} en noemen die datum op elke fiche. Prijzen veranderen vooral bij een nieuw modeljaar, meestal in het najaar. We lezen de pagina’s dan opnieuw en passen de datum aan; een uitverkocht of vervangen model melden we op de fiche.` },
+      { q: 'Kan ik ook modellen vergelijken die hier niet staan?', a: 'Op deze site staan de modellen waar in Nederland het meest naar wordt gezocht en waarvan we een vrije foto en volledige gegevens hadden. Voor een ander model vult u de prijs en de accu zelf in op de startpagina of de accupagina: de rekenhulpen werken met elke fiets.' },
+    ],
+    body: (h) => `
+<h2>Elektrische fietsen vergelijken: alle modellen op prijs</h2>
+${h.modellen(alle(h), 'Alle modellen op deze site, goedkoopste eerst')}
+<h2>Wie is het zuinigst op papier?</h2>
+<p>Deel de grootste accu door het midden van het bereik dat de fabrikant noemt, en u krijgt een verbruik per kilometer. Een laag getal betekent dat de fabrikant veel kilometers belooft per wattuur. Dat zegt ook iets over hoe optimistisch de fabrikant meet: een lichte stadsfiets met een kleine accu en een groot bereik rekent zuinig, een zware bakfiets met een grote accu niet.</p>
+${verbruik(h, true)}
+<p>Wat een volle accu in geld kost, en hoe ver u met uw eigen verbruik komt, rekent u uit op ${h.a('elektrische-fiets-accu', 'de accupagina')}.</p>`,
+  },
+  en: {
+    slug: 'compare-electric-bikes', nav: 'Compare electric bikes', menu: 'Compare models', card: 'Two models side by side: price, battery, weight, cost.',
+    title: 'Compare electric bikes Netherlands 2026: models with photos',
+    description: 'Compare electric bikes in the Netherlands 2026: two models side by side on price, battery, weight and yearly cost, from manufacturers’ figures, with photos.',
+    h1: 'Compare electric bikes: two models side by side',
+    intro: 'Compare electric bikes on manufacturer data. Choose two models: you see the difference in yearly cost, and price, battery and weight side by side; below, every model in photos.',
+    resume: (h) => { const l = alle(h); return `Comparing only pays off if the figures are measured the same way. That is why this page uses only the manufacturers’ own data: the recommended price as shown on the brand’s site, the batteries the brand offers, the motor, the weight and the range as the brand states it. Each model page gives the date we read the page. Where a manufacturer does not state something, there is a dash instead of a guess. The ${l.length} models run from ${h.eur(l[0].prijs)} (${h.naam(l[0])}) to ${h.eur(l[l.length - 1].prijs)} (${h.naam(l[l.length - 1])}). The calculator sets the yearly cost of two models against each other with the same example kilometres, insurance and maintenance, so only the bike differs. We derive consumption from battery and range; it is a yardstick for comparison, not a road measurement. <!--ex-->Choose two models to see the difference.<!--/ex-->`; },
+    faqs: (h) => [
+      { q: 'Why does range differ so much between brands?', a: 'Each manufacturer measures its own way: in the most economical or the strongest mode, with a light or heavy rider, with or without wind. Gazelle gives a table per mode, other brands only a maximum. That is why we also work out consumption per kilometre; it makes the manufacturer’s promise easier to compare, though it remains a promise.' },
+      { q: 'How often is the data updated?', a: `We read all product pages on ${h.date(h.P.retrieved_at)} and show that date on every model page. Prices change mainly with a new model year, usually in autumn. We then read the pages again and update the date; a sold-out or replaced model is flagged on its page.` },
+      { q: 'Can I compare models that are not listed here?', a: 'This site lists the models most searched for in the Netherlands for which we had a free photo and full data. For another model, enter its price and battery yourself on the home page or the battery page: the calculators work with any bike.' },
+    ],
+    body: (h) => `
+<h2>Compare electric bikes: all models by price</h2>
+${h.modellen(alle(h), 'All models on this site, cheapest first')}
+<h2>Which is most economical on paper?</h2>
+<p>Divide the largest battery by the middle of the range the manufacturer gives, and you get consumption per kilometre. A low figure means the maker promises many kilometres per watt-hour. It also says something about how optimistically the maker measures: a light city bike with a small battery and a long range works out economical, a heavy cargo bike with a big battery does not.</p>
+${verbruik(h, false)}
+<p>What a full battery costs in money, and how far your own consumption takes you, is on ${h.a('elektrische-fiets-accu', 'the battery page')}.</p>`,
+  },
+});

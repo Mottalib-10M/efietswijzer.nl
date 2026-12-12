@@ -1,0 +1,18 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { CONTACT_EMAIL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'nl';
+---
+<ServicePage lang={lang} id="contact" title="Contact met E-fiets Wijzer: fouten, vragen en insluiten" description="E-fiets Wijzer schrijven: een veranderde prijs of regel melden, een vraag over een berekening stellen of de kostenrekenhulp voor e-bikes gratis op uw eigen site plaatsen." h1="Contact" intro="Eén e-mailadres voor fouten, vragen over een berekening en het insluiten van de rekenhulp.">
+  <p>Mail naar <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>; we lezen de berichten elke week. We zijn geen fietsenwinkel en kunnen geen fiets reserveren, repareren of aanraden.</p>
+  <h2>Een fout melden</h2>
+  <p>Noem de pagina en het gegeven dat volgens u niet klopt, en het liefst de bron: de pagina van de fabrikant of de overheid. Persoonlijke papieren zoals een loonstrook hebben we niet nodig. Hoe we meldingen afhandelen, staat in het <a href={route('editorial', lang)}>redactiebeleid</a>.</p>
+  <h2>Waar we niet bij helpen</h2>
+  <p>Geen persoonlijk belastingadvies over uw fietsplan en geen juridisch advies na een boete: daarvoor zijn de Belastingdienst, uw werkgever of een jurist. Geen bemiddeling bij koop, lease of verzekering.</p>
+  <h2>De rekenhulp op uw site</h2>
+  <p>Fietsersverenigingen, werkgevers en lokale media mogen de kostenrekenhulp gratis insluiten: zie <a href={route('widget', lang)}>rekenhulp insluiten</a>.</p>
+  <h2>Uitgever</h2>
+  <LegalIdentity lang={lang} />
+</ServicePage>
