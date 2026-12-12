@@ -1,0 +1,6 @@
+captures : / → /nl/, déjà capturée : ignorée
+captures : /nl/ → /nl/, déjà capturée : ignorée
+découpe : pages coupées au plafond : 01-accueil-replis, 03-nl-elektrische-bakfiets-5500, 03-nl-elektrische-bakfiets-5500-replis, 04-nl-modellen-tern-quick-haul-2500-replis, 05-nl-2800-2000, 05-nl-2800-2000-replis
+découpe : 49 image(s), 0 vide(s) retirée(s)
+découpe : 3 lot(s) de testeur écrits (lot-testeur-K.txt : son cas + accueil + menu + 3 page(s), le reste en référence)
+captures : 12 écran(s) de départ dans /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/efietswijzer.nl/reports/test-naif-2026-12-12/tour4/captures · nl-NL Europe/Amsterdam · erreurs JS : 0
