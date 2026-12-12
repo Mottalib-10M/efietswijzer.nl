@@ -1,5 +1,10 @@
 # Photos acceptées après lecture de la licence et contrôle à l'œil (2026-12-12). Une ligne par photo.
 urban-arrow-family  # Tiia Monto, CC BY 4.0 — Family, génération actuelle
 vanmoof-s5-reel     # Sanderadio, CC BY-SA 4.0 — S5 à droite, recadrée
-stromer-st5         # Pokemonprime, CC BY 4.0 — ST5 dérailleur (version précédente, dite en légende), recadrée
-tern-gsd            # TaipeiCyclist, CC BY 4.0 — GSD S10 Gen 3, slogan du stand masqué
+gazelle-makki-load  # conceptphoto.info, CC BY 2.0, Flickr 2024 — Makki Load, modèle au catalogue 2025-2026
+tern-gsd-s10-gen3   # Matti Blume, CC BY-SA 4.0, Commons — GSD S10 Gen 3, Cyclingworld Europe 2025
+brompton-electric-g-line  # Matti Blume, CC BY-SA 4.0 — G Line attestée par le diplôme du stand, 2025
+cube-ams-hybrid-one44     # Matti Blume, CC BY-SA 4.0 — ONE44 C:68X (titre du photographe), 2024, enfants recadrés
+riese-muller-carrie       # Matti Blume, CC BY-SA 4.0 — Carrie 1re version (fin 2024) ; la légende dit Carrie2 actuelle
+tern-orox-s12             # Matti Blume, CC BY-SA 4.0 — Orox S12 (étiquette lisible), Eurobike 2025
+tern-quick-haul           # Matti Blume, CC BY-SA 4.0 — Quick Haul génération actuelle, VELOBerlin 2024

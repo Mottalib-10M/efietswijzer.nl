@@ -2,7 +2,7 @@ import { definePage } from '../../lib/guide-types';
 import type { Helpers } from '../../lib/guide-types';
 const T = (h: Helpers) => h.P.trein;
 export default definePage({
-  id: 'elektrische-vouwfiets', group: 'kiezen', order: 5, mini: 'vouwfiets', related: ['elektrische-fiets-accu', 'elektrische-fiets-vergelijken', 'fiets-van-de-zaak'], sources: ['nsFiets', 'rvoRegels'],
+  id: 'elektrische-vouwfiets', group: 'kiezen', order: 5, galerie: 'vouwfiets', mini: 'vouwfiets', related: ['elektrische-fiets-accu', 'elektrische-fiets-vergelijken', 'fiets-van-de-zaak'], sources: ['nsFiets', 'rvoRegels'],
   nl: {
     slug: 'elektrische-vouwfiets', nav: 'Elektrische vouwfiets', menu: 'Vouwfiets', card: 'Gratis mee in de trein? De NS-maat en de modellen.',
     title: 'Elektrische vouwfiets 2026: gratis in de trein en modellen',
@@ -17,7 +17,7 @@ export default definePage({
     ],
     body: (h) => `
 <h2>Elektrische vouwfiets meten in de winkel</h2>
-<p>Fabrikanten noemen de gevouwen maten niet altijd, en als ze het doen, meten ze soms zonder pedalen of met het zadel helemaal omlaag. Neem in de winkel een rolmaat mee en vouw de fiets zelf in, zoals u dat op het perron zou doen. Meet de langste kant, de hoogte tot het hoogste punt en de breedte op de breedste plek, vaak bij het stuur of de pedalen. Wij tonen hier nog geen vouwfietsmodellen: voor geen enkel actueel model vonden we een foto onder een vrije licentie, en zonder foto maken we geen fiche.</p>
+<p>Fabrikanten noemen de gevouwen maten niet altijd, en als ze het doen, meten ze soms zonder pedalen of met het zadel helemaal omlaag. Neem in de winkel een rolmaat mee en vouw de fiets zelf in, zoals u dat op het perron zou doen. Meet de langste kant, de hoogte tot het hoogste punt en de breedte op de breedste plek, vaak bij het stuur of de pedalen. Op deze site staat voorlopig één elektrische vouwfiets met een eigen fiche: alleen voor die vonden we een foto van het huidige model onder een vrije licentie.</p>
 <h2>Gewicht en accu: de afweging</h2>
 <p>Een kleinere accu maakt een vouwfiets lichter en makkelijker te tillen, maar verkort het bereik. Voor het laatste stuk van station naar werk is dat zelden een probleem: een rit van vijf kilometer heen en terug vraagt maar een klein deel van de accu. Wie de vouwfiets ook voor langere ritten wil gebruiken, kiest een groter model en neemt het extra gewicht op de koop toe. Bij sommige modellen is de accu met één handeling uit te nemen; dan kunt u hem op het werk laden.</p>
 <h2>Regels onderweg</h2>
@@ -37,7 +37,7 @@ export default definePage({
     ],
     body: (h) => `
 <h2>Electric folding bike: measuring it in the shop</h2>
-<p>Manufacturers do not always give folded dimensions, and when they do, they sometimes measure without pedals or with the saddle fully down. Take a tape measure to the shop and fold the bike yourself, as you would on the platform. Measure the longest side, the height to the highest point and the width at the widest place, often at the handlebar or the pedals. We do not show folding-bike models here yet: for no current model did we find a freely licensed photo, and without a photo we make no model page.</p>
+<p>Manufacturers do not always give folded dimensions, and when they do, they sometimes measure without pedals or with the saddle fully down. Take a tape measure to the shop and fold the bike yourself, as you would on the platform. Measure the longest side, the height to the highest point and the width at the widest place, often at the handlebar or the pedals. For now this site has one electric folding bike with its own page: only for that one did we find a freely licensed photo of the current model.</p>
 <h2>Weight and battery: the trade-off</h2>
 <p>A smaller battery makes a folding bike lighter and easier to lift, but shortens the range. For the last stretch from station to office that is rarely a problem: a five-kilometre round trip uses only a small part of the battery. If you also want to use it for longer rides, choose a larger model and accept the extra weight. On some models the battery comes out in one move, so you can charge it at work.</p>
 <h2>Rules on the way</h2>

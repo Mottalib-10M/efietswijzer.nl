@@ -2,7 +2,7 @@
 // `foto.uitsnede` = [x, y, l, h] en fractions de l'image (recadrage sur le modèle), `foto.afdekken` = zones masquées
 // (texte d'un stand), `foto.passend` = image entière sur fond blanc au lieu d'un recadrage (§19 : adaptation déclarée).
 import sharp from 'sharp'; import fs from 'node:fs'; import os from 'node:os';
-const R = `${os.homedir()}/Documents/GitHub/reports/etude-ve-velo-pays-2026-12-12/construction/efietswijzer/photos`;
+const R = `${os.homedir()}/Documents/GitHub/reports/etude-ve-velo-pays-2026-12-12/construction/efietswijzer`;
 const { modellen } = JSON.parse(fs.readFileSync('src/data/modellen.json', 'utf8'));
 const extra = Object.fromEntries(JSON.parse(fs.readFileSync('scripts/nl/modellen-extra.json', 'utf8')).map((e) => [e.id, e]));
 fs.mkdirSync('public/fotos', { recursive: true });
