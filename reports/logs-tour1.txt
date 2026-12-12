@@ -1,0 +1,27 @@
+1/3 check:statique → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/efietswijzer.nl/reports/logs/efietswijzer.nl-statique-2026-12-12T01-47-43.log
+verrou Playwright occupé (/Users/mottalib/Documents/GitHub/.playwright.lock) : en file d'attente, au plus 14400 s ; la commande partira seule
+verrou Playwright : toujours en attente (5 min)
+verrou Playwright : toujours en attente (10 min)
+verrou Playwright pris : départ
+2/3 check:navigateur (sous verrou) → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/efietswijzer.nl/reports/logs/efietswijzer.nl-navigateur-2026-12-12T01-59-34.log
+   - téléphone : premier champ à 887 px, hors du premier écran (844)
+✗ /en/models/urban-arrow-family/
+   - ordinateur : premier champ à 492 px (limite 461)
+   - téléphone : premier champ à 910 px, hors du premier écran (844)
+✗ /en/models/vanmoof-s5/
+   - ordinateur : premier champ à 492 px (limite 461)
+   - téléphone : premier champ à 904 px, hors du premier écran (844)
+✗ /nl/modellen/stromer-st5/
+   - ordinateur : premier champ à 492 px (limite 461)
+   - téléphone : premier champ à 944 px, hors du premier écran (844)
+✗ /nl/modellen/tern-gsd/
+   - ordinateur : premier champ à 492 px (limite 461)
+   - téléphone : premier champ à 874 px, hors du premier écran (844)
+✗ /nl/modellen/urban-arrow-family/
+   - ordinateur : premier champ à 492 px (limite 461)
+   - téléphone : premier champ à 910 px, hors du premier écran (844)
+✗ /nl/modellen/vanmoof-s5/
+   - ordinateur : premier champ à 492 px (limite 461)
+   - téléphone : premier champ à 891 px, hors du premier écran (844)
+check-premier-ecran : 8 page(s) fautive(s) sur 36 page(s) à simulateur (40 pages lues)
+check:navigateur en échec : pas de captures

@@ -40,11 +40,11 @@ const rijen: Array<[string, string]> = [
 ---
 <PageLayout faqChrome title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={[bronFabrikant, ...bronnen(['anwbOnderhoud', 'cbsEnergie'], lang), bronFoto]} breadcrumbs={[{ label: nl ? 'Modellen' : 'Models', href: vergelijk }, { label: M.naam(m) }]} hero={{ h1: x.h1, intro: x.intro, outil: true }}>
   <div class="relative -mt-12 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <div id="outil" data-outil class="carte-outil scroll-mt-24"><MiniSim client:load kind="model" lang={lang} href={vergelijk} defaults={{ m: nr }} locked={['m']} /></div>
     <figure class="carte-outil m-0 overflow-hidden bg-white p-0" data-photo-modele>
       <img src={`/fotos/${m.foto.bestand}`} alt={nl ? `${M.naam(m)}, ${m.foto.toont.nl}` : `${M.naam(m)}, ${m.foto.toont.en}`} width="900" height="600" class="aspect-[3/2] h-auto w-full object-cover" loading="eager" />
       <figcaption data-chrome class="px-4 py-2 text-xs text-navy-700">{nl ? 'Foto' : 'Photo'}: {m.foto.toont[lang]}. {m.foto.auteur}, <a href={m.foto.licentie_url} rel="license nofollow noopener" target="_blank" class="underline">{m.foto.licentie}</a>, <a href={m.foto.pagina} rel="nofollow noopener" target="_blank" class="underline">{nl ? 'bron' : 'source'}</a>.</figcaption>
     </figure>
-    <div id="outil" data-outil class="carte-outil scroll-mt-24"><MiniSim client:load kind="model" lang={lang} href={vergelijk} defaults={{ m: nr }} locked={['m']} /></div>
   </div>
   <div class="not-prose mt-6" data-chrome>
     <table class="w-full text-sm"><caption class="text-left text-sm font-semibold text-navy-900">{nl ? `${M.naam(m)}: gegevens van de fabrikant, gelezen op ${H.date(m.gelezen)}` : `${M.naam(m)}: manufacturer data, read on ${H.date(m.gelezen)}`}</caption>

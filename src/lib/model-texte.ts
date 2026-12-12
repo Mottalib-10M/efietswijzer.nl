@@ -57,8 +57,8 @@ export function modelTexte(m: Model, lang: 'nl' | 'en', h: Helpers) {
     const d = kern + extra.filter((_, i) => mask & (1 << i)).join('') + '.';
     if (d.length >= 150 && d.length <= 160) { description = d; break zoek; }
   }
-  const h1 = nl ? `${n}: prijs, accu en wat hij u per jaar kost` : `${n}: price, battery and what it costs you a year`;
-  const intro = nl ? `De ${n}, een ${cat}, met de gegevens zoals ${m.merk} ze publiceert, en een rekenhulp die uitrekent wat deze fiets u per jaar kost.` : `The ${n}, a ${cat}, with the figures as ${m.merk} publishes them, and a calculator that works out what this bike costs you a year.`;
+  const h1 = nl ? `${n}: prijs, accu en kosten` : `${n}: price, battery and cost`;
+  const intro = nl ? `Wat kost de ${n} u per jaar? De gegevens van ${m.merk}, nagerekend.` : `What does the ${n} cost you a year? ${m.merk}’s figures, worked out.`;
   const bereikZin = !m.bereik_min && m.bereik_max
     ? (nl ? `${m.merk} noemt een bereik tot ${h.num(m.bereik_max)} km, zonder ondergrens; wij rekenen daarom met het middelste verbruik van de modellen op deze site, ${h.num(wk, 1)} Wh per kilometer.` : `${m.merk} quotes a range of up to ${h.num(m.bereik_max)} km, with no lower figure, so we use the median consumption of the models on this site, ${h.num(wk, 1)} Wh per kilometre.`)
     : m.bereik_min && m.bereik_max && mw
