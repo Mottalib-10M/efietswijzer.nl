@@ -22,7 +22,7 @@ export default (l: L): MiniSpec => ({
     const alle = MODELLEN.filter((m) => m.categorie === cat).sort((a, b) => a.prijs - b.prijs);
     const pas = alle.filter((m) => m.prijs <= v.budget);
     return {
-      head: [T(l, 'Binnen uw budget', 'Within your budget'), aantal(pas.length, l)],
+      head: [T(l, 'Binnen uw budget', 'Within your budget'), aantal(pas.length, l, alle.length)],
       rows: (pas.length ? pas : alle).slice(0, 3).map((m) => regel(m, l)),
       alert: pas.length ? undefined : alle.length ? T(l, `Geen model onder ${eur(v.budget, l)}; de goedkoopste in deze groep staan hierboven.`, `No model under ${eur(v.budget, l)}; the cheapest in this group are shown above.`) : undefined,
       go: (pas[0] ?? alle[0]) ? link(pas[0] ?? alle[0], l) : undefined,

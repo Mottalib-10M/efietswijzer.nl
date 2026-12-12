@@ -18,10 +18,10 @@ export default (l: L): MiniSpec => ({
     return {
       reponse: gratis ? T(l, 'Ja, gratis mee, de hele dag', 'Yes, free, all day') : T(l, 'Nee, te groot: Fietskaart Dal nodig', 'No, too large: off-peak bike ticket needed'),
       ton: gratis ? 'favorable' : 'defavorable', verdict: true,
-      head: [T(l, 'Grens van NS, gevouwen', 'NS limit, folded'), `${G.map((x) => num(x, l)).join(' × ')} cm`],
+      head: [T(l, 'Grens van NS, gevouwen (volgorde maakt niet uit)', 'NS limit, folded (order does not matter)'), `${G.map((x) => num(x, l)).join(' × ')} cm`],
       rows: gratis ? [[T(l, 'Fietskaart per jaar', 'Bike tickets a year'), eur(0, l)]] : [[T(l, `Fietskaarten per jaar bij ${num(v.ritten, l)} ritten per week`, `Bike tickets a year at ${num(v.ritten, l)} trips a week`), eur(jaar, l)], [T(l, 'Eén Fietskaart Dal', 'One off-peak bike ticket'), eur(P.trein.fietskaart_dal, l, 2)]],
-      details: gratis ? undefined : [[T(l, 'Fiets mee op werkdagen', 'Bike allowed on weekdays'), T(l, `voor 6.30, van ${P.trein.dal_ochtend} tot ${P.trein.dal_middag} en na ${P.trein.dal_avond}`, `before 6.30, ${P.trein.dal_ochtend} to ${P.trein.dal_middag} and after ${P.trein.dal_avond}`)]],
-      note: T(l, `NS-regel gelezen op ${datum(P.retrieved_at, l)}: een volledig ingeklapte vouwfiets kleiner dan ${G.join(' × ')} cm mag gratis mee. Jaarbedrag: ${num(46, l)} werkweken.`, `NS rule read on ${datum(P.retrieved_at, l)}: a fully folded bike smaller than ${G.join(' × ')} cm travels free. Yearly amount: ${num(46, l)} working weeks.`),
+      details: gratis ? undefined : [[T(l, 'Fiets mee op werkdagen', 'Bike allowed on weekdays'), T(l, `voor 6:30, van ${P.trein.dal_ochtend} tot ${P.trein.dal_middag} en na ${P.trein.dal_avond}`, `before 6:30, ${P.trein.dal_ochtend} to ${P.trein.dal_middag} and after ${P.trein.dal_avond}`)]],
+      note: T(l, `NS-regel gelezen op ${datum(P.retrieved_at, l)}: een volledig ingeklapte vouwfiets kleiner dan ${G.join(' × ')} cm mag gratis mee. Fietskaarten per jaar: gerekend met ${num(46, l)} werkweken.`, `NS rule read on ${datum(P.retrieved_at, l)}: a fully folded bike smaller than ${G.join(' × ')} cm travels free. Bike tickets a year: based on ${num(46, l)} working weeks.`),
     };
   },
 });

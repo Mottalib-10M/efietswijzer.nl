@@ -34,7 +34,7 @@ const rijen: Array<[string, string]> = [
   [nl ? 'Gewicht' : 'Weight', m.gewicht ? `${H.num(m.gewicht, m.gewicht % 1 ? 1 : 0)} kg (${m.gewicht_toelichting[lang]})` : (nl ? 'niet opgegeven' : 'not stated')],
   [nl ? 'Bereik volgens de fabrikant' : 'Range according to the manufacturer', m.bereik_max ? (m.bereik_min ? `${H.num(m.bereik_min)} – ${H.num(m.bereik_max)} km` : `${nl ? 'tot' : 'up to'} ${H.num(m.bereik_max)} km`) : (nl ? 'niet opgegeven' : 'not stated')],
   [nl ? 'Versnellingen' : 'Gears', m.versnelling],
-  ...(m.kinderen ? [[nl ? 'Kinderen in de bak' : 'Children in the box', H.num(m.kinderen)] as [string, string]] : []),
+  ...(m.kinderen ? [[m.categorie === 'bakfiets' && m.id !== 'tern-orox-s12' && m.id !== 'tern-gsd' ? (nl ? 'Kinderen in de bak' : 'Children in the box') : (nl ? 'Kinderen achterop (zitje apart)' : 'Children on the back (seat extra)'), H.num(m.kinderen)] as [string, string]] : []),
   ...(m.vouwmaat_cm ? [[nl ? 'Gevouwen (fabrikant)' : 'Folded (manufacturer)', `${m.vouwmaat_cm.map((c) => H.num(c)).join(' × ')} cm`] as [string, string]] : []),
 ];
 ---

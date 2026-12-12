@@ -17,10 +17,12 @@ export default (l: L): MiniSpec => ({
     const alle = MODELLEN.filter((m) => m.categorie === 'bakfiets');
     const plek = alle.filter((m) => (m.kinderen ?? 0) >= v.kinderen);
     const pas = plek.filter((m) => m.prijs <= v.budget).sort((a, b) => a.prijs - b.prijs);
+    const onbekend = alle.filter((m) => !m.kinderen && m.prijs <= v.budget);
     return {
-      head: [T(l, `Plaats voor ${num(v.kinderen, l)} ${v.kinderen === 1 ? 'kind' : 'kinderen'}, binnen budget`, `Room for ${num(v.kinderen, l)} ${v.kinderen === 1 ? 'child' : 'children'}, within budget`), aantal(pas.length, l)],
+      head: [T(l, `Plaats voor ${num(v.kinderen, l)} ${v.kinderen === 1 ? 'kind' : 'kinderen'}, binnen budget`, `Room for ${num(v.kinderen, l)} ${v.kinderen === 1 ? 'child' : 'children'}, within budget`), aantal(pas.length, l, alle.length)],
       rows: (pas.length ? pas : plek.length ? plek : alle).slice(0, 3).map((m) => regel(m, l)),
-      alert: T(l, `Vanaf ${datum(P.regels.helm_start, 'nl')} (voorstel): ${v.kinderen === 1 ? 'het kind draagt' : `alle ${num(v.kinderen, l)} kinderen dragen`} een helm in een elektrische bakfiets.`, `From ${datum(P.regels.helm_start, 'en')} (proposal): ${v.kinderen === 1 ? 'the child wears' : `all ${num(v.kinderen, l)} children wear`} a helmet in an electric cargo bike.`),
+      details: onbekend.length ? [[T(l, 'Binnen budget, aantal kinderen niet opgegeven door de fabrikant', 'Within budget, number of children not stated by the maker'), onbekend.map((m) => `${m.merk} ${m.model}`).join(', ')]] : undefined,
+      alert: T(l, `Vanaf ${datum(P.regels.helm_start, 'nl')} (voorstel): ${v.kinderen === 1 ? 'het kind draagt' : v.kinderen === 2 ? 'beide kinderen dragen' : `alle ${num(v.kinderen, l)} kinderen dragen`} een helm in een elektrische bakfiets.`, `From ${datum(P.regels.helm_start, 'en')} (proposal): ${v.kinderen === 1 ? 'the child wears' : v.kinderen === 2 ? 'both children wear' : `all ${num(v.kinderen, l)} children wear`} a helmet in an electric cargo bike.`),
       go: pas[0] ? link(pas[0], l) : undefined,
       note: `${NOTE(l)} ${T(l, 'Aantal kinderen: zoals de fabrikant het opgeeft voor de standaard bak.', 'Number of children: as the manufacturer states for the standard box.')}`,
     };

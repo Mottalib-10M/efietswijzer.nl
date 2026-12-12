@@ -1,7 +1,7 @@
 /** Accueil : ce que coûte une e-bike par an et par kilomètre (décote ANWB, courant CBS, accu de réserve). */
 import type { MiniSpec } from '../mini-types';
 import { P, PRIJZEN } from '../engine/params';
-import { kostenJaar, mediaanWhKm } from '../engine/fiets';
+import { kostenJaar, mediaanWhKm, waardeNa } from '../engine/fiets';
 import { T, eur, fPrijs, fKm, fVerzekering, fOnderhoud, type L } from './_kit';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Wat kost een elektrische fiets u per jaar?', 'What does an electric bike cost you a year?'),
@@ -16,7 +16,7 @@ export default (l: L): MiniSpec => ({
     return {
       head: [T(l, 'Kosten per jaar, de eerste drie jaar', 'Cost a year, first three years'), eur(k.totaal, l)],
       // Testeurs du 2026-12-12 : le waardeverlies n'est pas une dépense de l'année ; on sépare ce qui sort de la poche.
-      alert: T(l, `Hierin zit de aankoopprijs, verdeeld over drie jaar (${eur(k.afschrijving, l)} waardeverlies per jaar). Wat u elk jaar echt betaalt: ${eur(zak, l)}.`, `This includes the purchase price, spread over three years (${eur(k.afschrijving, l)} loss of value a year). What you actually pay each year: ${eur(zak, l)}.`),
+      alert: T(l, `${eur(k.totaal, l)} = ${eur(zak, l)} uit eigen zak (stroom, accu, verzekering, onderhoud) + ${eur(k.afschrijving, l)} waardeverlies: wat de fiets elk jaar minder waard wordt. Na drie jaar is hij nog ± ${eur(waardeNa(v.prijs, 3), l)} waard.`, `${eur(k.totaal, l)} = ${eur(zak, l)} out of pocket (electricity, battery, insurance, maintenance) + ${eur(k.afschrijving, l)} loss of value: what the bike loses in value each year. After three years it is still worth about ${eur(waardeNa(v.prijs, 3), l)}.`),
       rows: [
         [T(l, 'Uit eigen zak per jaar: stroom, accu, verzekering, onderhoud', 'Out of pocket a year: electricity, battery, insurance, maintenance'), eur(zak, l)],
         [T(l, 'Waardeverlies per jaar (de aankoop, verdeeld)', 'Loss of value a year (the purchase, spread)'), eur(k.afschrijving, l)],

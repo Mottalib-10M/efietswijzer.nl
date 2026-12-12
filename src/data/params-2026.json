@@ -187,9 +187,9 @@
       80
     ],
     "fietskaart_dal": 8.5,
-    "dal_ochtend": "9.00",
-    "dal_middag": "16.00",
-    "dal_avond": "18.30"
+    "dal_ochtend": "9:00",
+    "dal_middag": "16:00",
+    "dal_avond": "18:30"
   },
   "exemple": {
     "_regle": "Un seul personnage d'exemple (MASTERFACTORY §9.3).",
