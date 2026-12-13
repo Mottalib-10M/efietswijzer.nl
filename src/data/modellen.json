@@ -2813,6 +2813,96 @@
      "en": "a Stevens E-Maverick AM 9.4.3 with the same frame"
     }
    }
+  },
+  {
+   "id": "stromer-st7",
+   "merk": "Stromer",
+   "model": "ST7",
+   "categorie": "speed",
+   "pagina": false,
+   "prijs": 12990,
+   "prijs_max": 12990,
+   "wh": [
+    1440
+   ],
+   "motor": "Stromer achterwielmotor",
+   "positie": "achter",
+   "nm": 52,
+   "gewicht": null,
+   "gewicht_toelichting": {
+    "nl": "merk zegt niet of de accu meetelt",
+    "en": "the brand does not say whether the battery counts"
+   },
+   "bereik_min": null,
+   "bereik_max": 260,
+   "kmh": 45,
+   "versnelling": {
+    "nl": "12 versnellingen in een Pinion-bak, riem",
+    "en": "12-speed Pinion gearbox, belt"
+   },
+   "lage_instap": false,
+   "bron": "https://www.stromerbike.com/nl/bikes/st7",
+   "gelezen": "2026-12-13",
+   "foto": {
+    "bestand": "stromer-st7.webp",
+    "auteur": "Matti Blume",
+    "licentie": "CC BY-SA 4.0",
+    "licentie_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Stromer_ST7,_IAA_Summit_2023,_Munich_(P1110753).jpg",
+    "toont": {
+     "nl": "een zwarte Stromer ST7",
+     "en": "a black Stromer ST7"
+    }
+   },
+   "noot": {
+    "nl": "Speed pedelec: kenteken, AM-rijbewijs, helm en WA-verzekering verplicht. Op de leesdatum in de aanbieding voor € 11.490.",
+    "en": "Speed pedelec: plate, AM licence, helmet and third-party insurance compulsory. On offer at €11,490 on the date read."
+   }
+  },
+  {
+   "id": "specialized-turbo-vado-2",
+   "merk": "Specialized",
+   "model": "Turbo Vado 2",
+   "categorie": "toer",
+   "pagina": false,
+   "prijs": 3299,
+   "prijs_max": 4499,
+   "wh": [
+    710
+   ],
+   "motor": "Specialized 2.0",
+   "positie": "midden",
+   "nm": 70,
+   "gewicht": 26.8,
+   "gewicht_toelichting": {
+    "nl": "uitvoering Vado 2 4.0, maat M; accu niet vermeld",
+    "en": "Vado 2 4.0 version, size M; battery not mentioned"
+   },
+   "bereik_min": null,
+   "bereik_max": 145,
+   "kmh": 25,
+   "versnelling": {
+    "nl": "ketting; IGH-uitvoeringen met naafversnelling",
+    "en": "chain; IGH versions with hub gears"
+   },
+   "lage_instap": false,
+   "bron": "https://www.specialized.com/nl/nl/turbo-vado-2-40/p/4275090",
+   "gelezen": "2026-12-13",
+   "foto": {
+    "bestand": "specialized-turbo-vado-2.webp",
+    "auteur": "Matti Blume",
+    "licentie": "CC BY-SA 4.0",
+    "licentie_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Specialized,_Cyclingworld_Europe_2024,_Meerbusch_(P1170800).jpg",
+    "toont": {
+     "nl": "een crèmekleurige Specialized Turbo Vado 2 5.0 IGH met hoge instap",
+     "en": "a cream high-step Specialized Turbo Vado 2 5.0 IGH"
+    }
+   },
+   "noot": {
+    "nl": "Cijfers van de 4.0; de 5.0 kost € 4.499. Ook met lage instap voor dezelfde prijs.",
+    "en": "Figures for the 4.0; the 5.0 costs €4,499. Also as a step-through at the same price."
+   }
   }
  ]
 }
