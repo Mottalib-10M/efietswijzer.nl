@@ -35,11 +35,11 @@ export interface Model {
   /** Réserve affichée avec les données : promotion du jour, version des chiffres, stock restant. */
   noot?: Paar;
   /** Textes propres, seulement pour un modèle qui a sa fiche. */
-  intro?: Paar;
-  kenmerken?: { nl: string[]; en: string[] };
-  /** Texte propre à la fiche (MASTERFACTORY §6.2) : l'angle de ce modèle, une langue chacun. */
-  angle?: Paar;
+  intro?: string;
+  kenmerken?: string[];
+  /** Texte propre à la fiche (MASTERFACTORY §6.2) : l'angle de ce modèle ; fiches en néerlandais seulement. */
+  angle?: string;
   /** Deux paragraphes propres au modèle : pour qui, à quoi faire attention. */
-  meer?: { nl: string[]; en: string[] };
+  meer?: string[];
 }
 export const MODELLEN = (modellen as { modellen: Model[] }).modellen;

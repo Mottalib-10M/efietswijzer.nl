@@ -1,0 +1,39 @@
+---
+/** Reeks van een merk (of van merken zonder foto) : kies uw budget, de tabel toont wat er past. Uitverkochte modellen blijven staan zonder prijs. Zonder JavaScript staat alles er. */
+import { nu, type Rij } from '../lib/merken';
+import { route } from '../i18n/routes';
+import { P, MODELLEN, type Model } from '../lib/engine/params';
+import { bijtelling, naam } from '../lib/engine/fiets';
+import { formatMoney, formatNumber } from '../lib/format';
+interface Props { rijen: Rij[]; metMerk?: boolean; /** Merk met maar één fiets te koop : geen budgetkeuze maar een tegenhanger kiezen. */ model?: Model }
+const { rijen, metMerk = false, model } = Astro.props;
+const koop = rijen.filter((r) => !r.weg).sort((a, b) => nu(a) - nu(b)), rs = [...koop, ...rijen.filter((r) => r.weg)];
+const eur = (n: number, d = 0) => formatMoney(n, d, 'nl');
+const netto = (r: Rij) => bijtelling({ prijs: r.prijs, loon: P.exemple.valeurs.loon, eigenBijdrageJaar: 0, jaar: '2026' }).perMaand;
+const grenzen = [1500, 2000, 2500, 3000, 3500, 4000, 5000].filter((g) => koop.some((r) => nu(r) <= g) && koop.some((r) => nu(r) > g));
+const acties = rs.some((r) => r.actie);
+const id = `budget-${rs[0].merk.toLowerCase().replace(/\W/g, '')}`;
+---
+<div data-reeks>
+  {grenzen.length > 0 && <form onsubmit="return false"><label for={id} class="mb-1 block font-bold text-navy-900">Hoeveel wilt u hoogstens betalen?</label>
+    <select id={id} class="keuzelijst block w-full max-w-sm rounded-lg border border-navy-300 bg-white px-3 py-2.5 text-base text-navy-900"><option value="">Elk bedrag</option>{grenzen.map((g) => <option value={g}>tot {eur(g)}</option>)}</select></form>}
+  {!grenzen.length && model && <form action={route('elektrische-fiets-vergelijken', 'nl')} method="get"><label for={id} class="mb-1 block font-bold text-navy-900">Zet de {naam(model)} naast een andere fiets</label>
+    <input type="hidden" name="a" value={model.id} /><div class="zoekbalk"><select id={id} name="b" class="keuzelijst rounded-lg border border-navy-300 bg-white px-3 py-2.5 text-base text-navy-900">{MODELLEN.filter((m) => m.categorie === model.categorie && m.id !== model.id).map((m) => <option value={m.id}>{naam(m)}</option>)}</select><button type="submit">Vergelijk</button></div></form>}
+  <div data-resultat aria-live="polite"><p class="mt-3 text-lg font-semibold text-navy-900"><span data-n>{koop.length}</span> <span data-woord>{koop.length === 1 ? 'model' : 'modellen'}</span>, vanaf {eur(nu(rs[0]))}</p></div>
+  <table class="reeks mt-2" data-pas-de-fiches>
+    <thead><tr><th scope="col">Model</th><th scope="col">Prijs</th><th scope="col">Via werkgever, netto per maand</th></tr></thead>
+    <tbody>{rs.map((r) => <tr data-nu={r.weg ? undefined : nu(r)}><th scope="row">{metMerk && `${r.merk} `}{r.naam}{r.info && <small>{r.info}</small>}</th><td>{r.weg ? 'uitverkocht' : eur(nu(r))}{r.actie && <small>actie; normaal {eur(r.prijs)}</small>}</td><td>{r.weg ? '–' : eur(netto(r), 2)}</td></tr>)}</tbody>
+  </table>
+  <p class="mt-2 text-sm text-navy-700">Prijzen gelezen op 13 december 2026{acties && '; een actieprijs kan intussen voorbij zijn'}. Laatste kolom: de belasting die u betaalt als uw werkgever de fiets betaalt en u hem ook privé gebruikt, over de gewone prijs en bij {formatNumber(P.exemple.valeurs.loon, 0, 'nl')} euro bruto per jaar.</p>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-reeks]').forEach((w) => {
+    const s = w.querySelector<HTMLSelectElement>('select:not([name])'); if (!s) return;
+    const toon = () => {
+      let n = 0;
+      w.querySelectorAll<HTMLElement>('tr[data-nu]').forEach((r) => { const ok = !s.value || Number(r.dataset.nu) <= Number(s.value); r.hidden = !ok; if (ok) n++; });
+      w.querySelector('[data-n]')!.textContent = String(n); w.querySelector('[data-woord]')!.textContent = n === 1 ? 'model' : 'modellen';
+    };
+    s.addEventListener('change', toon); toon();
+  });
+</script>

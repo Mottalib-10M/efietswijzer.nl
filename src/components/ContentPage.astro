@@ -5,16 +5,19 @@ import PageLayout from '../layouts/PageLayout.astro';
 import MiniSim from './calc/MiniSim';
 import Kop from './Kop.astro';
 import ModelGrid from './ModelGrid.astro';
+import ModelKaart from './ModelKaart.astro';
 import DuoKaart from './DuoKaart.astro';
+import MerkReeks from './MerkReeks.astro';
+import { REEKS } from '../lib/merken';
 import EigenDuel from './calc/EigenDuel';
 import { DUELS } from '../lib/duels';
 import { modelHref } from '../lib/catalogus';
 import { MODELLEN } from '../lib/engine/params';
 import { model, naam } from '../lib/engine/fiets';
-import { route, ROUTES, type Locale } from '../i18n/routes';
+import { route, hasRoute, type Locale } from '../i18n/routes';
 import { label } from '../i18n/nav';
 import { t } from '../i18n/ui';
-import { pageById } from '../lib/guides';
+import { pageById, tekst } from '../lib/guides';
 import { helpers } from '../lib/helpers';
 import { P } from '../lib/engine/params';
 import { bronnen } from '../lib/bronnen';
@@ -22,26 +25,31 @@ import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema, webApplicati
 import type { PageDef } from '../lib/guide-types';
 interface Props { page: PageDef; lang: Locale }
 const { page, lang } = Astro.props;
-const x = page[lang];
+const x = tekst(page, lang);
 const ui = t(lang);
 const path = route(page.id, lang);
 const H = helpers(lang);
 const nl = lang === 'nl';
-const lijst = page.galerie === 'alle' ? MODELLEN : MODELLEN.filter((m) => m.categorie === page.galerie);
+const g = page.galerie;
+const lijst = g === 'alle' ? MODELLEN : MODELLEN.filter(typeof g === 'function' ? g : (m) => m.categorie === g);
+const rijen = page.reeks ? REEKS.filter(page.reeks) : [];
 const hrefs = page.duel ? Object.fromEntries(MODELLEN.map((m) => [m.id, modelHref(m, lang)])) : {};
-const geschreven = page.duel ? Object.fromEntries(DUELS.map((d) => [[d.a, d.b].sort().join('|'), [[model(d.a), model(d.b)].map(naam).join(nl ? ' of ' : ' or '), route(d.id, lang)] as [string, string]])) : {};
+const geschreven = page.duel && nl ? Object.fromEntries(DUELS.map((d) => [[d.a, d.b].sort().join('|'), [[model(d.a), model(d.b)].map(naam).join(' of '), route(d.id, lang)] as [string, string]])) : {};
+const merk = page.group === 'merken';
 const parts = x.body(H).split(/<!--mini:([A-Za-z0-9_]+)-->/);
 const faqs = x.faqs(H);
 const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }]), faqSchema(faqs, lang)];
-const related = page.related.filter((id) => ROUTES.some((r) => r.id === id)).map((id) => ({ href: route(id, lang), name: label(id, lang), description: pageById(id)?.[lang].card ?? (id.startsWith('duel-') ? (nl ? 'Twee fietsen naast elkaar: prijs, accu en gewicht.' : 'Two bikes side by side: price, battery and weight.') : nl ? 'Foto, prijs, accu en kosten per jaar.' : 'Photo, price, battery and yearly cost.') }));
+const related = page.related.filter((id) => hasRoute(id, lang)).map((id) => ({ href: route(id, lang), name: label(id, lang), description: pageById(id)?.[lang]?.card ?? (id.startsWith('duel-') ? 'Twee fietsen naast elkaar: prijs, accu en gewicht.' : 'Foto, prijs, accu en kosten per jaar.') }));
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={bronnen(page.sources, lang)} breadcrumbs={[{ label: x.nav }]} hero={{ h1: x.h1, intro: x.intro, outil: true }}>
   <article>
-    <Kop lang={lang} kind={page.mini} resume={x.resume(H)} id={page.id} tekstEerst={!page.mini && !!page.galerie}>
-      {page.duel ? <EigenDuel client:load lang={lang} start={[DUELS[0].a, DUELS[0].b]} hrefs={hrefs} geschreven={geschreven} /> : page.galerie && <ModelGrid lang={lang} lijst={lijst} zoek={page.galerie === 'alle'} />}
+    <Kop lang={lang} kind={page.mini} resume={x.resume(H)} id={page.id} tekstEerst={!page.mini && !!g && !merk}>
+      {page.duel ? <EigenDuel client:load lang={lang} start={[DUELS[0].a, DUELS[0].b]} hrefs={hrefs} geschreven={geschreven} /> : merk ? <MerkReeks rijen={rijen} model={lijst[0]} /> : g && <ModelGrid lang={lang} lijst={lijst} zoek={g === 'alle'} />}
     </Kop>
   </article>
-  {page.mini && page.galerie && <section class="mt-8" data-chrome><h2 class="mb-3 text-2xl font-bold text-navy-900">{nl ? 'De modellen in foto’s' : 'The models in photos'}</h2><ModelGrid lang={lang} lijst={lijst} bijlage /></section>}
+  {!merk && rijen.length > 0 && <section class="mt-8"><h2 class="mb-1 text-2xl font-bold text-navy-900">Ook te koop, zonder foto</h2><p class="mb-3 text-navy-800">Prijzen van de eigen sites van {[...new Set(rijen.map((r) => r.merk))].join(', ')}. Van deze modellen vonden wij geen foto die wij mogen tonen.</p><MerkReeks rijen={rijen} metMerk /></section>}
+  {merk && lijst.length > 0 && <section class="mt-8" data-chrome><h2 class="mb-3 text-2xl font-bold text-navy-900">Met foto in ons overzicht</h2><div class="kaarten">{lijst.map((m) => <ModelKaart m={m} lang={lang} />)}</div></section>}
+  {page.mini && g && <section class="mt-8" data-chrome><h2 class="mb-3 text-2xl font-bold text-navy-900">{nl ? 'De modellen in foto’s' : 'The models in photos'}</h2><ModelGrid lang={lang} lijst={lijst} bijlage /></section>}
   {page.duel && <section class="mt-8" data-chrome><h2 class="mb-3 text-2xl font-bold text-navy-900">{nl ? 'Duels die wij uitschreven' : 'Comparisons we wrote out'}</h2><div class="duos">{DUELS.map((d) => <DuoKaart d={d} lang={lang} />)}</div></section>}
   <Fragment slot="fond">{parts.map((p, i) => i % 2 === 0 ? <Fragment set:html={p} /> : <div class="not-prose"><MiniSim client:load kind={p} lang={lang} /></div>)}</Fragment>
 </PageLayout>

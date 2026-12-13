@@ -42,7 +42,7 @@ const STAP = 24;
   </form>
   <div data-resultat={bijlage ? undefined : ''} aria-live="polite"><p class="mt-3 text-sm font-semibold text-navy-900"><span data-aantal>{ms.length}</span> {nl ? (ms.length === 1 ? 'model' : 'modellen') : (ms.length === 1 ? 'model' : 'models')}</p>
     <p data-onbekend hidden class="mt-1 text-sm text-navy-700">{nl ? 'Niet getoond omdat het merk het niet opgeeft' : 'Not shown because the brand does not state it'}: <span></span>.</p>
-    {zoek && <p class="mt-1 text-sm text-navy-700">{nl ? 'Niet alle merken staan erin: van Gazelle alleen de bakfiets, en' : 'Not every brand is included: for Gazelle only the cargo bike, and'} {ONTBREEKT.slice(0, 5).join(', ')} {nl ? 'ontbreken.' : 'are missing.'} <a href={route('method', lang)} class="underline">{nl ? 'Waarom' : 'Why'}</a></p>}
+    {zoek && <p class="mt-1 text-sm text-navy-700">{nl ? 'Niet alle merken staan er met foto in: van Gazelle alleen de bakfiets, en' : 'Not every brand is included: for Gazelle only the cargo bike, and'} {ONTBREEKT.slice(0, 5).join(', ')} {nl ? 'ontbreken.' : 'are missing.'} <a href={route('method', lang)} class="underline">{nl ? 'Waarom' : 'Why'}</a></p>}
     <a data-duel hidden class="meer-knop" href="">{nl ? 'Vergelijk deze' : 'Compare these'} <span></span> {nl ? 'fietsen' : 'bikes'}</a></div>
   <div class="kaarten vol mt-2" data-kaarten data-stap={STAP}>{ms.map((m, i) => <ModelKaart m={m} lang={lang} vol eager={i < 2} />)}</div>
   <dialog class="fiets-venster" data-venster aria-labelledby="venster-naam"><button type="button" class="venster-dicht" data-dicht aria-label={nl ? 'Sluiten' : 'Close'}>×</button><div data-inhoud></div></dialog>

@@ -2,7 +2,7 @@ import { definePage } from '../../lib/guide-types';
 import type { Helpers } from '../../lib/guide-types';
 const T = (h: Helpers) => h.P.trein;
 export default definePage({
-  id: 'elektrische-vouwfiets', group: 'kiezen', order: 5, galerie: 'vouwfiets', mini: 'vouwfiets', related: ['elektrische-fiets-accu', 'elektrische-fiets-vergelijken', 'fiets-van-de-zaak'], sources: ['nsFiets', 'rvoRegels'],
+  id: 'elektrische-vouwfiets', group: 'soorten', order: 3, galerie: 'vouwfiets', mini: 'vouwfiets', related: ['elektrische-fiets-accu', 'elektrische-fiets-vergelijken', 'fiets-van-de-zaak'], sources: ['nsFiets', 'rvoRegels'],
   nl: {
     slug: 'elektrische-vouwfiets', nav: 'Elektrische vouwfiets', menu: 'Vouwfiets', card: 'Gratis mee in de trein? De NS-maat en de modellen.',
     title: 'Elektrische vouwfiets 2026: gratis in de trein en modellen',

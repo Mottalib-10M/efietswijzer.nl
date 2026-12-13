@@ -14,6 +14,7 @@ import { MODELLEN } from '../lib/engine/params';
 import { model, naam } from '../lib/engine/fiets';
 import { modelHref } from '../lib/catalogus';
 import { DUELS } from '../lib/duels';
+import { MERKEN } from '../lib/merken';
 import { faqSchema, organizationSchema, websiteSchema, webPageSchema } from '../lib/seo';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
@@ -24,19 +25,23 @@ const alle = route('beste-elektrische-fiets', lang), duel = route('elektrische-f
 const BEKEND = ['urban-arrow-family', 'vanmoof-s6', 'gazelle-makki-load', 'brekr-f250', 'tenways-cgo600-pro', 'cowboy-cross', 'lovens-explorer', 'tern-gsd'].map(model);
 const GOEDKOOP = [...MODELLEN].sort((a, b) => a.prijs - b.prijs).slice(0, 4);
 const zoek = [...MODELLEN].sort((a, b) => naam(a).localeCompare(naam(b), 'nl'));
+const goedkoop = nl ? route('goedkope-elektrische-fiets', lang) : `${alle}?max=2500`;
 const ingang: Array<[string, string]> = [
-  [`${alle}?max=2500`, nl ? `Tot ${H.eur(2500)}` : `Up to ${H.eur(2500)}`], [`${alle}?max=4000`, nl ? `Tot ${H.eur(4000)}` : `Up to ${H.eur(4000)}`],
-  [`${alle}?soort=stad`, nl ? 'Stadsfiets' : 'City bike'], [route('elektrische-bakfiets', lang), nl ? 'Bakfiets' : 'Cargo bike'], [route('elektrische-vouwfiets', lang), nl ? 'Vouwfiets' : 'Folding bike'], [route('fatbike', lang), nl ? 'Fatbike' : 'Fat bike'],
+  [goedkoop, nl ? `Tot ${H.eur(2500)}` : `Up to ${H.eur(2500)}`], [`${alle}?max=4000`, nl ? `Tot ${H.eur(4000)}` : `Up to ${H.eur(4000)}`],
+  [`${alle}?soort=stad`, nl ? 'Stadsfiets' : 'City bike'], ...(nl ? [[route('elektrische-fiets-dames', lang), 'Dames, lage instap'] as [string, string]] : []), [route('elektrische-bakfiets', lang), nl ? 'Bakfiets' : 'Cargo bike'], [route('elektrische-vouwfiets', lang), nl ? 'Vouwfiets' : 'Folding bike'], [route('fatbike', lang), nl ? 'Fatbike' : 'Fat bike'],
 ];
 const TEGELS: Array<[string, string, string, string]> = [
   [`${alle}?soort=stad`, 'tenways-ago-t', nl ? 'Stad en werk' : 'Town and work', nl ? 'Licht of met lage instap' : 'Light or step-through'],
   [route('elektrische-bakfiets', lang), 'tenways-cargo-one', nl ? 'Kinderen voorop' : 'Children up front', nl ? 'Bakfietsen op twee en drie wielen' : 'Cargo bikes on two and three wheels'],
-  [`${alle}?soort=longtail`, 'tern-quick-haul-long', nl ? 'Kinderen achterop' : 'Children on the back', nl ? 'Korter dan een bakfiets' : 'Shorter than a box bike'],
+  [nl ? route('longtail-fiets', lang) : `${alle}?soort=longtail`, 'tern-quick-haul-long', nl ? 'Kinderen achterop' : 'Children on the back', nl ? 'Korter dan een bakfiets' : 'Shorter than a box bike'],
   [`${alle}?soort=toer`, 'canyon-pathlite-on-7', nl ? 'Toeren en bospad' : 'Touring and forest', nl ? 'Grote accu, brede banden' : 'Big battery, wide tyres'],
   [route('elektrische-vouwfiets', lang), 'brompton-electric-g-line', nl ? 'Met de trein' : 'With the train', nl ? 'Wat NS gratis meeneemt' : 'What NS carries for free'],
-  [`${alle}?soort=mtb`, 'stevens-e-maverick-am', nl ? 'Mountainbike' : 'Mountain bike', nl ? 'Licht of met veel kracht' : 'Light or with plenty of power'],
+  [nl ? route('elektrische-mountainbike', lang) : `${alle}?soort=mtb`, 'stevens-e-maverick-am', nl ? 'Mountainbike' : 'Mountain bike', nl ? 'Licht of met veel kracht' : 'Light or with plenty of power'],
 ];
-const merken = [...new Set(MODELLEN.map((m) => m.merk))].sort((a, b) => a.localeCompare(b, 'nl'));
+/** Merk met een eigen pagina (Nederlands) : daarheen ; anders het overzicht, gefilterd. */
+const merkPagina = nl ? Object.fromEntries(Object.entries(MERKEN).map(([id, m]) => [m.merk, route(id, lang)])) : {};
+const merkHref = (k: string) => merkPagina[k] ?? `${alle}?merk=${encodeURIComponent(k)}`;
+const merken = [...new Set([...MODELLEN.map((m) => m.merk), ...Object.keys(merkPagina)])].sort((a, b) => a.localeCompare(b, 'nl'));
 const GIDS = ['elektrische-fiets-regels', 'helmplicht-e-bike-2027', 'fatbike', 'speed-pedelec', 'elektrische-fiets-tweedehands', 'elektrische-fiets-accu'];
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} sources={bronnen(HOME_SOURCES, lang)} hero={{ h1: x.h1, intro: x.intro, outil: true }}>
@@ -50,6 +55,7 @@ const GIDS = ['elektrische-fiets-regels', 'helmplicht-e-bike-2027', 'fatbike', '
     <Fragment slot="onder">
       <div class="hulp mt-4">
         <a href={route('fiets-van-de-zaak', lang)}><strong>{nl ? 'Fiets van de zaak' : 'Company bike'}</strong><small>{nl ? 'Wat betaalt u netto per maand?' : 'What do you pay net a month?'}</small></a>
+        <a href={route('subsidie-elektrische-fiets', lang)}><strong>{nl ? 'Subsidie' : 'Subsidy'}</strong><small>{nl ? 'Op welke steun kunt u rekenen?' : 'What support can you count on?'}</small></a>
         <a href={route('elektrische-fiets-kosten', lang)}><strong>{nl ? 'Kosten per jaar' : 'Cost a year'}</strong><small>{nl ? 'Waardeverlies, stroom, onderhoud' : 'Loss of value, electricity, upkeep'}</small></a>
         <a href={duel}><strong>{nl ? 'Eigen duel' : 'Compare bikes'}</strong><small>{nl ? 'Twee of drie fietsen naast elkaar' : 'Two or three side by side'}</small></a>
       </div>
@@ -62,10 +68,10 @@ const GIDS = ['elektrische-fiets-regels', 'helmplicht-e-bike-2027', 'fatbike', '
     });
   </script>
   <section class="mt-8" data-chrome><div class="kop-rij"><h2 class="text-2xl font-bold text-navy-900">{nl ? 'Veelgezochte elektrische fietsen' : 'Much-searched electric bikes'}</h2><a href={alle}>{nl ? `Alle ${MODELLEN.length} modellen` : `All ${MODELLEN.length} models`}</a></div><div class="kaarten kort">{BEKEND.map((m) => <ModelKaart m={m} lang={lang} />)}</div></section>
-  <section class="mt-8" data-chrome><div class="kop-rij"><h2 class="text-2xl font-bold text-navy-900">{nl ? 'De goedkoopste in ons overzicht' : 'The cheapest in our overview'}</h2><a href={`${alle}?max=2500`}>{nl ? `Alles tot ${H.eur(2500)}` : `Everything up to ${H.eur(2500)}`}</a></div><div class="kaarten">{GOEDKOOP.map((m) => <ModelKaart m={m} lang={lang} />)}</div></section>
+  <section class="mt-8" data-chrome><div class="kop-rij"><h2 class="text-2xl font-bold text-navy-900">{nl ? 'De goedkoopste in ons overzicht' : 'The cheapest in our overview'}</h2><a href={goedkoop}>{nl ? `Alles tot ${H.eur(2500)}` : `Everything up to ${H.eur(2500)}`}</a></div><div class="kaarten">{GOEDKOOP.map((m) => <ModelKaart m={m} lang={lang} />)}</div></section>
   <section class="mt-8" data-chrome><h2 class="mb-3 text-2xl font-bold text-navy-900">{nl ? 'Waarvoor gebruikt u de fiets?' : 'What will you use the bike for?'}</h2><div class="tegels zes">{TEGELS.map(([h, f, t, s]) => <figure class="tegel m-0"><a href={h}><img src={`/fotos/klein/${model(f).foto.bestand}`} width="450" height="338" alt="" loading="lazy" decoding="async" /><figcaption><strong>{t}</strong><small>{s}</small></figcaption></a></figure>)}</div></section>
   <section class="mt-8" data-chrome><div class="kop-rij"><h2 class="text-2xl font-bold text-navy-900">{nl ? 'Twee fietsen tegenover elkaar' : 'Two bikes face to face'}</h2><a href={duel}>{nl ? `Alle ${DUELS.length} duels` : `All ${DUELS.length} comparisons`}</a></div><div class="duos kort">{[0, 5, 8, 6, 3, 9].map((i) => <DuoKaart d={DUELS[i]} lang={lang} />)}</div></section>
-  <section class="mt-8" data-chrome><h2 class="mb-3 text-2xl font-bold text-navy-900">{nl ? 'Op merk' : 'By brand'}</h2><div class="knoppen">{merken.map((k) => <a href={`${alle}?merk=${encodeURIComponent(k)}`}>{k}</a>)}</div></section>
+  <section class="mt-8" data-chrome><h2 class="mb-3 text-2xl font-bold text-navy-900">{nl ? 'Op merk' : 'By brand'}</h2><div class="knoppen">{merken.map((k) => <a href={merkHref(k)}>{k}</a>)}</div></section>
   <a href={alle} class="meer-knop">{nl ? `Alle ${MODELLEN.length} elektrische fietsen, met zoeken en filters` : `All ${MODELLEN.length} electric bikes, with search and filters`}</a>
   <section class="mt-8" data-chrome><h2 class="mb-2 text-2xl font-bold text-navy-900">{nl ? 'Regels en uitleg' : 'Rules and guides'}</h2><ul class="m-0 grid list-none gap-x-6 p-0 sm:grid-cols-2">{GIDS.map((id) => <li class="border-b border-navy-200"><a href={route(id, lang)} class="block py-2.5 font-semibold text-navy-900 hover:text-accent-700">{pageById(id)?.[lang].nav}</a></li>)}</ul></section>
   <Fragment slot="fond"><Fragment set:html={x.body(H)} /></Fragment>

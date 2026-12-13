@@ -116,3 +116,20 @@ export function tweedehands(i: { nieuwprijs: number; leeftijd: number; vraagprij
   const accuJarenOver = Math.max(0, K.accu_jaren_min - i.leeftijd);
   return { waarde, verschil: i.vraagprijs - waarde, accuJarenOver, buitenBron: i.leeftijd > K.afschrijving_pct.length };
 }
+
+/* ---------- op afbetaling : annuïté, le taux annoncé est un taux annuel effectif (JKP) ---------- */
+export function afbetaling(i: { prijs: number; aanbetaling: number; rente: number; maanden: number }) {
+  const n = Math.max(1, Math.round(i.maanden)), geleend = Math.max(0, i.prijs - i.aanbetaling), r = (1 + Math.max(0, i.rente) / 100) ** (1 / 12) - 1;
+  const perMaand = r === 0 ? geleend / n : (geleend * r) / (1 - (1 + r) ** -n);
+  return { geleend, perMaand, totaal: perMaand * n + Math.min(i.aanbetaling, i.prijs), rentekosten: perMaand * n - geleend, teHoog: i.rente > P.krediet.max_rente_pct };
+}
+
+/* ---------- gemeentelijke steun (Eindhoven, Utrecht) ; nergens een subsidie zonder voorwaarde ---------- */
+export type Gemeente = 'eindhoven' | 'utrecht' | 'anders';
+export function steun(i: { gemeente: Gemeente; sloop: boolean; prijs: number }) {
+  const S = P.steun;
+  if (!i.sloop || i.gemeente === 'anders') return { fiets: 0, sloopMin: 0, sloopMax: 0 };
+  return i.gemeente === 'eindhoven'
+    ? { fiets: Math.min(S.eindhoven_max, (i.prijs * S.eindhoven_pct) / 100), sloopMin: S.eindhoven_sloop, sloopMax: S.eindhoven_sloop_laag }
+    : { fiets: 0, sloopMin: S.utrecht_e3, sloopMax: S.utrecht_e4 };
+}

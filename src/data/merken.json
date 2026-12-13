@@ -1,0 +1,495 @@
+{
+ "gazelle-elektrische-fiets": {
+  "merk": "Gazelle",
+  "bron": "https://www.gazelle.nl/fietsen/elektrische-fietsen",
+  "gelezen": "2026-12-13",
+  "reeks": [
+   {
+    "naam": "Curb C1",
+    "prijs": 2399,
+    "info": "lage en hoge instap"
+   },
+   {
+    "naam": "Curb T9",
+    "prijs": 2399,
+    "info": "lage en hoge instap"
+   },
+   {
+    "naam": "Paris C7",
+    "prijs": 2399,
+    "info": "lage en hoge instap"
+   },
+   {
+    "naam": "Esprit C7",
+    "prijs": 2499,
+    "info": "lage en hoge instap"
+   },
+   {
+    "naam": "Paris C7+",
+    "prijs": 2699,
+    "info": "lage en hoge instap"
+   },
+   {
+    "naam": "Miss Grace C7",
+    "prijs": 2699,
+    "info": "lage instap"
+   },
+   {
+    "naam": "HeavyDutyNL C7",
+    "prijs": 2699,
+    "info": "lage en hoge instap"
+   },
+   {
+    "naam": "Bloom C7",
+    "prijs": 2799,
+    "info": "lage instap"
+   },
+   {
+    "naam": "Bloom C7 26\"",
+    "prijs": 2799,
+    "info": "lage instap"
+   },
+   {
+    "naam": "HeavyDutyNL C7+",
+    "prijs": 2899,
+    "info": "lage en hoge instap"
+   },
+   {
+    "naam": "Orange C8 26\"",
+    "prijs": 2999,
+    "info": "lage instap"
+   },
+   {
+    "naam": "HeavyDutyNL C5",
+    "prijs": 2999,
+    "info": "lage en hoge instap"
+   },
+   {
+    "naam": "Orange C8",
+    "prijs": 2999,
+    "info": "lage en hoge instap"
+   },
+   {
+    "naam": "Bloom C310",
+    "prijs": 3099,
+    "info": "lage instap"
+   },
+   {
+    "naam": "Chamonix C5",
+    "prijs": 3199,
+    "info": "lage en hoge instap"
+   },
+   {
+    "naam": "Orange C8+",
+    "prijs": 3299,
+    "info": "lage en hoge instap"
+   },
+   {
+    "naam": "Easyflow C7",
+    "prijs": 3399,
+    "info": "lage instap"
+   },
+   {
+    "naam": "Grenoble C8",
+    "prijs": 3399,
+    "info": "lage en hoge instap"
+   },
+   {
+    "naam": "Cayo C1",
+    "prijs": 3599,
+    "info": "lage en hoge instap"
+   },
+   {
+    "naam": "Grenoble C5",
+    "prijs": 3699,
+    "info": "lage en hoge instap"
+   },
+   {
+    "naam": "Easyflow C8",
+    "prijs": 3799,
+    "info": "lage instap"
+   },
+   {
+    "naam": "Grenoble C5+",
+    "prijs": 3999,
+    "info": "lage en hoge instap"
+   },
+   {
+    "naam": "Cayo C310",
+    "prijs": 3999,
+    "info": "lage en hoge instap"
+   },
+   {
+    "naam": "Grenoble C5+ First Edition",
+    "prijs": 4199,
+    "info": "lage en hoge instap"
+   },
+   {
+    "naam": "Ultimate C5+",
+    "prijs": 4199,
+    "info": "lage en hoge instap"
+   },
+   {
+    "naam": "Grenoble C310",
+    "prijs": 4299,
+    "info": "lage en hoge instap"
+   },
+   {
+    "naam": "Ultimate T11",
+    "prijs": 4299,
+    "info": "lage en hoge instap"
+   },
+   {
+    "naam": "Avignon C380",
+    "prijs": 4799,
+    "info": "lage instap"
+   },
+   {
+    "naam": "Ultimate C380",
+    "prijs": 4799,
+    "info": "lage en hoge instap"
+   },
+   {
+    "naam": "Makki Urban",
+    "prijs": 4999,
+    "info": "lage instap"
+   },
+   {
+    "naam": "Avignon C380+",
+    "prijs": 5199,
+    "info": "lage instap"
+   },
+   {
+    "naam": "Eclipse T11",
+    "prijs": 5199,
+    "info": "lage en hoge instap"
+   },
+   {
+    "naam": "Eclipse C380",
+    "prijs": 5699,
+    "info": "lage en hoge instap"
+   },
+   {
+    "naam": "Makki Load",
+    "prijs": 5699,
+    "info": "lage instap"
+   },
+   {
+    "naam": "Cabby C380",
+    "prijs": 5699,
+    "info": "lage instap"
+   },
+   {
+    "naam": "Makki Travel",
+    "prijs": 6699,
+    "info": "lage instap"
+   }
+  ]
+ },
+ "stella-fiets": {
+  "merk": "Stella",
+  "bron": "https://www.stella.nl/elektrische-fietsen",
+  "gelezen": "2026-12-13",
+  "reeks": [
+   {
+    "naam": "Dolce Superior FDST",
+    "prijs": 2199,
+    "actie": 1799,
+    "info": "voorwielmotor, tot 150 km"
+   },
+   {
+    "naam": "Vicenza Superior MDBAL",
+    "prijs": 2199,
+    "actie": 1799,
+    "info": "middenmotor, tot 165 km"
+   },
+   {
+    "naam": "Vicenza Superior FDST",
+    "prijs": 2399,
+    "actie": 1799,
+    "info": "voorwielmotor, tot 150 km"
+   },
+   {
+    "naam": "Commuter Superior MDS SI",
+    "prijs": 2399,
+    "actie": 1499,
+    "info": "middenmotor, tot 190 km"
+   },
+   {
+    "naam": "Morena Premium MDBO SI",
+    "prijs": 2399,
+    "actie": 1599,
+    "info": "middenmotor, tot 150 km"
+   },
+   {
+    "naam": "Fiore Superior FDST",
+    "prijs": 2499,
+    "actie": 1799,
+    "info": "voorwielmotor, tot 150 km"
+   },
+   {
+    "naam": "Nantes Superior FDST",
+    "prijs": 2499,
+    "actie": 2299,
+    "info": "voorwielmotor, tot 150 km"
+   },
+   {
+    "naam": "Dolce Superior MDS",
+    "prijs": 2499,
+    "actie": 2299,
+    "info": "middenmotor, tot 190 km"
+   },
+   {
+    "naam": "El Reventador Superior MDBPC",
+    "prijs": 2599,
+    "actie": 1250,
+    "info": "middenmotor, tot 125 km"
+   },
+   {
+    "naam": "Vicenza Premium MDS FI",
+    "prijs": 2699,
+    "actie": 1599,
+    "info": "middenmotor, tot 190 km"
+   },
+   {
+    "naam": "Livorno Premium MDB FI N8",
+    "prijs": 2799,
+    "actie": 2599,
+    "info": "middenmotor, tot 195 km"
+   },
+   {
+    "naam": "Livorno Premium MDB3 SI",
+    "prijs": 2899,
+    "actie": 2799,
+    "info": "middenmotor, tot 170 km"
+   },
+   {
+    "naam": "El Reventador Premium MDBPX FI",
+    "prijs": 3099,
+    "actie": 1499,
+    "info": "middenmotor, tot 155 km"
+   },
+   {
+    "naam": "Livorno Pro MDB FI C380",
+    "prijs": 3199,
+    "actie": 2999,
+    "info": "middenmotor, tot 155 km"
+   },
+   {
+    "naam": "Livorno Pro MDB FI C80",
+    "prijs": 3199,
+    "actie": 2999,
+    "info": "middenmotor, tot 165 km"
+   },
+   {
+    "naam": "Tierra Premium MDB FI",
+    "prijs": 3249,
+    "actie": 1699,
+    "info": "middenmotor, tot 175 km"
+   },
+   {
+    "naam": "Morena Premium MDB3 FI",
+    "prijs": 3399,
+    "actie": 1799,
+    "info": "middenmotor, tot 245 km"
+   },
+   {
+    "naam": "Livorno Pro MDB3 FI automatic",
+    "prijs": 3799,
+    "actie": 3299,
+    "info": "middenmotor, tot 155 km"
+   },
+   {
+    "naam": "Morena Pro MDB3 FI",
+    "prijs": 3799,
+    "actie": 2999,
+    "info": "middenmotor, tot 225 km"
+   },
+   {
+    "naam": "Tierra Pro MDB FI",
+    "prijs": 3999,
+    "actie": 3099,
+    "info": "middenmotor, tot 225 km"
+   }
+  ]
+ },
+ "cortina-elektrische-fiets": {
+  "merk": "Cortina",
+  "bron": "https://www.cortinabikes.com/nl/category/e-bikes",
+  "gelezen": "2026-12-13",
+  "reeks": [
+   {
+    "naam": "E-Tide",
+    "prijs": 1999,
+    "info": "Bosch-middenmotor, tot 145 km"
+   },
+   {
+    "naam": "E-U4 Transport",
+    "prijs": 2099,
+    "info": "voor- of middenmotor, tot 145 km"
+   },
+   {
+    "naam": "E-U4 Transport Family",
+    "prijs": 2189,
+    "info": "verlengd frame, tot 145 km"
+   },
+   {
+    "naam": "E-Lett",
+    "prijs": 2599,
+    "info": "achterwielmotor, geen versnellingen, tot 90 km"
+   },
+   {
+    "naam": "E-Nite",
+    "prijs": 2649,
+    "info": "middenmotor, tot 100 km"
+   },
+   {
+    "naam": "E-Blau",
+    "prijs": 2860,
+    "info": "riem, tot 100 km"
+   },
+   {
+    "naam": "E-U4 Next",
+    "prijs": 2999,
+    "info": "accu in het frame, tot 145 km"
+   },
+   {
+    "naam": "E-Common",
+    "prijs": 3099,
+    "info": "Bosch-middenmotor, tot 145 km"
+   },
+   {
+    "naam": "E-Common Family",
+    "prijs": 3099,
+    "info": "Bosch-middenmotor, tot 145 km"
+   }
+  ]
+ },
+ "urban-arrow": {
+  "merk": "Urban Arrow",
+  "bron": "https://www.urbanarrow.com/nl/familie-fietsen",
+  "gelezen": "2026-12-13",
+  "reeks": [
+   {
+    "naam": "Shorty",
+    "prijs": 3999,
+    "info": "kortere bak, samen tot 225 kg"
+   },
+   {
+    "naam": "Family",
+    "prijs": 4999,
+    "info": "bak voor drie kinderen"
+   },
+   {
+    "naam": "FamilyNext",
+    "prijs": 5299,
+    "info": "opvolger van de Family"
+   },
+   {
+    "naam": "Breeze",
+    "prijs": 5499,
+    "info": "kinderen achterop, motor 85 Nm"
+   },
+   {
+    "naam": "FamilyNext² Advanced",
+    "prijs": 5999,
+    "info": "motor 75 Nm, accu 400 tot 800 Wh"
+   },
+   {
+    "naam": "FamilyNext² Pro",
+    "prijs": 6499,
+    "info": "motor 120 Nm, accu 400 tot 800 Wh"
+   }
+  ]
+ },
+ "tenways": {
+  "merk": "Tenways",
+  "bron": "https://www.tenways.com/nl",
+  "gelezen": "2026-12-13",
+  "reeks": [
+   {
+    "naam": "CGO600",
+    "prijs": 1299,
+    "info": "15 kg, tot 70 km",
+    "actie": 1099
+   },
+   {
+    "naam": "CGO600 Pro",
+    "prijs": 1799,
+    "info": "riem, tot 100 km"
+   },
+   {
+    "naam": "CGO800S",
+    "prijs": 1899,
+    "info": "lage instap, tot 100 km"
+   },
+   {
+    "naam": "CGO Compact",
+    "prijs": 1999,
+    "info": "klein formaat, 500 Wh"
+   },
+   {
+    "naam": "CGO009",
+    "prijs": 1999,
+    "info": "riem, achterwielmotor",
+    "actie": 1899
+   },
+   {
+    "naam": "AGO X",
+    "prijs": 2199,
+    "info": "middenmotor 95 Nm, tot 100 km",
+    "actie": 2099
+   },
+   {
+    "naam": "AGO Air",
+    "prijs": 2199,
+    "info": "middenmotor, 560 Wh"
+   },
+   {
+    "naam": "AGO T",
+    "prijs": 2699,
+    "info": "lage instap, traploos, 504 Wh",
+    "actie": 2299
+   },
+   {
+    "naam": "AGO Performance",
+    "prijs": 3299,
+    "info": "Bosch-motor, riem, 540 Wh"
+   },
+   {
+    "naam": "Longtail",
+    "prijs": 3499,
+    "info": "lange drager, 720 Wh"
+   },
+   {
+    "naam": "Cargo One",
+    "prijs": 4999,
+    "info": "bakfiets, 960 Wh"
+   }
+  ]
+ },
+ "vanmoof": {
+  "merk": "VanMoof",
+  "bron": "https://www.vanmoof.com/nl-NL/our-rides/s6",
+  "gelezen": "2026-12-13",
+  "reeks": [
+   {
+    "naam": "S6",
+    "prijs": 3298,
+    "info": "487 Wh, 60–150 km"
+   },
+   {
+    "naam": "S5",
+    "prijs": 2998,
+    "info": "hoog frame, voorganger van de S6",
+    "weg": true
+   },
+   {
+    "naam": "A5",
+    "prijs": 2798,
+    "info": "lage instap, 463 Wh, 55–140 km",
+    "weg": true
+   }
+  ]
+ }
+}

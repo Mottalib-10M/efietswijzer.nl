@@ -8,7 +8,7 @@ const tabel = (h: Helpers, nl: boolean) => h.table(nl ? ['Adviesprijs', 'Bijtell
 const schijven = (h: Helpers, j: '2026' | '2027') => { const t = F(h).tarieven[j]; return `${h.num(t.pct[0], 2)}% tot ${h.eur(t.grenzen[0])}, ${h.num(t.pct[1], 2)}% tot ${h.eur(t.grenzen[1])} en ${h.num(t.pct[2], 2)}%`; };
 const schijvenEn = (h: Helpers, j: '2026' | '2027') => { const t = F(h).tarieven[j]; return `${h.num(t.pct[0], 2)}% up to ${h.eur(t.grenzen[0])}, ${h.num(t.pct[1], 2)}% up to ${h.eur(t.grenzen[1])} and ${h.num(t.pct[2], 2)}%`; };
 export default definePage({
-  id: 'fiets-van-de-zaak', group: 'kosten', order: 1, mini: 'bijtelling', related: ['elektrische-fiets-lease', 'speed-pedelec', 'elektrische-fiets-verzekering'], sources: ['bdFietsplan', 'bdTarief2026', 'bdTarief2027'],
+  id: 'fiets-van-de-zaak', group: 'kosten', order: 1, mini: 'bijtelling', related: ['elektrische-fiets-lease', 'subsidie-elektrische-fiets', 'speed-pedelec', 'elektrische-fiets-verzekering'], sources: ['bdFietsplan', 'bdTarief2026', 'bdTarief2027'],
   nl: {
     slug: 'fiets-van-de-zaak', nav: 'Fiets van de zaak: bijtelling', menu: 'Fiets van de zaak', card: '7% bijtelling: wat het u netto per maand kost, in 2026 en 2027.',
     title: 'Fiets van de zaak 2026-2027: bijtelling 7% netto berekend',

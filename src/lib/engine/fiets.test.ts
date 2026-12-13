@@ -56,11 +56,24 @@ describe('catalogus en duels', () => {
     expect(new Set(MODELLEN.map((m) => m.id)).size).toBe(MODELLEN.length);
   });
   it('duels alleen binnen één soort ; geen oordeel bij ontbrekende waarde of ongelijke weging', () => {
-    for (const d of DUELS) expect(M.model(d.a).categorie, d.id).toBe(M.model(d.b).categorie);
+    // Eén bewuste uitzondering : « bakfiets of longtail » is de vraag van de koper.
+    expect(DUELS.filter((d) => M.model(d.a).categorie !== M.model(d.b).categorie).map((d) => d.slug)).toEqual(['urban-arrow-family-of-tern-gsd']);
+    expect(new Set(DUELS.map((d) => [d.a, d.b].sort().join('|'))).size).toBe(DUELS.length);
     expect(winnaar([M.model('urban-arrow-family'), M.model('gazelle-makki-load')], 'accu')).toBeNull();
     expect(winnaar([M.model('brompton-electric-g-line'), M.model('heybike-helio-f')], 'gewicht')).toBeNull();
     expect(winnaar([M.model('tern-gsd'), M.model('tern-quick-haul-long')], 'prijs')!.m.id).toBe('tern-quick-haul-long');
     expect(rijen([M.model('ca-go-cs70')], 'nl').find((r) => r[0] === 'Gewicht')![1]).toBe('niet gepubliceerd');
+  });
+  it('op afbetaling : zoals Gazelle het toont (Paris C7, 11,99 %) op een halve euro na ; rente 0 en maximum', () => {
+    const g = (maanden: number) => M.afbetaling({ prijs: 2399, aanbetaling: 0, rente: 11.99, maanden }).perMaand;
+    expect(Math.abs(g(60) - 52.77)).toBeLessThan(0.5); expect(Math.abs(g(36) - 79.21)).toBeLessThan(0.5);
+    expect(M.afbetaling({ prijs: 1200, aanbetaling: 200, rente: 0, maanden: 10 })).toMatchObject({ perMaand: 100, totaal: 1200, rentekosten: 0, teHoog: false });
+    expect(M.afbetaling({ prijs: 1200, aanbetaling: 0, rente: 14, maanden: 10 }).teHoog).toBe(true);
+  });
+  it('steun : alleen met een gesloopte auto ; Eindhoven 50 % tot 500 euro', () => {
+    expect(M.steun({ gemeente: 'eindhoven', sloop: true, prijs: 800 }).fiets).toBe(400); expect(M.steun({ gemeente: 'eindhoven', sloop: true, prijs: 3000 }).fiets).toBe(500);
+    expect(M.steun({ gemeente: 'eindhoven', sloop: false, prijs: 3000 })).toEqual({ fiets: 0, sloopMin: 0, sloopMax: 0 });
+    expect(M.steun({ gemeente: 'utrecht', sloop: true, prijs: 3000 })).toEqual({ fiets: 0, sloopMin: 500, sloopMax: 1000 }); expect(M.steun({ gemeente: 'anders', sloop: true, prijs: 3000 }).sloopMax).toBe(0);
   });
   it('raad alleen bij een duidelijk verschil en een passend niveau ; aanbieding nooit tegen gewone prijs', () => {
     const r = (a: string, b: string) => voorWie([M.model(a), M.model(b)], 'nl').map((x) => x.tekst).join(' ');

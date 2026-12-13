@@ -54,7 +54,7 @@ const PiedTitre = (['h2', 'h3', 'p', 'h3'] as const)[TRAME_VARIANTE ?? 0] ?? 'h2
     <meta name="author" content={AUTHOR_NAME} />
     {BING_VERIFY_CODE && <meta name="msvalidate.01" content={BING_VERIFY_CODE} />}
     {GOOGLE_VERIFY_CODE && <meta name="google-site-verification" content={GOOGLE_VERIFY_CODE} />}
-    {alts && LOCALES.length > 1 && (<>
+    {alts && LOCALES.every((l) => alts[l]) && (<>
       {LOCALES.map((l) => <link rel="alternate" hreflang={LANG_TAGS[l]} href={`${SITE_URL}${alts[l]}`} />)}
       <link rel="alternate" hreflang="x-default" href={`${SITE_URL}${alts[DEFAULT_LOCALE]}`} />
     </>)}
@@ -149,10 +149,10 @@ const PiedTitre = (['h2', 'h3', 'p', 'h3'] as const)[TRAME_VARIANTE ?? 0] ?? 'h2
           {direct.map((l) => <a href={l.href} class="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium hover:bg-accent-700 hover:text-white">{l.label}</a>)}
           {choix && <label class="ml-2"><span class="sr-only">{choix.label}</span><select data-choix-nav class="max-w-[17rem] cursor-pointer rounded-full border border-navy-300 bg-white py-1.5 pl-3 pr-7 text-sm font-medium text-navy-800 hover:border-accent-500">
             <option value="">{choix.choisir}</option>{choix.options.map((o) => <option value={o.href} selected={o.href === pathname}>{o.label}</option>)}</select></label>}
-          {otherLocales.map((l) => <a href={alts ? alts[l] : route('home', l)} hreflang={l} class="whitespace-nowrap ml-2 rounded-lg border border-white px-2.5 py-1.5 text-xs font-semibold uppercase text-white hover:bg-accent-700">{l}</a>)}
+          {otherLocales.map((l) => <a href={alts?.[l] ?? route('home', l)} hreflang={l} class="whitespace-nowrap ml-2 rounded-lg border border-white px-2.5 py-1.5 text-xs font-semibold uppercase text-white hover:bg-accent-700">{l}</a>)}
         </div>
         <div class="flex items-center gap-2 lg:hidden">
-          {otherLocales.map((l) => <a href={alts ? alts[l] : route('home', l)} class="rounded-lg border border-white px-2 py-1 text-xs font-semibold uppercase text-white">{l}</a>)}
+          {otherLocales.map((l) => <a href={alts?.[l] ?? route('home', l)} class="rounded-lg border border-white px-2 py-1 text-xs font-semibold uppercase text-white">{l}</a>)}
           <button id="mobile-menu-toggle" class="p-2 text-white" aria-label={ui.menuOpen} aria-expanded="false" aria-controls="mobile-menu">
             <svg class="menu-icone-ouvrir h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
             <svg class="menu-icone-fermer hidden h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6l12 12M18 6L6 18" /></svg>

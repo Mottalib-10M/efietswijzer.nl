@@ -4,8 +4,11 @@ const K = (h: Helpers) => h.P.kosten;
 const X = (h: Helpers) => h.P.exemple.valeurs;
 const ex = (h: Helpers) => h.M.lease({ prijs: X(h).prijs, leaseMaand: 99, maanden: 36, onderhoud: X(h).onderhoud, verzekeringMaand: X(h).verzekering });
 const grens = (h: Helpers) => { const x = ex(h); return (x.koop) / 36; };
+const leaseTabel = (h: Helpers, nl: boolean) => h.table(nl ? ['Fiets', 'Prijs', 'Lease per maand, 36 maanden', 'Lease, totaal', 'Kopen, drie jaar'] : ['Bike', 'Price', 'Lease a month, 36 months', 'Lease, total', 'Buying, three years'],
+  h.P.lease_gazelle.fietsen.map(([n, p, l36]) => [nl ? String(n) : String(n).replace('duurste accu', 'top battery'), h.eur(Number(p)), h.eur(Number(l36), 2), h.eur(Number(l36) * 36), h.eur(h.M.lease({ prijs: Number(p), leaseMaand: Number(l36), maanden: 36, onderhoud: X(h).onderhoud, verzekeringMaand: X(h).verzekering }).koop)]),
+  nl ? 'Private lease bij Gazelle, gelezen op 13 december 2026' : 'Private lease at Gazelle, read on 13 December 2026');
 export default definePage({
-  id: 'elektrische-fiets-lease', group: 'kosten', order: 2, mini: 'lease', related: ['fiets-van-de-zaak', 'elektrische-fiets-verzekering', 'elektrische-fiets-tweedehands'], sources: ['anwbOnderhoud', 'anwbKopen', 'bdFietsplan'],
+  id: 'elektrische-fiets-lease', group: 'kosten', order: 2, mini: 'lease', related: ['fiets-van-de-zaak', 'elektrische-fiets-op-afbetaling', 'elektrische-fiets-verzekering', 'gazelle-elektrische-fiets'], sources: ['gazelleLease', 'anwbOnderhoud', 'anwbKopen', 'bdFietsplan'],
   nl: {
     slug: 'elektrische-fiets-lease', nav: 'E-bike leasen of kopen', menu: 'Leasen of kopen', card: 'Privé leasen tegenover kopen: wat u na drie jaar echt kwijt bent.',
     title: 'Elektrische fiets lease 2026: privé leasen of toch kopen?',
@@ -25,6 +28,10 @@ ${h.table(['Jaar', 'Waarde aan het eind', 'Waardeverlies dat jaar', 'Onderhoud e
 <h2>Waar het omslagpunt ligt</h2>
 <p>Deel de kosten van kopen door het aantal maanden, en u hebt het leasebedrag waarbij beide even duur zijn. Ligt de leaseprijs daaronder, dan is leasen goedkoper, zolang het contract dezelfde zaken dekt. Bij het voorbeeld is dat ongeveer ${h.eur(grens(h))} per maand. Een lease van ${h.eur(99)} per maand ligt daar ${99 > grens(h) ? 'boven' : 'onder'}.</p>
 <p>Wat de som niet laat zien: bij kopen hebt u na drie jaar nog een fiets die u kunt blijven gebruiken, en dan dalen de kosten per jaar verder. Bij leasen begint u na afloop opnieuw. Wie een fiets lang wil houden, komt met kopen meestal goedkoper uit; wie elke drie jaar een nieuwe wil, met leasen.</p>
+<h2>Wat een private lease echt kost: het voorbeeld van Gazelle</h2>
+<p>Gazelle is een van de weinige merken die de leaseprijs per model op de site zetten. Onderhoud, verzekering zonder eigen risico en pechhulp zitten erin. De laatste kolom is wat dezelfde fiets u in drie jaar kost als u hem koopt, met waardeverlies, onderhoud en verzekering volgens ons voorbeeld.</p>
+${leaseTabel(h, true)}
+<p>In al deze gevallen is kopen over drie jaar goedkoper, als u het geld hebt en de fiets niet wordt gestolen. Wat u bij de lease extra betaalt, is gemak en zekerheid. Let op: het lage bedrag ‘per maand vanaf’ in de overzichtslijst van Gazelle is geen lease maar een lening over vijf jaar. Wat zo’n lening kost, staat op ${h.a('elektrische-fiets-op-afbetaling', 'de pagina over afbetaling')}. Voor een private lease wordt u getoetst en geregistreerd bij het BKR.</p>
 <h2>Lease via de werkgever is iets anders</h2>
 <p>Een fietsplan van de werkgever is geen privélease: de werkgever betaalt de lease, en u betaalt alleen belasting over ${h.P.fiscaal.bijtelling_pct}% van de adviesprijs. Dat is per maand bijna altijd goedkoper dan privé leasen of kopen. Wat het u kost, rekent u uit op ${h.a('fiets-van-de-zaak', 'de pagina over de fiets van de zaak')}.</p>`,
   },
@@ -47,6 +54,10 @@ ${h.table(['Year', 'Value at year end', 'Loss of value that year', 'Maintenance 
 <h2>Where the break-even lies</h2>
 <p>Divide the cost of buying by the number of months, and you have the lease price at which both cost the same. Below it, leasing is cheaper, provided the contract covers the same things. In the example that is about ${h.eur(grens(h))} a month. A lease of ${h.eur(99)} a month is ${99 > grens(h) ? 'above' : 'below'} it.</p>
 <p>What the sum does not show: after buying you still have a bike you can keep riding, and the yearly cost keeps falling. With a lease you start over at the end. If you want to keep a bike for a long time, buying usually works out cheaper; if you want a new one every three years, leasing does.</p>
+<h2>What a private lease really costs: Gazelle as an example</h2>
+<p>Gazelle is one of the few brands that print the lease price of each model. Maintenance, insurance without an excess and roadside help are included. The last column is what the same bike costs you over three years if you buy it, with loss of value, maintenance and insurance as in our example.</p>
+${leaseTabel(h, false)}
+<p>In each of these cases buying is cheaper over three years, provided you have the money and the bike is not stolen. The extra you pay for the lease is convenience and certainty. Mind that the low ‘per month from’ figure in Gazelle’s list is not a lease but a five-year loan. For a private lease you are checked and registered with BKR, the Dutch credit register.</p>
 <h2>An employer lease is something else</h2>
 <p>An employer bike scheme is not a private lease: the employer pays the lease and you only pay tax on ${h.P.fiscaal.bijtelling_pct}% of the recommended price. A month, that is nearly always cheaper than leasing privately or buying. Work out your cost on ${h.a('fiets-van-de-zaak', 'the company bike page')}.</p>`,
   },

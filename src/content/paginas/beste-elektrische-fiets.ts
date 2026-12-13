@@ -7,7 +7,7 @@ const tabel = (h: Helpers, nl: boolean) => h.table(nl ? ['Gebruik', 'Modellen', 
   CATS.map(([c, a, b]) => { const l = h.M.vanCategorie(c); if (!l.length) return null; const g = h.M.goedkoopste(l); const w = [...l].sort((x, y) => (h.M.maxWh(y) ?? 0) - (h.M.maxWh(x) ?? 0))[0]; return [nl ? a : b, String(l.length), `${g.wie.map((m) => h.fiche(m)).join(', ')} (${h.eur(g.prijs)})`, h.M.maxWh(w) ? `${h.fiche(w)} (${h.num(h.M.maxWh(w) ?? 0)} Wh)` : '–']; }).filter((r): r is string[] => r !== null),
   nl ? 'Per gebruik: de goedkoopste en de grootste accu volgens de fabrikanten' : 'By use: the cheapest and the largest battery according to the manufacturers');
 export default definePage({
-  id: 'beste-elektrische-fiets', group: 'kiezen', order: 1, galerie: 'alle', related: ['elektrische-fiets-vergelijken', 'elektrische-bakfiets', 'speed-pedelec'], sources: ['rvoRegels', 'rvoSpeed', 'nsFiets'],
+  id: 'beste-elektrische-fiets', group: 'kiezen', order: 1, galerie: 'alle', related: ['elektrische-fiets-vergelijken', 'goedkope-elektrische-fiets', 'elektrische-fiets-dames', 'elektrische-bakfiets', 'speed-pedelec'], sources: ['rvoRegels', 'rvoSpeed', 'nsFiets'],
   nl: {
     slug: 'beste-elektrische-fiets', nav: 'Alle modellen', menu: 'Alle modellen', card: 'Alle fietsen met foto, filteren op merk, soort en budget.',
     title: 'Beste elektrische fiets 2026: kies op uw ritten en budget',

@@ -7,5 +7,10 @@
  {"page": "/nl/helmplicht-e-bike-2027/", "chiffre": "Helmplicht onder 18 (wetsvoorstel 13-11-2026, beoogd 1-9-2027): stand in de Kamer, boetebedrag", "source": "Rijksoverheid / Tweede Kamer", "relireLe": "2027-02-01"},
  {"page": "/en/e-bike-helmet-law-2027/", "chiffre": "Helmet bill (13-11-2026, intended 1-9-2027): parliamentary stage, fine", "source": "Rijksoverheid / Tweede Kamer", "relireLe": "2027-02-01"},
  {"page": "/nl/fatbike/", "chiffre": "Aparte categorie fatbike, minimumleeftijd 14, grenzen (aangekondigd 4-12-2026)", "source": "Rijksoverheid", "relireLe": "2027-02-01"},
- {"page": "/en/fat-bike-rules/", "chiffre": "Separate fat-bike category, minimum age 14, thresholds (announced 4-12-2026)", "source": "Rijksoverheid", "relireLe": "2027-02-01"}
+ {"page": "/en/fat-bike-rules/", "chiffre": "Separate fat-bike category, minimum age 14, thresholds (announced 4-12-2026)", "source": "Rijksoverheid", "relireLe": "2027-02-01"},
+ {"page": "/nl/subsidie-elektrische-fiets/", "chiffre": "Nieuwegein (maaltijdbezorging) stopt 31-12-2026; Milieulijst 2027 (MIA, code bakfiets D 3119); belastingvrije km-vergoeding 2027", "source": "lokaleregelgeving.overheid.nl CVDR717415; rvo.nl Milieulijst 2027; Belastingdienst", "relireLe": "2027-01-04"},
+ {"page": "/en/e-bike-subsidy/", "chiffre": "Nieuwegein scheme ends 31-12-2026; 2027 environmental list (MIA); 2027 mileage allowance", "source": "lokaleregelgeving.overheid.nl CVDR717415; rvo.nl; Belastingdienst", "relireLe": "2027-01-04"},
+ {"page": "/nl/subsidie-elektrische-fiets/", "chiffre": "Eindhoven (dubbele regeling) en Utrecht (sloop, tot eind 2027): nog budget ?", "source": "eindhoven.nl/dubbeleregeling; utrecht.nl", "relireLe": "2027-04-01"},
+ {"page": "/nl/elektrische-fiets-op-afbetaling/", "chiffre": "Maximale kredietvergoeding 12% (wettelijke rente + 8), herzien per 1 januari en 1 juli", "source": "Rijksoverheid", "relireLe": "2027-01-04"},
+ {"page": "/nl/gazelle-elektrische-fiets/", "chiffre": "Prijzen van Gazelle, Stella, Cortina, Tenways, Urban Arrow, VanMoof (data/merken.json) en private lease Gazelle", "source": "Sites van de merken", "relireLe": "2027-02-01"}
 ]

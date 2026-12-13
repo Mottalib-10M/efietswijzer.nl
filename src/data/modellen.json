@@ -41,36 +41,17 @@
    },
    "kinderen": 3,
    "bereik_gemiddeld": true,
-   "kenmerken": {
-    "nl": [
-     "EPP-bak met driepuntsgordels, tot drie kinderen",
-     "maximaal totaalgewicht 250 kg",
-     "Urban Arrow noemt motor en accu niet op de productpagina; gemiddeld 50 km per volle accu"
-    ],
-    "en": [
-     "EPP box with three-point belts, up to three children",
-     "maximum total weight 250 kg",
-     "Urban Arrow does not state motor and battery on the product page; 50 km per full battery on average"
-    ]
-   },
-   "angle": {
-    "nl": "De Urban Arrow Family is de bakfiets die het straatbeeld in Amsterdam en Utrecht is gaan bepalen: een lange tweewieler met een bak van schuim die plaats biedt aan drie kinderen met gordels. Het schuim is licht en veert mee bij een stootje, wat de bak veiliger maakt dan een houten. Urban Arrow noemt op de productpagina wel het eigen gewicht van 50 kilo en een gemiddeld bereik van 50 km, maar niet welke motor en accu erin zitten. Wij nemen daarom geen accucapaciteit over uit een winkel en rekenen het verbruik met het middelste verbruik van de modellen op deze site; de accu staat in de tabel als niet opgegeven. Vraag motor en accu na bij de dealer.",
-    "en": "The Urban Arrow Family is the cargo bike that has come to define the streets of Amsterdam and Utrecht: a long two-wheeler with a foam box that seats three children with belts. The foam is light and gives a little on impact, which makes the box safer than a wooden one. On its product page Urban Arrow gives the bike’s own weight of 50 kilos and an average range of 50 km, but not which motor and battery it uses. We therefore do not copy a battery size from a shop and use the median consumption of the models on this site; the battery shows as not stated. Ask the dealer about motor and battery."
-   },
-   "meer": {
-    "nl": [
-     "Voor wie is de Family bedoeld? Voor gezinnen met jonge kinderen die de auto vaker willen laten staan: naar school, de opvang, de supermarkt. De bak is breed genoeg voor drie kinderen naast en tegenover elkaar en heeft driepuntsgordels. Met een regenhuif blijven ze droog. Volgens Urban Arrow mag de fiets met lading en rijder samen 250 kilo wegen, genoeg voor drie kinderen en de boodschappen. Rijdt u vooral met één kind, dan is een longtail zoals de Tern GSD korter en past hij makkelijker in een fietsenstalling.",
-     "Let op de stalling en de helm. Een bakfiets van deze lengte past niet in elke schuur of rek; meet uw plek vooraf. In een elektrische bakfiets draagt volgens het voorstel van november 2026 vanaf 1 september 2027 elk kind onder de 18 een helm, dus ook peuters in de bak. Reken bij de aanschaf een passende helm per kind mee. En vraag de dealer naar motor en accu: Urban Arrow noemt ze niet op de productpagina, terwijl ze bepalen hoe ver u komt met een volle bak."
-    ],
-    "en": [
-     "Who is the Family for? Families with young children who want to leave the car at home more often: school, childcare, the supermarket. The box is wide enough for three children side by side and facing each other and has three-point belts. With a rain cover they stay dry. According to Urban Arrow the bike may weigh 250 kilos with load and rider together, enough for three children and the shopping. If you mostly carry one child, a longtail such as the Tern GSD is shorter and fits more easily into a bike shed.",
-     "Mind parking and helmets. A cargo bike this long does not fit every shed or rack; measure your space first. Under the November 2026 proposal, from 1 September 2027 every child under 18 in an electric cargo bike wears a helmet, toddlers in the box included. Budget for a fitting helmet per child. And ask the dealer about the motor and battery: Urban Arrow does not state them on the product page, yet they decide how far you get with a full box."
-    ]
-   },
-   "intro": {
-    "nl": "De Urban Arrow Family is een bakfiets met gordels voor drie kinderen; het merk zwijgt over motor en accu.",
-    "en": "The Urban Arrow Family is a cargo bike with belts for three children; the brand is silent on motor and battery."
-   }
+   "kenmerken": [
+    "EPP-bak met driepuntsgordels, tot drie kinderen",
+    "maximaal totaalgewicht 250 kg",
+    "Urban Arrow noemt motor en accu niet op de productpagina; gemiddeld 50 km per volle accu"
+   ],
+   "angle": "De Urban Arrow Family is de bakfiets die het straatbeeld in Amsterdam en Utrecht is gaan bepalen: een lange tweewieler met een bak van schuim die plaats biedt aan drie kinderen met gordels. Het schuim is licht en veert mee bij een stootje, wat de bak veiliger maakt dan een houten. Urban Arrow noemt op de productpagina wel het eigen gewicht van 50 kilo en een gemiddeld bereik van 50 km, maar niet welke motor en accu erin zitten. Wij nemen daarom geen accucapaciteit over uit een winkel en rekenen het verbruik met het middelste verbruik van de modellen op deze site; de accu staat in de tabel als niet opgegeven. Vraag motor en accu na bij de dealer.",
+   "meer": [
+    "Voor wie is de Family bedoeld? Voor gezinnen met jonge kinderen die de auto vaker willen laten staan: naar school, de opvang, de supermarkt. De bak is breed genoeg voor drie kinderen naast en tegenover elkaar en heeft driepuntsgordels. Met een regenhuif blijven ze droog. Volgens Urban Arrow mag de fiets met lading en rijder samen 250 kilo wegen, genoeg voor drie kinderen en de boodschappen. Rijdt u vooral met één kind, dan is een longtail zoals de Tern GSD korter en past hij makkelijker in een fietsenstalling.",
+    "Let op de stalling en de helm. Een bakfiets van deze lengte past niet in elke schuur of rek; meet uw plek vooraf. In een elektrische bakfiets draagt volgens het voorstel van november 2026 vanaf 1 september 2027 elk kind onder de 18 een helm, dus ook peuters in de bak. Reken bij de aanschaf een passende helm per kind mee. En vraag de dealer naar motor en accu: Urban Arrow noemt ze niet op de productpagina, terwijl ze bepalen hoe ver u komt met een volle bak."
+   ],
+   "intro": "De Urban Arrow Family is een bakfiets met gordels voor drie kinderen; het merk zwijgt over motor en accu."
   },
   {
    "id": "gazelle-makki-load",
@@ -128,36 +109,17 @@
      "prijs": 6299
     }
    ],
-   "kenmerken": {
-    "nl": [
-     "bak voorop met regenhuif, motor, bak en besturing in één doorlopend frame",
-     "drie accu’s: 400, 545 of 800 Wh, adviesprijs stijgt mee",
-     "bereik per stand opgegeven, van 25 km (Turbo, 400 Wh) tot 145 km (Eco, 800 Wh)"
-    ],
-    "en": [
-     "front box with rain cover, motor, box and steering in one continuous frame",
-     "three batteries: 400, 545 or 800 Wh, the price rises with them",
-     "range given per mode, from 25 km (Turbo, 400 Wh) to 145 km (Eco, 800 Wh)"
-    ]
-   },
-   "angle": {
-    "nl": "De Makki Load is de bakfiets van Gazelle, het merk dat de meeste Nederlanders kennen van de gewone fiets. Waar de Urban Arrow een bak van schuim heeft, bouwt Gazelle de bak, de motor en de besturing in één doorlopend frame, wat de fiets een rustig stuurgedrag moet geven. De adviesprijs hangt af van de accu: de kleinste accu van 400 Wh is de goedkoopste uitvoering, de 800 Wh de duurste, met een verschil van zeshonderd euro. Gazelle is een van de weinige merken die het bereik per ondersteuningsstand opgeeft, en die tabel is eerlijk: met de kleine accu en in de sterkste stand noemt Gazelle maar 25 kilometer. Met een beladen bak en kinderen rijdt u vaak in een hogere stand.",
-    "en": "The Makki Load is the cargo bike from Gazelle, the brand most Dutch people know from their ordinary bike. Where the Urban Arrow has a foam box, Gazelle builds the box, motor and steering into one continuous frame, which should give the bike calm handling. The recommended price depends on the battery: the smallest 400 Wh battery is the cheapest version, the 800 Wh the dearest, six hundred euros apart. Gazelle is one of the few brands to give range per assistance mode, and that table is honest: with the small battery in the strongest mode Gazelle quotes only 25 kilometres. With a loaded box and children you often ride in a higher mode."
-   },
-   "meer": {
-    "nl": [
-     "Voor wie is de Makki Load bedoeld? Voor gezinnen die een bakfiets willen van een vertrouwd Nederlands merk met een groot dealernet: voor onderhoud kunt u bij veel fietsenmakers terecht. Met de grootste accu is ook een dagelijkse route van school naar werk en terug zonder tussendoor laden haalbaar. Wie vooral korte ritjes in de wijk maakt, komt met de kleinste accu toe en houdt zeshonderd euro over.",
-     "Let op het gewicht. Gazelle noemt 54,5 kilo zonder accu; met accu, kinderen en boodschappen duwt u een flink gewicht een stoep op of een schuur in. Meet uw stalling: een bakfiets met bak voorop is lang. Gazelle vermeldt het aantal kinderen in de bak en het type versnelling niet op de productpagina; vraag beide na bij de dealer. En vanaf 1 september 2027 draagt volgens het voorstel elk kind onder de 18 in de bak een helm."
-    ],
-    "en": [
-     "Who is the Makki Load for? Families who want a cargo bike from a familiar Dutch brand with a large dealer network: many bike shops can service it. With the largest battery, a daily round trip from school to work and back without charging in between is feasible. If you mostly make short trips in the neighbourhood, the smallest battery will do and saves six hundred euros.",
-     "Mind the weight. Gazelle states 54.5 kilos without the battery; with battery, children and shopping you push a hefty load onto a kerb or into a shed. Measure your parking space: a front-box cargo bike is long. Gazelle does not state on the product page how many children the box seats or which gears it has; ask the dealer about both. And under the proposal, from 1 September 2027 every child under 18 in the box wears a helmet."
-    ]
-   },
-   "intro": {
-    "nl": "De Gazelle Makki Load is een bakfiets met keuze uit drie accu’s en een eerlijke opgave van het bereik per stand.",
-    "en": "The Gazelle Makki Load is a cargo bike with a choice of three batteries and an honest range figure per mode."
-   }
+   "kenmerken": [
+    "bak voorop met regenhuif, motor, bak en besturing in één doorlopend frame",
+    "drie accu’s: 400, 545 of 800 Wh, adviesprijs stijgt mee",
+    "bereik per stand opgegeven, van 25 km (Turbo, 400 Wh) tot 145 km (Eco, 800 Wh)"
+   ],
+   "angle": "De Makki Load is de bakfiets van Gazelle, het merk dat de meeste Nederlanders kennen van de gewone fiets. Waar de Urban Arrow een bak van schuim heeft, bouwt Gazelle de bak, de motor en de besturing in één doorlopend frame, wat de fiets een rustig stuurgedrag moet geven. De adviesprijs hangt af van de accu: de kleinste accu van 400 Wh is de goedkoopste uitvoering, de 800 Wh de duurste, met een verschil van zeshonderd euro. Gazelle is een van de weinige merken die het bereik per ondersteuningsstand opgeeft, en die tabel is eerlijk: met de kleine accu en in de sterkste stand noemt Gazelle maar 25 kilometer. Met een beladen bak en kinderen rijdt u vaak in een hogere stand.",
+   "meer": [
+    "Voor wie is de Makki Load bedoeld? Voor gezinnen die een bakfiets willen van een vertrouwd Nederlands merk met een groot dealernet: voor onderhoud kunt u bij veel fietsenmakers terecht. Met de grootste accu is ook een dagelijkse route van school naar werk en terug zonder tussendoor laden haalbaar. Wie vooral korte ritjes in de wijk maakt, komt met de kleinste accu toe en houdt zeshonderd euro over.",
+    "Let op het gewicht. Gazelle noemt 54,5 kilo zonder accu; met accu, kinderen en boodschappen duwt u een flink gewicht een stoep op of een schuur in. Meet uw stalling: een bakfiets met bak voorop is lang. Gazelle vermeldt het aantal kinderen in de bak en het type versnelling niet op de productpagina; vraag beide na bij de dealer. En vanaf 1 september 2027 draagt volgens het voorstel elk kind onder de 18 in de bak een helm."
+   ],
+   "intro": "De Gazelle Makki Load is een bakfiets met keuze uit drie accu’s en een eerlijke opgave van het bereik per stand."
   },
   {
    "id": "lovens-explorer",
@@ -207,36 +169,17 @@
     "nl": "Prijs en gegevens van winkelketen Bike Totaal: de site van Lovens is niet leesbaar voor ons. Grotere accu tegen meerprijs.",
     "en": "Price and data from the Bike Totaal shop chain: we cannot read the Lovens site. Larger battery at extra cost."
    },
-   "kenmerken": {
-    "nl": [
-     "EPP-bak met kooiconstructie voor twee kinderen",
-     "kabelbesturing en geveerde voorvork",
-     "zwaardere uitvoeringen S75 en S85 met traploze naaf"
-    ],
-    "en": [
-     "EPP box with protective frame for two children",
-     "cable steering and suspension fork",
-     "stronger S75 and S85 versions with a stepless hub"
-    ]
-   },
-   "angle": {
-    "nl": "Lovens is een Nederlands bakfietsmerk dat in het straatbeeld opvalt door zijn lage, gestroomlijnde bak. De Explorer S50 is de goedkoopste uitvoering: hij heeft een lichtere Bosch-motor dan de duurdere broers en vijf versnellingen in de naaf. Voor korte schoolritten in vlak land volstaat dat; woont u bij een brug of heuvel, dan is de S75 of S85 de betere keuze. De besturing loopt via kabels in plaats van een stang, waardoor u kort kunt draaien. Dit is een fiets die u bij de dealer koopt, niet uit een doos: winkelketens zoals Bike Totaal hebben hem staan.",
-    "en": "Lovens is a Dutch cargo bike brand that stands out on the street with its low, streamlined box. The Explorer S50 is the cheapest version: it has a lighter Bosch motor than its dearer siblings and five gears in the hub. For short school runs on flat land that is enough; if you live near a bridge or hill, the S75 or S85 is the better choice. Steering runs through cables instead of a rod, so you can turn tightly. This is a bike you buy from a dealer, not out of a carton: chains such as Bike Totaal stock it."
-   },
-   "meer": {
-    "nl": [
-     "Voor wie is de Explorer bedoeld? Voor gezinnen met één of twee kinderen die een bakfiets zoeken met veel veiligheid rond de bak. De vering voor maakt rijden met lading rustiger. De winkel noemt plaats voor twee kinderen; met drie kijkt u naar een bak die daarvoor is gebouwd.",
-     "Let op de opties: de vanafprijs geldt met de kleinste accu. Een grotere accu, regenhuif en extra bankje komen erbij, en dat tikt aan. Er is inmiddels ook een Explorer 2, met een andere prijs en uitrusting; vraag dus precies welk modeljaar de dealer aanbiedt. De helm voor de kinderen is vanaf september 2027 verplicht als het voorstel doorgaat."
-    ],
-    "en": [
-     "Who is the Explorer for? For families with one or two children who want a cargo bike with solid protection around the box. The front suspension makes riding with a load calmer. The shop states room for two children; with three, look at a box built for that.",
-     "Watch the options: the from-price applies with the smallest battery. A larger battery, rain cover and extra bench come on top, and that adds up. There is now also an Explorer 2, with a different price and equipment, so ask exactly which model year the dealer is offering. A helmet for the children becomes compulsory from September 2027 if the proposal goes through."
-    ]
-   },
-   "intro": {
-    "nl": "De Lovens Explorer S50 is de goedkoopste bakfiets van het merk, met plaats voor twee kinderen.",
-    "en": "The Lovens Explorer S50 is the brand’s cheapest cargo bike, with room for two children."
-   }
+   "kenmerken": [
+    "EPP-bak met kooiconstructie voor twee kinderen",
+    "kabelbesturing en geveerde voorvork",
+    "zwaardere uitvoeringen S75 en S85 met traploze naaf"
+   ],
+   "angle": "Lovens is een Nederlands bakfietsmerk dat in het straatbeeld opvalt door zijn lage, gestroomlijnde bak. De Explorer S50 is de goedkoopste uitvoering: hij heeft een lichtere Bosch-motor dan de duurdere broers en vijf versnellingen in de naaf. Voor korte schoolritten in vlak land volstaat dat; woont u bij een brug of heuvel, dan is de S75 of S85 de betere keuze. De besturing loopt via kabels in plaats van een stang, waardoor u kort kunt draaien. Dit is een fiets die u bij de dealer koopt, niet uit een doos: winkelketens zoals Bike Totaal hebben hem staan.",
+   "meer": [
+    "Voor wie is de Explorer bedoeld? Voor gezinnen met één of twee kinderen die een bakfiets zoeken met veel veiligheid rond de bak. De vering voor maakt rijden met lading rustiger. De winkel noemt plaats voor twee kinderen; met drie kijkt u naar een bak die daarvoor is gebouwd.",
+    "Let op de opties: de vanafprijs geldt met de kleinste accu. Een grotere accu, regenhuif en extra bankje komen erbij, en dat tikt aan. Er is inmiddels ook een Explorer 2, met een andere prijs en uitrusting; vraag dus precies welk modeljaar de dealer aanbiedt. De helm voor de kinderen is vanaf september 2027 verplicht als het voorstel doorgaat."
+   ],
+   "intro": "De Lovens Explorer S50 is de goedkoopste bakfiets van het merk, met plaats voor twee kinderen."
   },
   {
    "id": "tenways-cargo-one",
@@ -544,36 +487,17 @@
     "nl": "Accu, gewicht en bereik van de S10 met één accu; een tweede accu kan.",
     "en": "Battery, weight and range of the S10 with one battery; a second one fits."
    },
-   "kenmerken": {
-    "nl": [
-     "compacte longtail: lading en kinderen achterop in plaats van in een bak",
-     "Bosch ABS op de S10 en R14",
-     "dubbele accu tot 2 × 800 Wh, maximaal totaalgewicht 210 kg"
-    ],
-    "en": [
-     "compact longtail: cargo and children on the back instead of in a box",
-     "Bosch ABS on the S10 and R14",
-     "dual battery up to 2 × 800 Wh, maximum total weight 210 kg"
-    ]
-   },
-   "angle": {
-    "nl": "De GSD van Tern is geen bakfiets met een bak voorop, maar een longtail: een verlengde achterkant waarop kinderen, tassen of een krat passen. Hij is niet langer dan een gewone fiets en past daardoor in een lift of fietsenrek waar een bakfiets niet past. Dat is het grootste verschil met de Urban Arrow of de Load. Tern noemt een bereik van 45 tot 98 km met één accu en tot 196 km met twee, wat de GSD geschikt maakt voor gezinnen die ook verder rijden dan de school. De goedkoopste uitvoering is duurder dan de Urban Arrow; de S10 met ABS kost nog meer. Volgens Tern kunnen er twee kinderen of één volwassene achterop.",
-    "en": "The Tern GSD is not a cargo bike with a box at the front but a longtail: an extended rear on which children, bags or a crate fit. It is no longer than an ordinary bike and so fits in a lift or bike rack where a box bike does not. That is the main difference with the Urban Arrow or the Load. Tern quotes a range of 45 to 98 km with one battery and up to 196 km with two, which makes the GSD suitable for families who ride further than the school gate. The cheapest version costs more than the Urban Arrow; the S10 with ABS costs more still. According to Tern, two children or one adult fit on the back."
-   },
-   "meer": {
-    "nl": [
-     "Voor wie is de GSD bedoeld? Voor wie kinderen of lading vervoert maar geen ruimte heeft voor een bakfiets. De GSD is ongeveer zo lang als een gewone fiets en kan rechtop op zijn achterkant staan, zodat hij in een lift of smalle gang past. Achterop passen zitjes, tassen of een bankje met handgrepen voor oudere kinderen; Tern verkoopt daarvoor eigen accessoires. Wie lange afstanden rijdt, kan twee accu’s plaatsen en komt dan volgens Tern tot 196 km.",
-     "Let op het zwaartepunt en de prijs van de accessoires. Met twee kinderen achterop ligt het gewicht hoger dan in een bak voorop; dat vraagt in het begin even wennen bij langzaam rijden en stilstaan. De dubbele standaard houdt de fiets stabiel bij het in- en uitstappen. De adviesprijs in de tabel geldt voor de fiets zelf: zitjes, tassen en een regenhoes komen erbij. Vraag een complete prijs voor de uitvoering die u nodig hebt."
-    ],
-    "en": [
-     "Who is the GSD for? Anyone carrying children or cargo without room for a box bike. The GSD is about as long as an ordinary bike and can stand upright on its rear end, so it fits in a lift or a narrow hallway. Seats, bags or a bench with handrails for older children fit on the back; Tern sells its own accessories for this. For long distances you can fit two batteries and, according to Tern, reach up to 196 km.",
-     "Mind the centre of gravity and the cost of accessories. With two children on the back the weight sits higher than in a front box; that takes some getting used to at low speed and when stopping. The double kickstand keeps the bike stable while children get on and off. The recommended price in the table is for the bike itself: seats, bags and a rain cover come on top. Ask for a complete price for the version you need."
-    ]
-   },
-   "intro": {
-    "nl": "De Tern GSD draagt twee kinderen achterop en is niet langer dan een gewone fiets.",
-    "en": "The Tern GSD carries two children on the back and is no longer than an ordinary bike."
-   }
+   "kenmerken": [
+    "compacte longtail: lading en kinderen achterop in plaats van in een bak",
+    "Bosch ABS op de S10 en R14",
+    "dubbele accu tot 2 × 800 Wh, maximaal totaalgewicht 210 kg"
+   ],
+   "angle": "De GSD van Tern is geen bakfiets met een bak voorop, maar een longtail: een verlengde achterkant waarop kinderen, tassen of een krat passen. Hij is niet langer dan een gewone fiets en past daardoor in een lift of fietsenrek waar een bakfiets niet past. Dat is het grootste verschil met de Urban Arrow of de Load. Tern noemt een bereik van 45 tot 98 km met één accu en tot 196 km met twee, wat de GSD geschikt maakt voor gezinnen die ook verder rijden dan de school. De goedkoopste uitvoering is duurder dan de Urban Arrow; de S10 met ABS kost nog meer. Volgens Tern kunnen er twee kinderen of één volwassene achterop.",
+   "meer": [
+    "Voor wie is de GSD bedoeld? Voor wie kinderen of lading vervoert maar geen ruimte heeft voor een bakfiets. De GSD is ongeveer zo lang als een gewone fiets en kan rechtop op zijn achterkant staan, zodat hij in een lift of smalle gang past. Achterop passen zitjes, tassen of een bankje met handgrepen voor oudere kinderen; Tern verkoopt daarvoor eigen accessoires. Wie lange afstanden rijdt, kan twee accu’s plaatsen en komt dan volgens Tern tot 196 km.",
+    "Let op het zwaartepunt en de prijs van de accessoires. Met twee kinderen achterop ligt het gewicht hoger dan in een bak voorop; dat vraagt in het begin even wennen bij langzaam rijden en stilstaan. De dubbele standaard houdt de fiets stabiel bij het in- en uitstappen. De adviesprijs in de tabel geldt voor de fiets zelf: zitjes, tassen en een regenhoes komen erbij. Vraag een complete prijs voor de uitvoering die u nodig hebt."
+   ],
+   "intro": "De Tern GSD draagt twee kinderen achterop en is niet langer dan een gewone fiets."
   },
   {
    "id": "tern-orox-s12",
@@ -620,38 +544,18 @@
     "nl": "Bereik met één accu; een tweede accu van 800 Wh kan.",
     "en": "Range with one battery; a second 800 Wh battery fits."
    },
-   "kenmerken": {
-    "nl": [
-     "terreinvaste longtail met brede banden: twee kinderen of één volwassene achterop, 210 kg totaal op verharde weg",
-     "Bosch Performance Line CX (85 Nm), 800 Wh of dubbele accu van 1.600 Wh",
-     "Magura-schijfremmen met vier zuigers",
-     "twee framematen, voor rijders van 1,55 tot 1,95 meter"
-    ],
-    "en": [
-     "off-road longtail with wide tyres: two children or one adult on the back, 210 kg in total on paved roads",
-     "Bosch Performance Line CX (85 Nm), 800 Wh or a dual 1,600 Wh battery",
-     "four-piston Magura disc brakes",
-     "two frame sizes, for riders from 1.55 to 1.95 metres"
-    ]
-   },
-   "angle": {
-    "nl": "De Orox is geen fatbike en geen gewone bakfiets, maar iets ertussenin: een longtail met brede banden die ook op onverharde wegen en zandpaden rijdt. Tern bouwde hem voor lange tochten met bagage, maar in Nederland is hij vooral interessant voor gezinnen die buiten de stad wonen en kinderen of boodschappen over grindpaden vervoeren. Met één accu noemt Tern een bereik tot 161 kilometer, met een tweede accu tot 322. Anders dan veel fatbikes uit webwinkels blijft de Orox binnen de grenzen van een gewone e-bike: ondersteuning tot 25 km/h.",
-    "en": "The Orox is neither a fat bike nor an ordinary cargo bike, but something in between: a longtail with wide tyres that also rides on unpaved roads and sandy tracks. Tern built it for long trips with luggage, but in the Netherlands it is mainly of interest to families living outside town who carry children or shopping over gravel paths. With one battery Tern quotes a range of up to 161 kilometres, with a second one up to 322. Unlike many fat bikes from web shops, the Orox stays within the limits of an ordinary e-bike: assistance up to 25 km/h."
-   },
-   "meer": {
-    "nl": [
-     "Voor wie is de Orox bedoeld? Voor wie een vrachtfiets zoekt die niet bang is voor onverhard: wonen aan een zandweg, lange tochten met kampeerspullen, of kinderen naar school over een fietspad door het bos. In de stad is hij met zijn brede banden en zijn gewicht van ruim 34 kilo minder wendbaar dan een Quick Haul. Op onverhard terrein mag hij minder dragen dan op asfalt: 180 in plaats van 210 kilo alles bij elkaar, rijder en fiets meegerekend. Trek dus eerst uw eigen gewicht en dat van de fiets af voordat u de tent inpakt.",
-     "Let op prijs en stalling. Met een adviesprijs van 6.399 euro kost hij meer dan de meeste transportfietsen in ons overzicht. Een longtail is langer dan een gewone fiets; meet uw schuur. Tern zegt niet of het gewicht met of zonder accu is opgegeven; met een tweede accu komt er nog een paar kilo bij. Vervoert u kinderen, dan geldt vanaf 1 september 2027 volgens het voorstel ook achterop een helmplicht onder de 18."
-    ],
-    "en": [
-     "Who is the Orox for? Anyone looking for a cargo bike that is not afraid of unpaved ground: living on a dirt road, long trips with camping gear, or children to school along a woodland cycle path. In town, with its wide tyres and weight of over 34 kilos, it is less agile than a Quick Haul. On unpaved ground it may carry less than on tarmac: 180 instead of 210 kilos in total, rider and bike included. So subtract your own weight and that of the bike before you pack the tent.",
-     "Mind the price and parking. At a recommended price of 6,399 euros it costs more than most utility bikes in our overview. A longtail is longer than an ordinary bike; measure your shed. Tern does not say whether the weight includes the battery; a second battery adds a few kilos. If you carry children, under the proposal a helmet rule for under-18s also applies on the back from 1 September 2027."
-    ]
-   },
-   "intro": {
-    "nl": "De Tern Orox S12 is een vrachtfiets met brede banden voor zandpad en kampeerspullen.",
-    "en": "The Tern Orox S12 is a cargo bike with wide tyres for sandy tracks and camping gear."
-   }
+   "kenmerken": [
+    "terreinvaste longtail met brede banden: twee kinderen of één volwassene achterop, 210 kg totaal op verharde weg",
+    "Bosch Performance Line CX (85 Nm), 800 Wh of dubbele accu van 1.600 Wh",
+    "Magura-schijfremmen met vier zuigers",
+    "twee framematen, voor rijders van 1,55 tot 1,95 meter"
+   ],
+   "angle": "De Orox is geen fatbike en geen gewone bakfiets, maar iets ertussenin: een longtail met brede banden die ook op onverharde wegen en zandpaden rijdt. Tern bouwde hem voor lange tochten met bagage, maar in Nederland is hij vooral interessant voor gezinnen die buiten de stad wonen en kinderen of boodschappen over grindpaden vervoeren. Met één accu noemt Tern een bereik tot 161 kilometer, met een tweede accu tot 322. Anders dan veel fatbikes uit webwinkels blijft de Orox binnen de grenzen van een gewone e-bike: ondersteuning tot 25 km/h.",
+   "meer": [
+    "Voor wie is de Orox bedoeld? Voor wie een vrachtfiets zoekt die niet bang is voor onverhard: wonen aan een zandweg, lange tochten met kampeerspullen, of kinderen naar school over een fietspad door het bos. In de stad is hij met zijn brede banden en zijn gewicht van ruim 34 kilo minder wendbaar dan een Quick Haul. Op onverhard terrein mag hij minder dragen dan op asfalt: 180 in plaats van 210 kilo alles bij elkaar, rijder en fiets meegerekend. Trek dus eerst uw eigen gewicht en dat van de fiets af voordat u de tent inpakt.",
+    "Let op prijs en stalling. Met een adviesprijs van 6.399 euro kost hij meer dan de meeste transportfietsen in ons overzicht. Een longtail is langer dan een gewone fiets; meet uw schuur. Tern zegt niet of het gewicht met of zonder accu is opgegeven; met een tweede accu komt er nog een paar kilo bij. Vervoert u kinderen, dan geldt vanaf 1 september 2027 volgens het voorstel ook achterop een helmplicht onder de 18."
+   ],
+   "intro": "De Tern Orox S12 is een vrachtfiets met brede banden voor zandpad en kampeerspullen."
   },
   {
    "id": "tern-quick-haul",
@@ -713,36 +617,17 @@
      "prijs": 3499
     }
    ],
-   "kenmerken": {
-    "nl": [
-     "compacte midtail met een zeer lage instap van 49 cm",
-     "achterdrager tot 50 kg, één kind achterop, totaal 150 kg",
-     "uitvoeringen met Nexus 8- of Nexus 5-naaf of een 9-versnellingsderailleur"
-    ],
-    "en": [
-     "compact midtail with a very low step-through of 49 cm",
-     "rear rack up to 50 kg, one child on the back, 150 kg in total",
-     "versions with Nexus 8 or Nexus 5 hubs or a 9-speed derailleur"
-    ]
-   },
-   "angle": {
-    "nl": "De Quick Haul is een stadsfiets die net iets meer kan dragen: een korte, stevige achterkant voor een kinderzitje of grote tassen, kleinere wielen en een instap van maar 49 centimeter. Daardoor stapt u op zonder uw been op te tillen, ook met een kind achterop, en past de fiets in een gewoon fietsenrek. Met een adviesprijs vanaf 2.999 euro is hij de goedkoopste transportfiets in ons overzicht en flink goedkoper dan een bakfiets. Tern noemt per uitvoering een bereik van ongeveer 52 tot 124 kilometer, afhankelijk van de accu van 400 of 500 Wh.",
-    "en": "The Quick Haul is a city bike that can carry a bit more: a short, sturdy rear for a child seat or large bags, smaller wheels and a step-through of only 49 centimetres. You get on without lifting your leg, even with a child on the back, and the bike fits an ordinary bike rack. At a recommended price from 2,999 euros it is the cheapest utility bike in our overview and well below the price of a front-box cargo bike. Tern gives a range per version of about 52 to 124 kilometres, depending on the 400 or 500 Wh battery."
-   },
-   "meer": {
-    "nl": [
-     "Voor wie is de Quick Haul bedoeld? Voor ouders met één kind die geen bakfiets willen of kunnen stallen, en voor iedereen die een lage instap zoekt omdat opstappen lastiger wordt: met 49 centimeter is dit een van de laagste instappen op de markt. Wie twee of drie kinderen vervoert, kijkt beter naar de GSD of een bakfiets. Woont u klein, dan scheelt het dat de fiets rechtop op zijn drager kan staan: hij neemt in de berging niet meer ruimte in dan een koffer. Voorop past tegen meerprijs een rek voor nog eens twintig kilo, dus kind achter en krat voor gaan samen. Tern noemt één framemaat voor rijders van 1,60 tot 1,95 meter, zodat twee ouders hem kunnen delen; het zadel verzetten is dan een kwestie van seconden.",
-     "Let op de uitvoering. De P8i heeft de lichtere Active Line Plus-motor met 50 Nm en een Nexus 8-naaf; de P9 en de P5i hebben de sterkere Performance Line met 65 Nm. Voor vlakke stadsritten volstaat de P8i, met een kind achterop op een brug merkt u het verschil. Tern geeft na registratie tien jaar garantie op frame en vork."
-    ],
-    "en": [
-     "Who is the Quick Haul for? Parents with one child who cannot or will not park a cargo bike, and anyone who wants a low step-through because getting on is becoming harder: at 49 centimetres it is one of the lowest on the market. If you carry two or three children, look at the GSD or a cargo bike instead. If you live small, it helps that the bike can stand upright on its rack: in the storeroom it takes no more room than a suitcase. At extra cost a front rack holds another twenty kilos, so a child behind and a crate in front go together. Tern lists one frame size for riders from 1.60 to 1.95 metres, so two parents can share it; moving the saddle then takes seconds.",
-     "Mind the version. The P8i has the lighter Active Line Plus motor with 50 Nm and a Nexus 8 hub; the P9 and P5i have the stronger Performance Line with 65 Nm. For flat town rides the P8i will do; with a child on the back on a bridge you will feel the difference. After registration Tern gives ten years’ warranty on frame and fork."
-    ]
-   },
-   "intro": {
-    "nl": "De Tern Quick Haul is een korte stadsfiets met heel lage instap en plaats voor één kind achterop.",
-    "en": "The Tern Quick Haul is a short city bike with a very low step and room for one child on the back."
-   }
+   "kenmerken": [
+    "compacte midtail met een zeer lage instap van 49 cm",
+    "achterdrager tot 50 kg, één kind achterop, totaal 150 kg",
+    "uitvoeringen met Nexus 8- of Nexus 5-naaf of een 9-versnellingsderailleur"
+   ],
+   "angle": "De Quick Haul is een stadsfiets die net iets meer kan dragen: een korte, stevige achterkant voor een kinderzitje of grote tassen, kleinere wielen en een instap van maar 49 centimeter. Daardoor stapt u op zonder uw been op te tillen, ook met een kind achterop, en past de fiets in een gewoon fietsenrek. Met een adviesprijs vanaf 2.999 euro is hij de goedkoopste transportfiets in ons overzicht en flink goedkoper dan een bakfiets. Tern noemt per uitvoering een bereik van ongeveer 52 tot 124 kilometer, afhankelijk van de accu van 400 of 500 Wh.",
+   "meer": [
+    "Voor wie is de Quick Haul bedoeld? Voor ouders met één kind die geen bakfiets willen of kunnen stallen, en voor iedereen die een lage instap zoekt omdat opstappen lastiger wordt: met 49 centimeter is dit een van de laagste instappen op de markt. Wie twee of drie kinderen vervoert, kijkt beter naar de GSD of een bakfiets. Woont u klein, dan scheelt het dat de fiets rechtop op zijn drager kan staan: hij neemt in de berging niet meer ruimte in dan een koffer. Voorop past tegen meerprijs een rek voor nog eens twintig kilo, dus kind achter en krat voor gaan samen. Tern noemt één framemaat voor rijders van 1,60 tot 1,95 meter, zodat twee ouders hem kunnen delen; het zadel verzetten is dan een kwestie van seconden.",
+    "Let op de uitvoering. De P8i heeft de lichtere Active Line Plus-motor met 50 Nm en een Nexus 8-naaf; de P9 en de P5i hebben de sterkere Performance Line met 65 Nm. Voor vlakke stadsritten volstaat de P8i, met een kind achterop op een brug merkt u het verschil. Tern geeft na registratie tien jaar garantie op frame en vork."
+   ],
+   "intro": "De Tern Quick Haul is een korte stadsfiets met heel lage instap en plaats voor één kind achterop."
   },
   {
    "id": "tern-quick-haul-long",
@@ -1009,36 +894,17 @@
      "en": "a light-blue VanMoof S6"
     }
    },
-   "kenmerken": {
-    "nl": [
-     "Kick Lock met alarm, plaatsbepaling en Apple Find My",
-     "automatische naaf met drie versnellingen en Boost-knop",
-     "ook als S6 Open, met lager frame en kleinere wielen"
-    ],
-    "en": [
-     "Kick Lock with alarm, location tracking and Apple Find My",
-     "automatic three-speed hub and Boost button",
-     "also sold as the S6 Open, with a lower frame and smaller wheels"
-    ]
-   },
-   "angle": {
-    "nl": "De S6 is het model waarmee VanMoof na het faillissement van 2023 opnieuw begint. Wie de S5 of de S3 kent, herkent het rechte frame met de lampen in de bovenbuis; de aandrijving en het slot zijn vernieuwd. De fiets denkt met u mee: hij schakelt zelf, gaat open als uw telefoon in de buurt is en slaat alarm als iemand hem optilt. Dat maakt hem geliefd in steden waar veel fietsen verdwijnen. De keerzijde is dezelfde als vroeger: bijna elk onderdeel is van VanMoof zelf. Zoek dus eerst uit of er bij u in de buurt een werkplaats is die het merk onderhoudt, en kijk daarna pas naar kleur en prijs.",
-    "en": "The S6 is the model with which VanMoof starts again after its 2023 bankruptcy. If you know the S5 or the S3, you will recognise the straight frame with lights built into the top tube; the drive and the lock are new. The bike does a lot by itself: it changes gear, unlocks when your phone is near and sounds an alarm when someone lifts it. That makes it popular in cities where many bikes disappear. The downside is the old one: nearly every part is VanMoof’s own. So first find out whether a workshop near you services the brand, and only then look at colour and price."
-   },
-   "meer": {
-    "nl": [
-     "Voor wie is de S6 bedoeld? Voor stadsbewoners die de fiets vaak buiten zetten en diefstal de grootste zorg vinden. U hoeft niet te schakelen en niet naar een sleutel te zoeken. Het gewone frame heeft een hoge bovenbuis; wie liever lager instapt of kleiner is, kijkt naar de S6 Open, die volgens VanMoof een kilo lichter is.",
-     "Let op de accu: die zit vast in het frame. U laadt de fiets waar hij staat, dus een stopcontact in de berging of hal is geen luxe. Van een kwart naar vol duurt volgens VanMoof vier uur. Het bereik dat het merk noemt, loopt ver uiteen: het lage getal geldt voor rijden op vol vermogen, het hoge voor de zuinigste stand. Reken in de stad met het lage getal."
-    ],
-    "en": [
-     "Who is the S6 for? For city dwellers who often leave the bike outside and worry most about theft. There is no shifting and no key to look for. The standard frame has a high top tube; if you are shorter or prefer an easier step, look at the S6 Open, which VanMoof lists as one kilo lighter.",
-     "Watch the battery: it is fixed in the frame. You charge the bike where it stands, so a socket in the shed or hallway is no luxury. From a quarter to full takes four hours according to VanMoof. The brand’s range figures are far apart: the low one is for riding at full power, the high one for the most economical mode. In town, count on the low one."
-    ]
-   },
-   "intro": {
-    "nl": "De VanMoof S6 schakelt zelf, zit zelf op slot en slaat alarm; de accu krijgt u er niet uit.",
-    "en": "The VanMoof S6 shifts by itself, locks itself and sounds an alarm; the battery does not come out."
-   }
+   "kenmerken": [
+    "Kick Lock met alarm, plaatsbepaling en Apple Find My",
+    "automatische naaf met drie versnellingen en Boost-knop",
+    "ook als S6 Open, met lager frame en kleinere wielen"
+   ],
+   "angle": "De S6 is het model waarmee VanMoof na het faillissement van 2023 opnieuw begint. Wie de S5 of de S3 kent, herkent het rechte frame met de lampen in de bovenbuis; de aandrijving en het slot zijn vernieuwd. De fiets denkt met u mee: hij schakelt zelf, gaat open als uw telefoon in de buurt is en slaat alarm als iemand hem optilt. Dat maakt hem geliefd in steden waar veel fietsen verdwijnen. De keerzijde is dezelfde als vroeger: bijna elk onderdeel is van VanMoof zelf. Zoek dus eerst uit of er bij u in de buurt een werkplaats is die het merk onderhoudt, en kijk daarna pas naar kleur en prijs.",
+   "meer": [
+    "Voor wie is de S6 bedoeld? Voor stadsbewoners die de fiets vaak buiten zetten en diefstal de grootste zorg vinden. U hoeft niet te schakelen en niet naar een sleutel te zoeken. Het gewone frame heeft een hoge bovenbuis; wie liever lager instapt of kleiner is, kijkt naar de S6 Open, die volgens VanMoof een kilo lichter is.",
+    "Let op de accu: die zit vast in het frame. U laadt de fiets waar hij staat, dus een stopcontact in de berging of hal is geen luxe. Van een kwart naar vol duurt volgens VanMoof vier uur. Het bereik dat het merk noemt, loopt ver uiteen: het lage getal geldt voor rijden op vol vermogen, het hoge voor de zuinigste stand. Reken in de stad met het lage getal."
+   ],
+   "intro": "De VanMoof S6 schakelt zelf, zit zelf op slot en slaat alarm; de accu krijgt u er niet uit."
   },
   {
    "id": "cowboy-cross",
@@ -1080,36 +946,17 @@
      "en": "a Cowboy Cross seen from the front"
     }
    },
-   "kenmerken": {
-    "nl": [
-     "vering voor en achter en banden van 60 mm",
-     "uitneembare accu, riem in plaats van ketting",
-     "gps-tracker, digitale sleutel en diefstalmelding"
-    ],
-    "en": [
-     "suspension front and rear and 60 mm tyres",
-     "removable battery, belt instead of chain",
-     "GPS tracker, digital key and theft alert"
-    ]
-   },
-   "angle": {
-    "nl": "Cowboy komt uit België en werd bekend met lichte, strakke stadsfietsen. De Cross is de comfortabele broer: met vering en dikke banden gaat hij over klinkers, boomwortels en een stuk grind waar de gewone Cowboy hobbelig wordt. Dat comfort weegt: met accu bijna 28 kilo, ruim acht kilo meer dan de Cruiser van hetzelfde merk. U kiest geen ondersteuningsstand; de fiets past de hulp zelf aan wind en helling aan. Er is ook een uitvoering met lage instap, de Cross ST. Het merk verkoopt vooral online, met een aantal winkels en een proefrit op afspraak.",
-    "en": "Cowboy comes from Belgium and made its name with light, clean city bikes. The Cross is the comfortable sibling: with suspension and wide tyres it rolls over cobbles, tree roots and a stretch of gravel where the ordinary Cowboy gets bumpy. That comfort weighs: almost 28 kilos with the battery, more than eight kilos above the brand’s own Cruiser. You do not choose an assistance level; the bike adapts its help to wind and slope. A step-through version exists, the Cross ST. The brand sells mainly online, with some shops and test rides by appointment."
-   },
-   "meer": {
-    "nl": [
-     "Voor wie is de Cross bedoeld? Voor forensen die over slecht wegdek rijden en een fiets zonder knoppen en kettingvet willen. De accu gaat eruit, zodat u op kantoor of in een bovenwoning kunt laden. Er passen een drager en een kinderzitje op; die koopt u erbij.",
-     "Let op de motor en het gewicht. Cowboy geeft 45 Nm op, genoeg voor vlak land en een viaduct, maar minder dan een middenmotor voor een zwaarbeladen fiets. En wie de fiets een trap op moet tillen, merkt elke kilo. Vraag ook naar de lichaamslengte: het merk noemt 165 tot 195 centimeter."
-    ],
-    "en": [
-     "Who is the Cross for? For commuters on poor surfaces who want a bike without buttons or chain grease. The battery comes out, so you can charge at the office or in an upstairs flat. A rack and a child seat fit; you buy them separately.",
-     "Watch the motor and the weight. Cowboy states 45 Nm, enough for flat land and a flyover, but less than a mid-drive for a heavily loaded bike. And if you have to carry the bike upstairs, you will feel every kilo. Check your height too: the brand gives 165 to 195 centimetres."
-    ]
-   },
-   "intro": {
-    "nl": "De Cowboy Cross is een stadsfiets met vering, dikke banden en een accu die u mee naar binnen neemt.",
-    "en": "The Cowboy Cross is a city bike with suspension, wide tyres and a battery you can carry indoors."
-   }
+   "kenmerken": [
+    "vering voor en achter en banden van 60 mm",
+    "uitneembare accu, riem in plaats van ketting",
+    "gps-tracker, digitale sleutel en diefstalmelding"
+   ],
+   "angle": "Cowboy komt uit België en werd bekend met lichte, strakke stadsfietsen. De Cross is de comfortabele broer: met vering en dikke banden gaat hij over klinkers, boomwortels en een stuk grind waar de gewone Cowboy hobbelig wordt. Dat comfort weegt: met accu bijna 28 kilo, ruim acht kilo meer dan de Cruiser van hetzelfde merk. U kiest geen ondersteuningsstand; de fiets past de hulp zelf aan wind en helling aan. Er is ook een uitvoering met lage instap, de Cross ST. Het merk verkoopt vooral online, met een aantal winkels en een proefrit op afspraak.",
+   "meer": [
+    "Voor wie is de Cross bedoeld? Voor forensen die over slecht wegdek rijden en een fiets zonder knoppen en kettingvet willen. De accu gaat eruit, zodat u op kantoor of in een bovenwoning kunt laden. Er passen een drager en een kinderzitje op; die koopt u erbij.",
+    "Let op de motor en het gewicht. Cowboy geeft 45 Nm op, genoeg voor vlak land en een viaduct, maar minder dan een middenmotor voor een zwaarbeladen fiets. En wie de fiets een trap op moet tillen, merkt elke kilo. Vraag ook naar de lichaamslengte: het merk noemt 165 tot 195 centimeter."
+   ],
+   "intro": "De Cowboy Cross is een stadsfiets met vering, dikke banden en een accu die u mee naar binnen neemt."
   },
   {
    "id": "tenways-cgo600-pro",
@@ -1159,38 +1006,18 @@
     "nl": "Prijs van Tenways; overige gegevens van winkelketen Mantel.",
     "en": "Price from Tenways; other data from the Mantel shop chain."
    },
-   "kenmerken": {
-    "nl": [
-     "riem en geen versnellingen: weinig onderhoud",
-     "uitneembare accu in het frame",
-     "zonder bagagedrager; die koopt u erbij",
-     "voor rijder en bagage samen tot 140 kilo"
-    ],
-    "en": [
-     "belt and no gears: little maintenance",
-     "removable battery in the frame",
-     "no rack included; you buy it separately",
-     "rated for rider and luggage up to 140 kilos"
-    ]
-   },
-   "angle": {
-    "nl": "De CGO600 Pro is de lichte stadsfiets van Tenways, een merk met wortels in Nederland en China. Hij lijkt op een gewone fiets en weegt ook niet veel meer. Er zit geen versnelling op en geen ketting: u trapt, de riem loopt stil mee en de motor in het achterwiel duwt. Op vlakke Nederlandse wegen is dat genoeg; met tegenwind of op een steile brug mist u een lichtere stand. Voor zijn prijs is hij een van de betaalbare fietsen in ons overzicht. Daar staat tegenover dat drager, tas en slot niet inbegrepen zijn; wie die bijkoopt, komt al snel in de buurt van een complete stadsfiets. Grote ketens zoals Mantel verkopen het merk, dus u hoeft niet online te kopen.",
-    "en": "The CGO600 Pro is the light city bike from Tenways, a brand with roots in the Netherlands and China. It looks like an ordinary bicycle and does not weigh much more. There are no gears and no chain: you pedal, the belt runs silently and the motor in the rear wheel pushes. On flat Dutch roads that is enough; into the wind or up a steep bridge you miss a lower gear. At its price it is one of the affordable bikes in our overview. In return, rack, bag and lock are not included; once you add those, you are soon close to the price of a complete city bike. Large chains such as Mantel sell the brand, so you need not buy online."
-   },
-   "meer": {
-    "nl": [
-     "Voor wie is hij bedoeld? Voor wie dagelijks tot een kilometer of tien door de stad rijdt, de fiets soms moet tillen en niets aan een ketting wil doen. De accu gaat eruit en kan binnen aan de lader. Wie kinderen meeneemt of zware tassen, zoekt beter een fiets met drager en meer kracht. Boven 25 km/h trapt u op eigen kracht, en dan helpt het lage gewicht: deze fiets rolt door waar een zware e-bike stroperig aanvoelt. Voor de trein is hij geen oplossing, want hij vouwt niet en reist dus alleen buiten de spits mee, met een fietskaartje.",
-     "Let op twee dingen. Het bereik dat de fabrikant noemt, is een maximum; winkelketen Mantel rekent zelf met 60 tot 70 kilometer, en met kou en wind wordt dat minder. En kies de juiste maat en uitvoering: er is ook een CGO600 Plus met een sterkere motor en een gewone CGO600 die goedkoper is."
-    ],
-    "en": [
-     "Who is it for? For people who ride up to ten kilometres a day through town, sometimes have to lift the bike and want nothing to do with a chain. The battery comes out and charges indoors. If you carry children or heavy bags, look for a bike with a rack and more power. Above 25 km/h you are on your own legs, and then the low weight helps: this bike keeps rolling where a heavy e-bike feels sluggish. It is no answer for the train, as it does not fold and so only travels outside rush hour, with a bike ticket.",
-     "Watch two things. The range the maker quotes is a maximum; the Mantel chain itself counts on 60 to 70 kilometres, and cold and wind reduce that. And pick the right size and version: there is also a CGO600 Plus with a stronger motor and a plain CGO600 that costs less."
-    ]
-   },
-   "intro": {
-    "nl": "De Tenways CGO600 Pro is een lichte stadsfiets zonder versnellingen en zonder kettingvet.",
-    "en": "The Tenways CGO600 Pro is a light city bike without gears and without chain grease."
-   }
+   "kenmerken": [
+    "riem en geen versnellingen: weinig onderhoud",
+    "uitneembare accu in het frame",
+    "zonder bagagedrager; die koopt u erbij",
+    "voor rijder en bagage samen tot 140 kilo"
+   ],
+   "angle": "De CGO600 Pro is de lichte stadsfiets van Tenways, een merk met wortels in Nederland en China. Hij lijkt op een gewone fiets en weegt ook niet veel meer. Er zit geen versnelling op en geen ketting: u trapt, de riem loopt stil mee en de motor in het achterwiel duwt. Op vlakke Nederlandse wegen is dat genoeg; met tegenwind of op een steile brug mist u een lichtere stand. Voor zijn prijs is hij een van de betaalbare fietsen in ons overzicht. Daar staat tegenover dat drager, tas en slot niet inbegrepen zijn; wie die bijkoopt, komt al snel in de buurt van een complete stadsfiets. Grote ketens zoals Mantel verkopen het merk, dus u hoeft niet online te kopen.",
+   "meer": [
+    "Voor wie is hij bedoeld? Voor wie dagelijks tot een kilometer of tien door de stad rijdt, de fiets soms moet tillen en niets aan een ketting wil doen. De accu gaat eruit en kan binnen aan de lader. Wie kinderen meeneemt of zware tassen, zoekt beter een fiets met drager en meer kracht. Boven 25 km/h trapt u op eigen kracht, en dan helpt het lage gewicht: deze fiets rolt door waar een zware e-bike stroperig aanvoelt. Voor de trein is hij geen oplossing, want hij vouwt niet en reist dus alleen buiten de spits mee, met een fietskaartje.",
+    "Let op twee dingen. Het bereik dat de fabrikant noemt, is een maximum; winkelketen Mantel rekent zelf met 60 tot 70 kilometer, en met kou en wind wordt dat minder. En kies de juiste maat en uitvoering: er is ook een CGO600 Plus met een sterkere motor en een gewone CGO600 die goedkoper is."
+   ],
+   "intro": "De Tenways CGO600 Pro is een lichte stadsfiets zonder versnellingen en zonder kettingvet."
   },
   {
    "id": "tenways-cgo009",
@@ -1289,38 +1116,18 @@
     "nl": "Op de leesdatum in de aanbieding voor € 2.299. Prijs van Tenways; overige gegevens van winkelketen Mantel.",
     "en": "On offer at €2,299 on the date read. Price from Tenways; other data from the Mantel shop chain."
    },
-   "kenmerken": {
-    "nl": [
-     "lage instap, geveerde voorvork en zadelpen",
-     "traploze naaf en riem",
-     "in de e-biketest 2024 van de ANWB: 7,1",
-     "vast kleurenscherm in het midden van het stuur"
-    ],
-    "en": [
-     "low step, suspension fork and seatpost",
-     "stepless hub and belt",
-     "scored 7.1 in the ANWB 2024 e-bike test",
-     "fixed colour display in the middle of the handlebar"
-    ]
-   },
-   "angle": {
-    "nl": "Met de AGO T mikt Tenways op de klassieke Nederlandse stadsfiets: rechtop zitten, lage instap, vering en verlichting die altijd brandt. Wat hem bijzonder maakt voor zijn prijs, is de combinatie van een middenmotor, een traploze naaf en een riem; bij bekende merken betaalt u daar meestal meer voor. De ANWB testte de fiets in 2024 en gaf een 7,1: prima remmen en een bijna stille motor, maar op een helling mocht de hulp krachtiger. In vlak land merkt u dat weinig. Bij harde wind tegen wel, dus rijd bij een proefrit ook een viaduct op. Wie van zijn oude stadsfiets komt, hoeft verder nauwelijks te wennen: u zit hoog, kijkt om u heen en draait aan één knop als het zwaarder gaat.",
-    "en": "With the AGO T, Tenways aims at the classic Dutch city bike: upright position, low step, suspension and lights that are always on. What stands out at this price is the combination of a mid-drive motor, a stepless hub and a belt; with well-known brands you usually pay more for that. The ANWB tested the bike in 2024 and gave it 7.1: strong brakes and an almost silent motor, but more help uphill would be welcome. On flat land you hardly notice. Into a strong wind you do, so include a flyover in your test ride. If you come from an old city bike there is little to get used to: you sit high, look around and turn one grip when it gets harder."
-   },
-   "meer": {
-    "nl": [
-     "Voor wie is de AGO T bedoeld? Voor wie comfortabel wil fietsen zonder de hoofdprijs te betalen: boodschappen, werk, een middag toeren. Door de lage instap is hij ook geschikt als opstappen moeilijker wordt. Een goedgekeurd ringslot is volgens de ANWB optioneel: reken dat mee. Mantel verkoopt het frame in één maat, voor rijders van 1,65 tot 1,94 meter; bent u kleiner, ga dan eerst zitten voordat u bestelt.",
-     "Let op het gewicht van ruim 31 kilo; de ANWB woog hem zelf. Een trap of een treincoupé is dan geen plezier. De prijs wisselt: wij noemen de gewone prijs op de site van Tenways, maar het merk en de winkels geven vaak korting. Vraag wie het onderhoud doet, want de motor komt van Bafang en niet elke werkplaats werkt daarmee. De testers van de ANWB misten verder jasbeschermers en vonden de knopjes op het stuur te simpel; het laswerk en het achterlicht met dagrijverlichting vielen juist goed. De losse accu weegt volgens hen drie kilo, dus die neemt u zonder moeite mee naar boven."
-    ],
-    "en": [
-     "Who is the AGO T for? For people who want to ride in comfort without paying top price: shopping, work, an afternoon out. The low step also suits you if getting on is becoming harder. An approved ring lock is optional according to the ANWB, so budget for one. Mantel sells the frame in a single size, for riders from 1.65 to 1.94 metres; if you are shorter, sit on it before you order.",
-     "Watch the weight of just over 31 kilos, measured by the ANWB itself. Stairs or a train carriage are no fun with that. The price moves: we give the normal price on the Tenways site, but the brand and shops often discount it. Ask who does the servicing, because the motor comes from Bafang and not every workshop handles it. The ANWB testers also missed coat guards and found the handlebar buttons too basic; the welding and the rear light were to their liking. They weighed the loose battery at three kilos, so carrying it upstairs is no trouble."
-    ]
-   },
-   "intro": {
-    "nl": "De Tenways AGO T combineert een lage instap met een traploze naaf en een riem.",
-    "en": "The Tenways AGO T combines a low step with a stepless hub and a belt."
-   }
+   "kenmerken": [
+    "lage instap, geveerde voorvork en zadelpen",
+    "traploze naaf en riem",
+    "in de e-biketest 2024 van de ANWB: 7,1",
+    "vast kleurenscherm in het midden van het stuur"
+   ],
+   "angle": "Met de AGO T mikt Tenways op de klassieke Nederlandse stadsfiets: rechtop zitten, lage instap, vering en verlichting die altijd brandt. Wat hem bijzonder maakt voor zijn prijs, is de combinatie van een middenmotor, een traploze naaf en een riem; bij bekende merken betaalt u daar meestal meer voor. De ANWB testte de fiets in 2024 en gaf een 7,1: prima remmen en een bijna stille motor, maar op een helling mocht de hulp krachtiger. In vlak land merkt u dat weinig. Bij harde wind tegen wel, dus rijd bij een proefrit ook een viaduct op. Wie van zijn oude stadsfiets komt, hoeft verder nauwelijks te wennen: u zit hoog, kijkt om u heen en draait aan één knop als het zwaarder gaat.",
+   "meer": [
+    "Voor wie is de AGO T bedoeld? Voor wie comfortabel wil fietsen zonder de hoofdprijs te betalen: boodschappen, werk, een middag toeren. Door de lage instap is hij ook geschikt als opstappen moeilijker wordt. Een goedgekeurd ringslot is volgens de ANWB optioneel: reken dat mee. Mantel verkoopt het frame in één maat, voor rijders van 1,65 tot 1,94 meter; bent u kleiner, ga dan eerst zitten voordat u bestelt.",
+    "Let op het gewicht van ruim 31 kilo; de ANWB woog hem zelf. Een trap of een treincoupé is dan geen plezier. De prijs wisselt: wij noemen de gewone prijs op de site van Tenways, maar het merk en de winkels geven vaak korting. Vraag wie het onderhoud doet, want de motor komt van Bafang en niet elke werkplaats werkt daarmee. De testers van de ANWB misten verder jasbeschermers en vonden de knopjes op het stuur te simpel; het laswerk en het achterlicht met dagrijverlichting vielen juist goed. De losse accu weegt volgens hen drie kilo, dus die neemt u zonder moeite mee naar boven."
+   ],
+   "intro": "De Tenways AGO T combineert een lage instap met een traploze naaf en een riem."
   },
   {
    "id": "tenways-ago-air",
@@ -1780,36 +1587,17 @@
     "nl": "De goedkoopste Vado 3 heet Vado 4.0. IGH betekent versnellingen in de achternaaf.",
     "en": "The cheapest Vado 3 is called Vado 4.0. IGH means gears inside the rear hub."
    },
-   "kenmerken": {
-    "nl": [
-     "dezelfde motor als de e-mountainbike Levo 4",
-     "kleurenscherm, digitaal slot op motor en accu, Apple Find My",
-     "leverbaar met ketting of traploze naaf (IGH)"
-    ],
-    "en": [
-     "the same motor as the Levo 4 e-mountain bike",
-     "colour display, digital lock on motor and battery, Apple Find My",
-     "available with chain or stepless hub (IGH)"
-    ]
-   },
-   "angle": {
-    "nl": "De Vado is de toerfiets van Specialized, een merk dat vooral van racefietsen en mountainbikes bekend is. De derde generatie kreeg de motor van de Levo, en dat merkt u: weinig toerfietsen in ons overzicht geven meer koppel op. Samen met een grote accu maakt dat hem geschikt voor wie elke dag ver rijdt, bij wind of over heuvels, en niet steeds wil laden. U betaalt ervoor: de goedkoopste uitvoering ligt boven de vierduizend euro en met traploze naaf en betere vering loopt het bedrag richting acht. Voor een rit naar de supermarkt is dit dus te veel fiets.",
-    "en": "The Vado is the touring bike from Specialized, a brand best known for road and mountain bikes. The third generation got the motor of the Levo, and it shows: few touring bikes in our overview state more torque. With a large battery that makes it suitable for people who ride far every day, in the wind or over hills, and do not want to keep charging. You pay for it: the cheapest version is above four thousand euros, and with a stepless hub and better suspension the figure heads towards eight. For a trip to the supermarket it is too much bike."
-   },
-   "meer": {
-    "nl": [
-     "Voor wie is de Vado 3 bedoeld? Voor forensen met lange ritten en voor toerrijders die een sterke, rustige fiets willen. Via de werkgever wordt het prijsverschil kleiner, omdat de bijtelling maar een klein deel van de adviesprijs is. Reken dat uit voordat u een duurdere uitvoering afschrijft.",
-     "Let op de uitvoering en het gewicht. Van de Vado 4.0 naar de Vado 6.0 betaalt u vooral voor vering en afwerking; motor en accu zijn gelijk. Met bijna 29 kilo en meer voor de duurste is hij niet om te tillen. De Vado SL van hetzelfde merk is de lichte tegenhanger, met minder kracht."
-    ],
-    "en": [
-     "Who is the Vado 3 for? For commuters with long rides and for touring riders who want a strong, calm bike. Through an employer the price gap shrinks, because only a small part of the list price is added to your income. Work that out before you rule out a dearer version.",
-     "Watch the version and the weight. From the Vado 4.0 to the Vado 6.0 you pay mainly for suspension and finish; motor and battery are the same. At almost 29 kilos, and more for the dearest, it is not a bike to lift. The Vado SL from the same brand is the light counterpart, with less power."
-    ]
-   },
-   "intro": {
-    "nl": "De Specialized Turbo Vado 3 is een toerfiets met de motor van een e-mountainbike en een grote accu.",
-    "en": "The Specialized Turbo Vado 3 is a touring bike with the motor of an e-mountain bike and a large battery."
-   }
+   "kenmerken": [
+    "dezelfde motor als de e-mountainbike Levo 4",
+    "kleurenscherm, digitaal slot op motor en accu, Apple Find My",
+    "leverbaar met ketting of traploze naaf (IGH)"
+   ],
+   "angle": "De Vado is de toerfiets van Specialized, een merk dat vooral van racefietsen en mountainbikes bekend is. De derde generatie kreeg de motor van de Levo, en dat merkt u: weinig toerfietsen in ons overzicht geven meer koppel op. Samen met een grote accu maakt dat hem geschikt voor wie elke dag ver rijdt, bij wind of over heuvels, en niet steeds wil laden. U betaalt ervoor: de goedkoopste uitvoering ligt boven de vierduizend euro en met traploze naaf en betere vering loopt het bedrag richting acht. Voor een rit naar de supermarkt is dit dus te veel fiets.",
+   "meer": [
+    "Voor wie is de Vado 3 bedoeld? Voor forensen met lange ritten en voor toerrijders die een sterke, rustige fiets willen. Via de werkgever wordt het prijsverschil kleiner, omdat de bijtelling maar een klein deel van de adviesprijs is. Reken dat uit voordat u een duurdere uitvoering afschrijft.",
+    "Let op de uitvoering en het gewicht. Van de Vado 4.0 naar de Vado 6.0 betaalt u vooral voor vering en afwerking; motor en accu zijn gelijk. Met bijna 29 kilo en meer voor de duurste is hij niet om te tillen. De Vado SL van hetzelfde merk is de lichte tegenhanger, met minder kracht."
+   ],
+   "intro": "De Specialized Turbo Vado 3 is een toerfiets met de motor van een e-mountainbike en een grote accu."
   },
   {
    "id": "specialized-turbo-tero",
@@ -2441,36 +2229,17 @@
      "en": "an orange Brompton Electric G Line at a show"
     }
    },
-   "kenmerken": {
-    "nl": [
-     "vouwfiets met 20-inch wielen en hydraulische schijfremmen",
-     "vier versnellingen in de naaf, accu van 345 Wh",
-     "Brompton noemt 30 tot 70 km per accu"
-    ],
-    "en": [
-     "folding bike with 20-inch wheels and hydraulic disc brakes",
-     "four-speed hub, 345 Wh battery",
-     "Brompton quotes 30 to 70 km per battery"
-    ]
-   },
-   "angle": {
-    "nl": "De G Line is de grotere vouwfiets van Brompton: wielen van 20 inch in plaats van de bekende 16 inch, bredere banden en schijfremmen. Hij rijdt daardoor meer als een gewone fiets, ook op een fietspad met klinkers of een stuk grind, maar vouwt minder klein dan de klassieke Brompton. Dat is het verschil dat ertoe doet voor de trein: of hij gevouwen binnen de NS-maat valt, moet u nameten, want Brompton noemt de gevouwen maten niet op de productpagina. De accu van 345 Wh is klein en Brompton is eerlijk over het bereik: 30 tot 70 kilometer volgens de veelgestelde vragen, ook al spreekt de reclametekst van ‘tot 90 km’.",
-    "en": "The G Line is Brompton’s larger folding bike: 20-inch wheels instead of the familiar 16-inch, wider tyres and disc brakes. It therefore rides more like an ordinary bike, including on brick paving or a stretch of gravel, but folds less small than the classic Brompton. That is the difference that matters for the train: whether it fits the NS size when folded you must measure, because Brompton does not give folded dimensions on the product page. The 345 Wh battery is small and Brompton is candid about range: 30 to 70 kilometres according to its FAQ, even though the marketing text says ‘up to 90 km’."
-   },
-   "meer": {
-    "nl": [
-     "Voor wie is de G Line bedoeld? Voor wie een vouwfiets zoekt die ook buiten de stad prettig rijdt: in de auto of camper mee, op vakantie, of voor het laatste stuk vanaf een station buiten de stad. Met 16,2 kilo zonder accu is hij te tillen, en de accu gaat er apart af. Voor dagelijkse ritten in de spitstrein, waar elke centimeter telt, is een kleinere vouwfiets handiger.",
-     "Let op de maat in de trein en de prijs. Meet de G Line gevouwen na voordat u ervan uitgaat dat hij gratis mee mag; NS laat alleen een volledig ingeklapte vouwfiets kleiner dan 45 × 86 × 80 cm de hele dag gratis meereizen. Met een adviesprijs van ruim 4.200 euro is dit een dure vouwfiets; Brompton geeft na registratie zeven jaar garantie op het frame en drie jaar op het elektrische systeem."
-    ],
-    "en": [
-     "Who is the G Line for? Anyone who wants a folding bike that also rides well outside town: in the car or camper, on holiday, or for the last stretch from a station outside the city. At 16.2 kilos without battery it can be lifted, and the battery comes off separately. For daily rush-hour trains, where every centimetre counts, a smaller folding bike is handier.",
-     "Mind the train size and the price. Measure the G Line folded before assuming it travels free; NS lets only a fully folded bike smaller than 45 × 86 × 80 cm travel free all day. At a recommended price of over 4,200 euros this is an expensive folding bike; after registration Brompton gives seven years’ warranty on the frame and three years on the electrical system."
-    ]
-   },
-   "intro": {
-    "nl": "De Brompton Electric G Line is een vouwfiets die rijdt als een gewone fiets, maar groter blijft als hij gevouwen is.",
-    "en": "The Brompton Electric G Line is a folding bike that rides like an ordinary one but stays larger when folded."
-   }
+   "kenmerken": [
+    "vouwfiets met 20-inch wielen en hydraulische schijfremmen",
+    "vier versnellingen in de naaf, accu van 345 Wh",
+    "Brompton noemt 30 tot 70 km per accu"
+   ],
+   "angle": "De G Line is de grotere vouwfiets van Brompton: wielen van 20 inch in plaats van de bekende 16 inch, bredere banden en schijfremmen. Hij rijdt daardoor meer als een gewone fiets, ook op een fietspad met klinkers of een stuk grind, maar vouwt minder klein dan de klassieke Brompton. Dat is het verschil dat ertoe doet voor de trein: of hij gevouwen binnen de NS-maat valt, moet u nameten, want Brompton noemt de gevouwen maten niet op de productpagina. De accu van 345 Wh is klein en Brompton is eerlijk over het bereik: 30 tot 70 kilometer volgens de veelgestelde vragen, ook al spreekt de reclametekst van ‘tot 90 km’.",
+   "meer": [
+    "Voor wie is de G Line bedoeld? Voor wie een vouwfiets zoekt die ook buiten de stad prettig rijdt: in de auto of camper mee, op vakantie, of voor het laatste stuk vanaf een station buiten de stad. Met 16,2 kilo zonder accu is hij te tillen, en de accu gaat er apart af. Voor dagelijkse ritten in de spitstrein, waar elke centimeter telt, is een kleinere vouwfiets handiger.",
+    "Let op de maat in de trein en de prijs. Meet de G Line gevouwen na voordat u ervan uitgaat dat hij gratis mee mag; NS laat alleen een volledig ingeklapte vouwfiets kleiner dan 45 × 86 × 80 cm de hele dag gratis meereizen. Met een adviesprijs van ruim 4.200 euro is dit een dure vouwfiets; Brompton geeft na registratie zeven jaar garantie op het frame en drie jaar op het elektrische systeem."
+   ],
+   "intro": "De Brompton Electric G Line is een vouwfiets die rijdt als een gewone fiets, maar groter blijft als hij gevouwen is."
   },
   {
    "id": "heybike-helio-f",
@@ -2558,36 +2327,17 @@
      "en": "a green Brekr with the F250 frame"
     }
    },
-   "kenmerken": {
-    "nl": [
-     "Nederlands ontwerp met lang zadel; draagt 160 kilo, twee personen",
-     "riem en twee versnellingen die zelf schakelen",
-     "krachtsensor, geen gashendel op de specificatielijst"
-    ],
-    "en": [
-     "Dutch design with a long saddle; carries 160 kilos, two people",
-     "belt and two gears that shift by themselves",
-     "torque sensor, no throttle on the specification list"
-    ]
-   },
-   "angle": {
-    "nl": "De F250 van het Achterhoekse Brekr ziet eruit als een kleine brommer, maar is wettelijk een elektrische fiets: de motor helpt tot 25 km/h en alleen als u trapt. Dat onderscheidt hem van veel goedkope fatbikes uit webwinkels, waarover de politie en de inspectie klagen. Brekr geeft het bereik ook ongewoon open op: een lage en een hoge waarde per accu, en daarnaast aparte cijfers voor zomer en winter. De fiets heeft een laag, lang zadel voor twee personen en verwisselbare kappen in verschillende kleuren. Trappen gaat rechtop en laag, dus anders dan op een gewone fiets; maak daarom eerst een proefrit.",
-    "en": "The F250 from Brekr, a brand from the east of the Netherlands, looks like a small moped but is legally an electric bike: the motor helps up to 25 km/h and only while you pedal. That sets it apart from many cheap fat bikes sold online, which police and inspectors complain about. Brekr is also unusually open about range: a low and a high figure per battery, plus separate summer and winter values. The bike has a low, long saddle for two and swappable covers in several colours. You pedal upright and low, unlike on an ordinary bicycle, so take a test ride first."
-   },
-   "meer": {
-    "nl": [
-     "Voor wie is de F250 bedoeld? Voor wie het uiterlijk van een fatbike wil zonder gedoe over opvoeren, en af en toe iemand achterop meeneemt. Koopt u hem voor een tiener, kijk dan naar de plannen van de overheid: er is een minimumleeftijd aangekondigd voor fatbikes, en een helmplicht onder de 18 als het voorstel doorgaat.",
-     "Let op het gewicht en de laadtijd. Met de standaardaccu weegt de fiets 33 kilo, dus een trap op tillen is geen optie. Volledig laden duurt met de kleine accu ruim zeven uur en met de grote tien uur; ’s nachts dus. De accu gaat volgens Brekr zo’n zeshonderd laadbeurten mee voordat hij merkbaar minder wordt."
-    ],
-    "en": [
-     "Who is the F250 for? For riders who want the look of a fat bike without trouble over tuning, and who sometimes carry a passenger. If you are buying it for a teenager, look at the government’s plans: a minimum age for fat bikes has been announced, and a helmet rule under 18 if the proposal goes through.",
-     "Watch the weight and the charging time. With the standard battery the bike weighs 33 kilos, so carrying it upstairs is not an option. A full charge takes over seven hours with the small battery and ten with the large one, so overnight. According to Brekr the battery lasts about six hundred charges before it noticeably fades."
-    ]
-   },
-   "intro": {
-    "nl": "De Brekr F250 heeft het uiterlijk van een fatbike, maar helpt alleen als u trapt en tot 25 km/h.",
-    "en": "The Brekr F250 has the look of a fat bike, but only helps while you pedal and up to 25 km/h."
-   }
+   "kenmerken": [
+    "Nederlands ontwerp met lang zadel; draagt 160 kilo, twee personen",
+    "riem en twee versnellingen die zelf schakelen",
+    "krachtsensor, geen gashendel op de specificatielijst"
+   ],
+   "angle": "De F250 van het Achterhoekse Brekr ziet eruit als een kleine brommer, maar is wettelijk een elektrische fiets: de motor helpt tot 25 km/h en alleen als u trapt. Dat onderscheidt hem van veel goedkope fatbikes uit webwinkels, waarover de politie en de inspectie klagen. Brekr geeft het bereik ook ongewoon open op: een lage en een hoge waarde per accu, en daarnaast aparte cijfers voor zomer en winter. De fiets heeft een laag, lang zadel voor twee personen en verwisselbare kappen in verschillende kleuren. Trappen gaat rechtop en laag, dus anders dan op een gewone fiets; maak daarom eerst een proefrit.",
+   "meer": [
+    "Voor wie is de F250 bedoeld? Voor wie het uiterlijk van een fatbike wil zonder gedoe over opvoeren, en af en toe iemand achterop meeneemt. Koopt u hem voor een tiener, kijk dan naar de plannen van de overheid: er is een minimumleeftijd aangekondigd voor fatbikes, en een helmplicht onder de 18 als het voorstel doorgaat.",
+    "Let op het gewicht en de laadtijd. Met de standaardaccu weegt de fiets 33 kilo, dus een trap op tillen is geen optie. Volledig laden duurt met de kleine accu ruim zeven uur en met de grote tien uur; ’s nachts dus. De accu gaat volgens Brekr zo’n zeshonderd laadbeurten mee voordat hij merkbaar minder wordt."
+   ],
+   "intro": "De Brekr F250 heeft het uiterlijk van een fatbike, maar helpt alleen als u trapt en tot 25 km/h."
   },
   {
    "id": "specialized-turbo-levo-4",
@@ -2748,36 +2498,17 @@
      "prijs": 7999
     }
    ],
-   "kenmerken": {
-    "nl": [
-     "lichte e-mountainbike met de compacte Bosch Performance Line SX-motor (60 Nm)",
-     "accu van 400 Wh vast in de onderbuis",
-     "140 mm veerweg achter; carbonframe"
-    ],
-    "en": [
-     "light e-mountain bike with the compact Bosch Performance Line SX motor (60 Nm)",
-     "400 Wh battery fixed in the down tube",
-     "140 mm rear travel; carbon frame"
-    ]
-   },
-   "angle": {
-    "nl": "De AMS Hybrid ONE44 hoort bij een nieuwe soort e-mountainbike: licht, met een kleinere motor en een kleinere accu, zodat hij meer aanvoelt als een gewone mountainbike. De goedkoopste uitvoering weegt volgens Cube 18,1 kilo, flink minder dan de zware e-mtb’s met 800 Wh. De prijs daarvoor is bereik: met 400 Wh en stevig klimwerk is de accu sneller leeg, en Cube noemt geen bereik op de pagina. Voor Nederland, waar de meeste mountainbikeroutes kort en vlak zijn, kan dat juist passen: een rondje Veluwe of Utrechtse Heuvelrug vraagt geen grote accu.",
-    "en": "The AMS Hybrid ONE44 belongs to a new kind of e-mountain bike: light, with a smaller motor and a smaller battery, so that it feels more like an ordinary mountain bike. The cheapest version weighs 18.1 kilos according to Cube, well below heavy e-MTBs with 800 Wh. The price for that is range: with 400 Wh and hard climbing the battery runs down faster, and Cube gives no range on the page. In the Netherlands, where most mountain bike trails are short and flat, that may suit: a loop on the Veluwe or the Utrecht Hill Ridge needs no large battery."
-   },
-   "meer": {
-    "nl": [
-     "Voor wie is de ONE44 bedoeld? Voor mountainbikers die de ondersteuning willen voor heuvels en tegenwind, maar het rijgevoel van een lichte fiets willen houden. Wie vooral lange tochten met veel hoogtemeters rijdt, in de Ardennen of de Alpen, komt met een zwaardere e-mtb met grote accu verder. Cube verkoopt een losse bijzetaccu van 250 Wh voor wie soms een lange dag maakt; thuis laat u die weg. Let ook op uw eigen gewicht: met uitrusting mag de rijder volgens het merk niet zwaarder zijn dan 110 kilo. Een proefrit op een echt bospad zegt hier meer dan een rondje om de winkel, omdat een lichte motor pas bij steil klimmen zijn grens laat zien.",
-     "Let op onderhoud en uitvoering. Een volledig geveerde mountainbike vraagt meer onderhoud dan een stadsfiets: vering en lagers moeten geregeld worden nagekeken. De prijs loopt sterk op tussen de uitvoeringen, van 4.299 euro voor de C:62 Pro tot bijna 8.000 euro voor de C:68X SLT; de foto toont een C:68X-uitvoering. De accu zit vast in het frame: u laadt hem aan de fiets."
-    ],
-    "en": [
-     "Who is the ONE44 for? Mountain bikers who want assistance for hills and headwind but want to keep the feel of a light bike. If you mostly ride long tours with a lot of climbing, in the Ardennes or the Alps, a heavier e-MTB with a big battery takes you further. Cube sells a separate 250 Wh add-on battery for the occasional long day; at home you leave it off. Mind your own weight too: with kit the rider may not exceed 110 kilos according to the brand. A test ride on a real forest trail says more here than a lap around the shop, because a light motor only shows its limit on a steep climb.",
-     "Mind servicing and the version. A full-suspension mountain bike needs more maintenance than a city bike: suspension and bearings must be checked regularly. The price rises steeply between versions, from 4,299 euros for the C:62 Pro to nearly 8,000 euros for the C:68X SLT; the photo shows a C:68X version. The battery is fixed in the frame: you charge it on the bike."
-    ]
-   },
-   "intro": {
-    "nl": "De Cube AMS Hybrid ONE44 is een lichte e-mountainbike met een kleine motor en een kleine accu.",
-    "en": "The Cube AMS Hybrid ONE44 is a light e-mountain bike with a small motor and a small battery."
-   }
+   "kenmerken": [
+    "lichte e-mountainbike met de compacte Bosch Performance Line SX-motor (60 Nm)",
+    "accu van 400 Wh vast in de onderbuis",
+    "140 mm veerweg achter; carbonframe"
+   ],
+   "angle": "De AMS Hybrid ONE44 hoort bij een nieuwe soort e-mountainbike: licht, met een kleinere motor en een kleinere accu, zodat hij meer aanvoelt als een gewone mountainbike. De goedkoopste uitvoering weegt volgens Cube 18,1 kilo, flink minder dan de zware e-mtb’s met 800 Wh. De prijs daarvoor is bereik: met 400 Wh en stevig klimwerk is de accu sneller leeg, en Cube noemt geen bereik op de pagina. Voor Nederland, waar de meeste mountainbikeroutes kort en vlak zijn, kan dat juist passen: een rondje Veluwe of Utrechtse Heuvelrug vraagt geen grote accu.",
+   "meer": [
+    "Voor wie is de ONE44 bedoeld? Voor mountainbikers die de ondersteuning willen voor heuvels en tegenwind, maar het rijgevoel van een lichte fiets willen houden. Wie vooral lange tochten met veel hoogtemeters rijdt, in de Ardennen of de Alpen, komt met een zwaardere e-mtb met grote accu verder. Cube verkoopt een losse bijzetaccu van 250 Wh voor wie soms een lange dag maakt; thuis laat u die weg. Let ook op uw eigen gewicht: met uitrusting mag de rijder volgens het merk niet zwaarder zijn dan 110 kilo. Een proefrit op een echt bospad zegt hier meer dan een rondje om de winkel, omdat een lichte motor pas bij steil klimmen zijn grens laat zien.",
+    "Let op onderhoud en uitvoering. Een volledig geveerde mountainbike vraagt meer onderhoud dan een stadsfiets: vering en lagers moeten geregeld worden nagekeken. De prijs loopt sterk op tussen de uitvoeringen, van 4.299 euro voor de C:62 Pro tot bijna 8.000 euro voor de C:68X SLT; de foto toont een C:68X-uitvoering. De accu zit vast in het frame: u laadt hem aan de fiets."
+   ],
+   "intro": "De Cube AMS Hybrid ONE44 is een lichte e-mountainbike met een kleine motor en een kleine accu."
   },
   {
    "id": "stevens-e-maverick-am",

@@ -1,7 +1,0 @@
----
-import DuelPage from '../../../components/DuelPage.astro';
-import { DUELS, type Duel } from '../../../lib/duels';
-export function getStaticPaths() { return DUELS.map((d) => ({ params: { slug: d.slug.nl }, props: { d } })); }
-const { d } = Astro.props as { d: Duel };
----
-<DuelPage d={d} lang="nl" />

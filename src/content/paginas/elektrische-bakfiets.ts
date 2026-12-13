@@ -3,7 +3,7 @@ import type { Helpers } from '../../lib/guide-types';
 const bak = (h: Helpers) => h.M.vanCategorie('bakfiets');
 const r = (h: Helpers) => h.P.regels;
 export default definePage({
-  id: 'elektrische-bakfiets', group: 'kiezen', order: 4, galerie: 'bakfiets', related: ['duel-urban-arrow-family-gazelle-makki-load', 'helmplicht-e-bike-2027', 'fiets-van-de-zaak', 'elektrische-fiets-verzekering'], sources: ['rvoHelm', 'babboe', 'rvoRegels'],
+  id: 'elektrische-bakfiets', group: 'soorten', order: 1, galerie: 'bakfiets', related: ['duel-urban-arrow-family-gazelle-makki-load', 'longtail-fiets', 'urban-arrow', 'helmplicht-e-bike-2027', 'fiets-van-de-zaak', 'elektrische-fiets-verzekering'], sources: ['rvoHelm', 'babboe', 'rvoRegels'],
   nl: {
     slug: 'elektrische-bakfiets', nav: 'Elektrische bakfiets', menu: 'Bakfiets', card: 'Hoeveel kinderen, welk budget, en de helm vanaf 2027.',
     title: 'Elektrische bakfiets 2026: modellen, prijs en helm in 2027',
