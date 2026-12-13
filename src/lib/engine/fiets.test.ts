@@ -40,3 +40,26 @@ describe('décote, coûts, casque', () => {
     expect(M.vouwGratis([80, 45, 86])).toBe(true); expect(M.vouwGratis([46, 80, 80])).toBe(false);
   });
 });
+import { MODELLEN } from './params';
+import { winnaar, rijen } from '../vergelijk';
+import { DUELS } from '../duels';
+import { existsSync } from 'node:fs';
+describe('catalogus en duels', () => {
+  it('elk model : prijs, foto (groot en klein), bron en geldige grenzen ; elke fiche heeft tekst', () => {
+    for (const m of MODELLEN) {
+      expect(m.prijs, m.id).toBeGreaterThan(500); expect(m.prijs_max, m.id).toBeGreaterThanOrEqual(m.prijs);
+      for (const p of ['', 'klein/']) expect(existsSync(`public/fotos/${p}${m.foto.bestand}`), m.id).toBe(true);
+      expect(m.bron).toMatch(/^https:/); expect([...m.wh].sort((a, b) => a - b), m.id).toEqual(m.wh);
+      if (m.pagina) expect(m.angle && m.meer && m.kenmerken, m.id).toBeTruthy();
+      if (m.versies) expect(Math.min(...m.versies.map((v) => v.prijs)), m.id).toBe(m.prijs);
+    }
+    expect(new Set(MODELLEN.map((m) => m.id)).size).toBe(MODELLEN.length);
+  });
+  it('duels alleen binnen één soort ; geen oordeel bij ontbrekende waarde of ongelijke weging', () => {
+    for (const d of DUELS) expect(M.model(d.a).categorie, d.id).toBe(M.model(d.b).categorie);
+    expect(winnaar([M.model('urban-arrow-family'), M.model('gazelle-makki-load')], 'accu')).toBeNull();
+    expect(winnaar([M.model('brompton-electric-g-line'), M.model('heybike-helio-f')], 'gewicht')).toBeNull();
+    expect(winnaar([M.model('tern-gsd'), M.model('tern-quick-haul-long')], 'prijs')!.m.id).toBe('tern-quick-haul-long');
+    expect(rijen([M.model('ca-go-cs70')], 'nl').find((r) => r[0] === 'Gewicht')![1]).toBe('niet gepubliceerd');
+  });
+});

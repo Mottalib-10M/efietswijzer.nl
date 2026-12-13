@@ -1,30 +1,71 @@
 ---
-/** Startpagina (pijlerpagina, MASTERFACTORY §5 en §10.5) : de vraag op de band, de rekenhulp erop, het citeerbare blok,
- *  de modellen in foto's, de ingangen per situatie en de volledige tekst uit src/content/accueil.ts. */
+/** Startpagina : op de band zoeken op model en ingangen per budget en gebruik, dan de twee rekenhulpen, kaarten (bekendste, goedkoopste),
+ *  tegels per gebruik, duels, merken, uitleg ; de volledige tekst staat opgevouwen onderaan. */
 import PageLayout from '../layouts/PageLayout.astro';
 import Kop from './Kop.astro';
-import ModelGrid from './ModelGrid.astro';
+import ModelKaart from './ModelKaart.astro';
+import DuoKaart from './DuoKaart.astro';
 import { HOME, HOME_SOURCES } from '../content/accueil';
 import { route, type Locale } from '../i18n/routes';
-import { navCategories } from '../i18n/nav';
+import { pageById } from '../lib/guides';
 import { helpers } from '../lib/helpers';
 import { bronnen } from '../lib/bronnen';
-import { faqSchema, organizationSchema, websiteSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
+import { MODELLEN } from '../lib/engine/params';
+import { model, naam } from '../lib/engine/fiets';
+import { modelHref } from '../lib/catalogus';
+import { DUELS } from '../lib/duels';
+import { faqSchema, organizationSchema, websiteSchema, webPageSchema } from '../lib/seo';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
-const x = HOME[lang];
-const H = helpers(lang);
-const nl = lang === 'nl';
-const path = route('home', lang);
-const faqs = x.faqs(H);
-const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ name: x.h1, description: x.description, path, lang }), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), faqSchema(faqs, lang)];
+const x = HOME[lang], H = helpers(lang), nl = lang === 'nl', path = route('home', lang), faqs = x.faqs(H);
+const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ name: x.h1, description: x.description, path, lang }), faqSchema(faqs, lang)];
+const alle = route('beste-elektrische-fiets', lang), duel = route('elektrische-fiets-vergelijken', lang);
+/** Bekendste : merken en soorten met het hoogste zoekvolume (Keyword Planner, 12-12-2026), met een foto in het overzicht. */
+const BEKEND = ['urban-arrow-family', 'vanmoof-s6', 'gazelle-makki-load', 'brekr-f250', 'tenways-cgo600-pro', 'cowboy-cross', 'lovens-explorer', 'tern-gsd'].map(model);
+const GOEDKOOP = [...MODELLEN].sort((a, b) => a.prijs - b.prijs).filter((m) => !BEKEND.includes(m)).slice(0, 4);
+const zoek = [...MODELLEN].sort((a, b) => naam(a).localeCompare(naam(b), 'nl'));
+const ingang: Array<[string, string]> = [
+  [`${alle}?max=2500`, nl ? `Tot ${H.eur(2500)}` : `Up to ${H.eur(2500)}`], [`${alle}?max=4000`, nl ? `Tot ${H.eur(4000)}` : `Up to ${H.eur(4000)}`],
+  [`${alle}?soort=stad`, nl ? 'Stadsfiets' : 'City bike'], [route('elektrische-bakfiets', lang), nl ? 'Bakfiets' : 'Cargo bike'], [route('elektrische-vouwfiets', lang), nl ? 'Vouwfiets' : 'Folding bike'], [route('fatbike', lang), 'Fatbike'],
+];
+const TEGELS: Array<[string, string, string, string]> = [
+  [`${alle}?soort=stad`, 'tenways-ago-t', nl ? 'Stad en werk' : 'Town and work', nl ? 'Licht of met lage instap' : 'Light or step-through'],
+  [route('elektrische-bakfiets', lang), 'tenways-cargo-one', nl ? 'Kinderen voorop' : 'Children up front', nl ? 'Bakfietsen op twee en drie wielen' : 'Cargo bikes on two and three wheels'],
+  [`${alle}?soort=longtail`, 'tern-quick-haul-long', nl ? 'Kinderen achterop' : 'Children on the back', nl ? 'Korter dan een bakfiets' : 'Shorter than a box bike'],
+  [`${alle}?soort=toer`, 'canyon-pathlite-on-7', nl ? 'Toeren en bospad' : 'Touring and forest', nl ? 'Grote accu, brede banden' : 'Big battery, wide tyres'],
+  [route('elektrische-vouwfiets', lang), 'brompton-electric-g-line', nl ? 'Met de trein' : 'With the train', nl ? 'Wat NS gratis meeneemt' : 'What NS carries for free'],
+  [`${alle}?soort=mtb`, 'stevens-e-maverick-am', nl ? 'Mountainbike' : 'Mountain bike', nl ? 'Licht of met veel kracht' : 'Light or with plenty of power'],
+];
+const merken = [...new Set(MODELLEN.map((m) => m.merk))].sort((a, b) => a.localeCompare(b, 'nl'));
+const GIDS = ['elektrische-fiets-regels', 'helmplicht-e-bike-2027', 'fatbike', 'speed-pedelec', 'elektrische-fiets-tweedehands', 'elektrische-fiets-accu'];
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} sources={bronnen(HOME_SOURCES, lang)} hero={{ h1: x.h1, intro: x.intro, outil: true }}>
-  <Kop lang={lang} kind="kosten" resume={x.resume(H)} id="home" href={route('elektrische-fiets-vergelijken', lang)} />
-  <ModelGrid lang={lang} titel={nl ? 'De modellen waar Nederland naar zoekt' : 'The models the Netherlands searches for'} />
-  <aside class="bloc-teinte mt-8" aria-label={nl ? 'Rekenhulpen per situatie' : 'Calculators by situation'}>
-    <p class="text-sm font-semibold text-navy-900">{nl ? 'Andere vraag? Kies uw situatie:' : 'Another question? Pick your situation:'}</p>
-    <div class="mt-2 grid gap-4 sm:grid-cols-3">{navCategories(lang).map((c) => <article><p class="text-sm font-semibold text-navy-900">{c.label}</p><ol class="mt-1 list-none space-y-1 pl-0 text-sm">{c.links.filter((l) => l.href !== path).map((l) => <li><a href={l.href} class="text-accent-700 underline">{l.label}</a></li>)}</ol></article>)}</div>
-  </aside>
+  <Kop lang={lang} resume={x.resume(H)} id="home">
+    <form data-zoek action={alle} method="get" class="m-0" role="search">
+      <label for="zoek-model" class="mb-2 block font-bold text-navy-900">{nl ? 'Welke elektrische fiets zoekt u?' : 'Which electric bike are you looking for?'}</label>
+      <div class="zoekbalk"><select id="zoek-model" name="zoek" class="keuzelijst rounded-lg border border-navy-300 bg-white px-3 py-2.5 text-base text-navy-900"><option value="">{nl ? 'Kies een model' : 'Choose a model'}</option>{zoek.map((m) => <option value={naam(m)} data-href={modelHref(m, lang)}>{naam(m)}</option>)}</select><button type="submit">{nl ? 'Bekijk' : 'View'}</button></div>
+    </form>
+    <p class="mb-2 mt-4 text-sm font-semibold text-navy-900">{nl ? 'Of kies op budget en soort' : 'Or choose by budget and type'}</p>
+    <div class="knoppen">{ingang.map(([h, l]) => <a href={h}>{l}</a>)}</div>
+    <Fragment slot="onder">
+      <div class="hulp mt-4">
+        <a href={route('fiets-van-de-zaak', lang)}><strong>{nl ? 'Fiets van de zaak' : 'Company bike'}</strong><small>{nl ? 'Wat betaalt u netto per maand?' : 'What do you pay net a month?'}</small></a>
+        <a href={route('elektrische-fiets-kosten', lang)}><strong>{nl ? 'Kosten per jaar' : 'Cost a year'}</strong><small>{nl ? 'Waardeverlies, stroom, onderhoud' : 'Loss of value, electricity, upkeep'}</small></a>
+        <a href={duel}><strong>{nl ? 'Eigen duel' : 'Compare bikes'}</strong><small>{nl ? 'Twee of drie fietsen naast elkaar' : 'Two or three side by side'}</small></a>
+      </div>
+    </Fragment>
+  </Kop>
+  <script>
+    document.querySelector<HTMLFormElement>('form[data-zoek]')?.addEventListener('submit', (e) => {
+      const h = (e.currentTarget as HTMLFormElement).querySelector('select')!.selectedOptions[0]?.dataset.href;
+      if (h) { e.preventDefault(); location.href = h; }
+    });
+  </script>
+  <section class="mt-8" data-chrome><div class="kop-rij"><h2 class="text-2xl font-bold text-navy-900">{nl ? 'Veelgezochte elektrische fietsen' : 'Much-searched electric bikes'}</h2><a href={alle}>{nl ? `Alle ${MODELLEN.length} modellen` : `All ${MODELLEN.length} models`}</a></div><div class="kaarten kort">{BEKEND.map((m) => <ModelKaart m={m} lang={lang} />)}</div></section>
+  <section class="mt-8" data-chrome><div class="kop-rij"><h2 class="text-2xl font-bold text-navy-900">{nl ? 'De goedkoopste in ons overzicht' : 'The cheapest in our overview'}</h2><a href={`${alle}?max=2500`}>{nl ? `Alles tot ${H.eur(2500)}` : `Everything up to ${H.eur(2500)}`}</a></div><div class="kaarten">{GOEDKOOP.map((m) => <ModelKaart m={m} lang={lang} />)}</div></section>
+  <section class="mt-8" data-chrome><h2 class="mb-3 text-2xl font-bold text-navy-900">{nl ? 'Waarvoor gebruikt u de fiets?' : 'What will you use the bike for?'}</h2><div class="tegels zes">{TEGELS.map(([h, f, t, s]) => <a href={h} class="tegel"><img src={`/fotos/klein/${model(f).foto.bestand}`} width="450" height="338" alt="" loading="lazy" decoding="async" /><strong>{t}</strong><small>{s}</small></a>)}</div></section>
+  <section class="mt-8" data-chrome><div class="kop-rij"><h2 class="text-2xl font-bold text-navy-900">{nl ? 'Twee fietsen tegenover elkaar' : 'Two bikes face to face'}</h2><a href={duel}>{nl ? `Alle ${DUELS.length} duels` : `All ${DUELS.length} comparisons`}</a></div><div class="duos kort">{[0, 5, 8, 6, 3, 9].map((i) => <DuoKaart d={DUELS[i]} lang={lang} />)}</div></section>
+  <section class="mt-8" data-chrome><h2 class="mb-3 text-2xl font-bold text-navy-900">{nl ? 'Op merk' : 'By brand'}</h2><div class="knoppen">{merken.map((k) => <a href={`${alle}?merk=${encodeURIComponent(k)}`}>{k}</a>)}</div></section>
+  <section class="mt-8" data-chrome><h2 class="mb-2 text-2xl font-bold text-navy-900">{nl ? 'Regels en uitleg' : 'Rules and guides'}</h2><ul class="m-0 grid list-none gap-x-6 p-0 sm:grid-cols-2">{GIDS.map((id) => <li class="border-b border-navy-200"><a href={route(id, lang)} class="block py-2.5 font-semibold text-navy-900 hover:text-accent-700">{pageById(id)?.[lang].nav}</a></li>)}</ul></section>
   <Fragment slot="fond"><Fragment set:html={x.body(H)} /></Fragment>
 </PageLayout>

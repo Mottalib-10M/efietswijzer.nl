@@ -18,6 +18,8 @@ export const perJaar = (m: Model, km: number = X.km) => kostenJaar({ prijs: m.pr
 export const zonderAccu = (m: Model) => /^zonder accu/.test(m.gewicht_toelichting.nl);
 export const bereikTekst = (m: Model, l: L) => (m.bereik_max ? (m.bereik_min ? `${num(m.bereik_min, l)}–${num(m.bereik_max, l)} km` : `${l === 'nl' ? 'tot' : 'up to'} ${num(m.bereik_max, l)} km`) : NP[l]);
 
+/** Motornaam in de taal van de pagina : de data zijn Nederlands, alleen de soortnamen worden vertaald. */
+export const motorTekst = (m: Model, l: L) => (l === 'nl' ? m.motor : m.motor.replace('achterwielmotor', 'rear hub motor').replace('voorwielmotor', 'front hub motor').replace('middenmotor', 'mid-drive motor').replace(' of ', ' or '));
 /** Rijen van de tabel : [gegeven, waarde per model]. */
 export function rijen(ms: Model[], l: L): Array<[string, ...string[]]> {
   const nl = l === 'nl', r = (k: string, f: (m: Model) => string): [string, ...string[]] => [k, ...ms.map(f)];
@@ -27,12 +29,14 @@ export function rijen(ms: Model[], l: L): Array<[string, ...string[]]> {
     r(nl ? 'Soort' : 'Type', (m) => SOORTEN[m.categorie].kort[l]),
     r(nl ? 'Accu’s' : 'Batteries', (m) => (m.wh.length ? `${m.wh.map((w) => num(w, l)).join(' / ')} Wh` : NP[l])),
     r(nl ? 'Bereik volgens de fabrikant' : 'Range the maker states', (m) => bereikTekst(m, l)),
-    r('Motor', (m) => m.motor || NP[l]),
+    r('Motor', (m) => motorTekst(m, l) || NP[l]),
     r(nl ? 'Koppel' : 'Torque', (m) => (m.nm ? `${num(m.nm, l)} Nm` : NP[l])),
+    r(nl ? 'Versnellingen' : 'Gears', (m) => m.versnelling[l]),
     r(nl ? 'Gewicht' : 'Weight', (m) => (m.gewicht ? `${kg(m.gewicht, l)} (${m.gewicht_toelichting[l]})` : NP[l])),
     r(nl ? 'Kinderen volgens de fabrikant' : 'Children, as the maker states', (m) => (m.kinderen ? num(m.kinderen, l) : NP[l])),
     r(nl ? 'Ondersteuning tot' : 'Assistance up to', (m) => `${m.kmh} km/h`),
     r(nl ? `Kosten per jaar bij ${num(X.km, l)} km (berekend)` : `Cost a year at ${num(X.km, l)} km (calculated)`, (m) => eur(perJaar(m), l)),
+    ...(ms.some((m) => m.noot) ? [r(nl ? 'Let op' : 'Please note', (m) => m.noot?.[l] ?? '–')] : []),
   ];
 }
 
@@ -106,7 +110,7 @@ export function punten(m: Model, alle: Model[], l: L): Array<{ plus: boolean; te
     prijs: (x) => `${nl ? 'Prijs: vanaf' : 'Price: from'} ${eur(x.prijs, l)}`, bereik: (x) => `${nl ? 'Bereik: tot' : 'Range: up to'} ${num(x.bereik_max!, l)} km`, accu: (x) => `${nl ? 'Accu: tot' : 'Battery: up to'} ${num(maxWh(x)!, l)} Wh`,
     koppel: (x) => `${nl ? 'Koppel' : 'Torque'}: ${num(x.nm!, l)} Nm`, gewicht: (x) => `${nl ? 'Gewicht' : 'Weight'}: ${kg(x.gewicht!, l)}`, kinderen: (x) => `${nl ? 'Kinderen' : 'Children'}: ${num(x.kinderen!, l)}`,
   };
-  return KRIT.flatMap((k) => {
+  return KRIT.flatMap((k): Array<{ plus: boolean; tekst: string }> => {
     const v = k.wert(m); if (v === null) return [];
     const w = groep.filter((o) => k.id !== 'gewicht' || zonderAccu(o) === zonderAccu(m)).map(k.wert).filter((x): x is number => x !== null);
     if (w.length < 3) return [];

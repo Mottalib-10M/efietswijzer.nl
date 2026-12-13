@@ -2,7 +2,7 @@ import { definePage } from '../../lib/guide-types';
 import type { Helpers } from '../../lib/guide-types';
 const r = (h: Helpers) => h.P.regels;
 export default definePage({
-  id: 'fatbike', group: 'regels', order: 2, mini: 'fatbike', related: ['helmplicht-e-bike-2027', 'elektrische-fiets-regels', 'elektrische-fiets-verzekering'], sources: ['rvoRegels', 'rvoCategorie', 'rvoHelm', 'rvoAanpak', 'eu168'],
+  id: 'fatbike', group: 'regels', order: 2, mini: 'fatbike', related: ['model-brekr-f250', 'helmplicht-e-bike-2027', 'elektrische-fiets-regels', 'elektrische-fiets-verzekering'], sources: ['rvoRegels', 'rvoCategorie', 'rvoHelm', 'rvoAanpak', 'eu168'],
   nl: {
     slug: 'fatbike', nav: 'Fatbike: regels 2026 en 2027', menu: 'Fatbike', card: 'Leeftijd, helm, opvoeren en boete: wat geldt nu en wat komt eraan.',
     title: 'Fatbike regels 2026-2027: leeftijd, helmplicht en boete',

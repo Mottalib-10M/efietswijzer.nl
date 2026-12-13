@@ -8,7 +8,7 @@ export default (l: L): MiniSpec => ({
   cta: T(l, 'Vergelijk modellen', 'Compare models'),
   exemple: P.exemple.description[l],
   memeEnsuite: 'Quel que soit le coût trouvé, l’étape suivante est la même : choisir un modèle dans sa catégorie.',
-  ensuite: { texte: T(l, 'Kies daarna een fiets die bij uw ritten past: stad, woon-werk, kinderen of trein.', 'Then pick a bike that suits your trips: town, commuting, children or train.'), lien: T(l, ['Welke e-bike past bij mij?', '/nl/beste-elektrische-fiets/'], ['Which e-bike suits me?', '/en/best-electric-bike/']) as [string, string] },
+  ensuite: { texte: T(l, 'Kies daarna een fiets die bij uw ritten past: stad, woon-werk, kinderen of trein.', 'Then pick a bike that suits your trips: town, commuting, children or train.'), lien: T(l, ['Alle modellen met foto', '/nl/beste-elektrische-fiets/'], ['All models with photos', '/en/best-electric-bike/']) as [string, string] },
   inputs: [fPrijs(l), fKm(l), fVerzekering(l), fOnderhoud(l)],
   run: (v) => {
     const k = kostenJaar({ prijs: v.prijs, km: v.km, whkm: mediaanWhKm(), onderhoud: v.onderhoud, verzekeringMaand: v.verz });

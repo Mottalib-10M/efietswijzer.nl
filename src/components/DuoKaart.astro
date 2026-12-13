@@ -9,7 +9,7 @@ const { d, lang } = Astro.props;
 const ms = [model(d.a), model(d.b)];
 ---
 <a href={route(d.id, lang)} class="kaart duo">
-  <span class="duo-fotos">{ms.map((m) => <img src={`/fotos/klein/${m.foto.bestand}`} width="450" height="300" alt={naam(m)} loading="lazy" decoding="async" />)}</span>
+  <span class="duo-fotos">{ms.map((m) => <img src={`/fotos/klein/${m.foto.bestand}`} width="450" height="338" alt={naam(m)} loading="lazy" decoding="async" />)}</span>
   <h3 class="kaart-naam">{ms.map(naam).join(lang === 'nl' ? ' of ' : ' or ')}</h3>
   <span class="text-sm text-navy-600">{ms.map((m) => `${lang === 'nl' ? 'vanaf' : 'from'} ${formatMoney(m.prijs, 0, lang)}`).join(' · ')}</span>
 </a>

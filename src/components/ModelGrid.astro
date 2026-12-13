@@ -22,11 +22,6 @@ const STAP = 24;
 <div data-catalogus>
   <form data-filter class="filterbalk" onsubmit="return false" aria-label={nl ? 'Modellen filteren en sorteren' : 'Filter and sort the models'}>
     {zoek && <label class="breed">{nl ? 'Zoek een model' : 'Search a model'}<input data-f="zoek" type="search" autocomplete="off" placeholder={nl ? 'bijv. Urban Arrow' : 'e.g. Urban Arrow'} class={veld.replace('keuzelijst ', '')} /></label>}
-    {MERKEN.length > 2 && <label>{nl ? 'Merk' : 'Brand'}<select data-f="merk" class={veld}><option value="">{nl ? 'Alle merken' : 'All brands'}</option>{MERKEN.map((x) => <option value={x}>{x}</option>)}</select></label>}
-    {SOORT.length > 1 && <label>{nl ? 'Soort' : 'Type'}<select data-f="soort" class={veld}><option value="">{nl ? 'Alle soorten' : 'All types'}</option>{SOORT.map((c) => <option value={c}>{SOORTEN[c].kort[lang]}</option>)}</select></label>}
-    {BUDGET.length > 0 && <label>{nl ? 'Budget' : 'Budget'}<select data-f="max" class={veld}><option value="">{nl ? 'Elke prijs' : 'Any price'}</option>{BUDGET.map((g) => <option value={g}>{nl ? 'tot' : 'up to'} {formatMoney(g, 0, lang)}</option>)}</select></label>}
-    {BEREIK.length > 0 && <label>{nl ? 'Bereik volgens fabrikant' : 'Range the maker states'}<select data-f="bereik" class={veld}><option value="">{nl ? 'Maakt niet uit' : 'Any'}</option>{BEREIK.map((g) => <option value={g}>{nl ? 'minstens' : 'at least'} {formatNumber(g, 0, lang)} km</option>)}</select></label>}
-    {KIND.length > 0 && <label>{nl ? 'Kinderen mee' : 'Children on board'}<select data-f="kinderen" class={veld}><option value="">{nl ? 'Maakt niet uit' : 'Any'}</option>{KIND.map((g) => <option value={g}>{nl ? 'minstens' : 'at least'} {g}</option>)}</select></label>}
     <label>{nl ? 'Sorteren op' : 'Sort by'}<select data-f="sort" class={veld}>
       <option value="prijs">{nl ? 'Prijs, laagste eerst' : 'Price, lowest first'}</option>
       <option value="-prijs">{nl ? 'Prijs, hoogste eerst' : 'Price, highest first'}</option>
@@ -34,6 +29,15 @@ const STAP = 24;
       <option value="-accu">{nl ? 'Accu, grootste eerst' : 'Battery, largest first'}</option>
       <option value="gewicht">{nl ? 'Gewicht, lichtste eerst' : 'Weight, lightest first'}</option>
     </select></label>
+    {/* Telefoon : deze filters zitten in een vak dat pas de knop opent (CSS .filter-meer). */}
+    <button type="button" class="filter-knop" data-filter-knop aria-expanded="false">Filters<span data-filter-aantal></span></button>
+    <div class="filter-meer" data-filter-meer>
+    {MERKEN.length > 2 && <label>{nl ? 'Merk' : 'Brand'}<select data-f="merk" class={veld}><option value="">{nl ? 'Alle merken' : 'All brands'}</option>{MERKEN.map((x) => <option value={x}>{x}</option>)}</select></label>}
+    {SOORT.length > 1 && <label>{nl ? 'Soort' : 'Type'}<select data-f="soort" class={veld}><option value="">{nl ? 'Alle soorten' : 'All types'}</option>{SOORT.map((c) => <option value={c}>{SOORTEN[c].kort[lang]}</option>)}</select></label>}
+    {BUDGET.length > 0 && <label>{nl ? 'Budget' : 'Budget'}<select data-f="max" class={veld}><option value="">{nl ? 'Elke prijs' : 'Any price'}</option>{BUDGET.map((g) => <option value={g}>{nl ? 'tot' : 'up to'} {formatMoney(g, 0, lang)}</option>)}</select></label>}
+    {BEREIK.length > 0 && <label>{nl ? 'Bereik volgens fabrikant' : 'Range the maker states'}<select data-f="bereik" class={veld}><option value="">{nl ? 'Maakt niet uit' : 'Any'}</option>{BEREIK.map((g) => <option value={g}>{nl ? 'minstens' : 'at least'} {formatNumber(g, 0, lang)} km</option>)}</select></label>}
+    {KIND.length > 0 && <label>{nl ? 'Kinderen mee' : 'Children on board'}<select data-f="kinderen" class={veld}><option value="">{nl ? 'Maakt niet uit' : 'Any'}</option>{KIND.map((g) => <option value={g}>{nl ? 'minstens' : 'at least'} {g}</option>)}</select></label>}
+    </div>
   </form>
   <div data-resultat aria-live="polite"><p class="mt-3 text-sm font-semibold text-navy-900"><span data-aantal>{ms.length}</span> {nl ? (ms.length === 1 ? 'model' : 'modellen') : (ms.length === 1 ? 'model' : 'models')}</p></div>
   <div class="kaarten vol mt-2" data-kaarten data-stap={STAP}>{ms.map((m, i) => <ModelKaart m={m} lang={lang} vol eager={i < 2} />)}</div>
@@ -44,6 +48,8 @@ const STAP = 24;
   document.querySelectorAll<HTMLElement>('[data-catalogus]').forEach((w) => {
     const f = w.querySelector<HTMLFormElement>('[data-filter]')!, grid = w.querySelector<HTMLElement>('[data-kaarten]')!;
     const meer = w.querySelector<HTMLButtonElement>('[data-meer]')!, leeg = w.querySelector<HTMLElement>('[data-leeg]')!, aantal = w.querySelector<HTMLElement>('[data-aantal]')!;
+    const knop = w.querySelector<HTMLButtonElement>('[data-filter-knop]')!, vak = w.querySelector<HTMLElement>('[data-filter-meer]')!, teller = w.querySelector<HTMLElement>('[data-filter-aantal]')!;
+    knop.addEventListener('click', () => knop.setAttribute('aria-expanded', String(vak.classList.toggle('open'))));
     const el = (k: string) => f.querySelector<HTMLSelectElement | HTMLInputElement>(`[data-f="${k}"]`);
     const v = (k: string) => el(k)?.value ?? '';
     const kaal = (x: string) => x.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
@@ -60,7 +66,8 @@ const STAP = 24;
         if (ok) n++;
         x.hidden = !ok || n > grens;
       }
-      aantal.textContent = String(n); leeg.hidden = n > 0; meer.hidden = n <= grens;
+      aantal.textContent = String(n);
+      const z = ['merk', 'soort', 'max', 'bereik', 'kinderen'].filter((k) => v(k)).length; teller.textContent = z ? ` (${z})` : ''; leeg.hidden = n > 0; meer.hidden = n <= grens;
     };
     const opnieuw = () => { grens = stap; toon(); };
     f.addEventListener('change', opnieuw);

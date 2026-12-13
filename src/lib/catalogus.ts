@@ -2,6 +2,7 @@
 import { route, type Locale } from '../i18n/routes';
 import type { Model } from './engine/params';
 import { rijen, NP } from './vergelijk';
+export const bronNaam = (m: Model) => m.bronnaam ?? m.merk;
 export const modelHref = (m: Model, lang: Locale) => (m.pagina ? route(`model-${m.id}`, lang) : `${route('beste-elektrische-fiets', lang)}#${m.id}`);
 /** Alle gegevens van één model, voor de uitklapbare kaart en de fiche. */
 export const gegevens = (m: Model, lang: Locale) => rijen([m], lang).map(([k, v]) => [k, v] as [string, string]);

@@ -8,7 +8,8 @@ export const P = raw;
 export const PRIJZEN = prijzen;
 /** `bakfiets` : caisse devant ; `longtail` : porte-bagages long ou cadre à charges, enfants derrière. */
 export type Categorie = 'stad' | 'toer' | 'bakfiets' | 'longtail' | 'vouwfiets' | 'speed' | 'fatbike' | 'mtb';
-export interface Versie { naam: string; prijs: number; nl?: string; en?: string }
+export interface Versie { naam: string; prijs: number }
+type Paar = { nl: string; en: string };
 export interface Foto { bestand: string; auteur: string; licentie: string; licentie_url: string; pagina: string; toont: { nl: string; en: string } }
 export interface Model {
   id: string; merk: string; model: string; categorie: Categorie;
@@ -24,12 +25,16 @@ export interface Model {
   gewicht: number | null; gewicht_toelichting: { nl: string; en: string };
   /** Actieradius annoncée par le fabricant (km), null si non publiée. */
   bereik_min: number | null; bereik_max: number | null;
-  kmh: 25 | 45; versnelling: string; lage_instap: boolean; vouwmaat_cm?: number[]; kinderen?: number;
-  kenmerken: { nl: string[]; en: string[] };
-  bron: string; gelezen: string; foto: Foto;
+  kmh: 25 | 45; versnelling: Paar; lage_instap: boolean; kinderen?: number;
+  /** Page lue, et son nom quand ce n'est pas la marque (magasin reconnu) ; `bron2` : deuxième page pour les valeurs que la marque ne montre pas. */
+  bron: string; bronnaam?: string; bron2?: { naam: string; url: string }; gelezen: string; foto: Foto;
+  /** Réserve affichée avec les données : promotion du jour, version des chiffres, stock restant. */
+  noot?: Paar;
+  /** Textes propres, seulement pour un modèle qui a sa fiche. */
+  kenmerken?: { nl: string[]; en: string[] };
   /** Texte propre à la fiche (MASTERFACTORY §6.2) : l'angle de ce modèle, une langue chacun. */
-  angle: { nl: string; en: string };
+  angle?: Paar;
   /** Deux paragraphes propres au modèle : pour qui, à quoi faire attention. */
-  meer: { nl: string[]; en: string[] };
+  meer?: { nl: string[]; en: string[] };
 }
 export const MODELLEN = (modellen as { modellen: Model[] }).modellen;

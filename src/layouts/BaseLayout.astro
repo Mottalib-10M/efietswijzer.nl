@@ -11,7 +11,8 @@ import { altPaths, route, LOCALES, DEFAULT_LOCALE, type Locale } from '../i18n/r
 import * as NAV from '../i18n/nav';
 import { MODELLEN } from '../lib/engine/params';
 // Attribution des photos sous licence libre (CC BY / BY-SA) : auteur, œuvre, licence et lien, sur toutes les pages (§12.1).
-const FOTO_CREDITS = MODELLEN.map((m) => ({ auteur: m.foto.auteur, pagina: m.foto.pagina, licentie: m.foto.licentie, licentie_url: m.foto.licentie_url, titel: `${m.merk} ${m.model}` }));
+/** Fotovermelding : één groep per fotograaf en licentie, elke fiets met een link naar zijn foto. */
+const FOTO_CREDITS = [...MODELLEN.reduce((g, m) => { const k = `${m.foto.auteur}|${m.foto.licentie}`; (g.get(k) ?? g.set(k, []).get(k)!).push(m); return g; }, new Map<string, typeof MODELLEN>()).values()];
 const { navCategories, navDirect, footerColumns, popularLinks } = NAV;
 
 interface BreadcrumbItem { label: string; href?: string }
@@ -205,7 +206,7 @@ const PiedTitre = (['h2', 'h3', 'p', 'h3'] as const)[TRAME_VARIANTE ?? 0] ?? 'h2
             <p>{ui.footerBrowser}</p>
             <p>{ui.asOf} {YEAR}, {ui.lastUpdated} <time datetime={LAST_UPDATED}>{displayDate(LAST_UPDATED, LANG_TAGS[lang])}</time></p>
             <p>&copy; {new Date().getFullYear()} {SITE_NAMES[lang]}. {ui.footerDisclaimer}</p>
-            <p data-credits-photos>{lang === 'nl' ? 'Foto’s van de modellen' : 'Model photos'}: {FOTO_CREDITS.map((f, i) => <>{i > 0 && '; '}{f.auteur}, <a href={f.pagina} rel="nofollow noopener" target="_blank" class="underline">{f.titel}</a>, <a href={f.licentie_url} rel="license nofollow noopener" target="_blank" class="underline">{f.licentie}</a></>)}. {lang === 'nl' ? 'Via Wikimedia Commons; bijgesneden en verkleind door Radif Partners.' : 'Via Wikimedia Commons; cropped and resized by Radif Partners.'}</p>
+            <p data-credits-photos>{lang === 'nl' ? 'Foto’s van de modellen' : 'Model photos'}: {FOTO_CREDITS.map((g, i) => <>{i > 0 && '; '}{g[0].foto.auteur} (<a href={g[0].foto.licentie_url} rel="license nofollow noopener" target="_blank" class="underline">{g[0].foto.licentie}</a>): {g.map((m, j) => <>{j > 0 && ', '}<a href={m.foto.pagina} rel="nofollow noopener" target="_blank" class="underline">{m.merk} {m.model}</a></>)}</>)}. {lang === 'nl' ? 'Via Wikimedia Commons en Flickr; bijgesneden, aangevuld met een wazige rand en verkleind door Radif Partners.' : 'Via Wikimedia Commons and Flickr; cropped, given a blurred edge and resized by Radif Partners.'}</p>
             {(GA4_ID || CLARITY_ID) && CONSENT_MODE !== 'none' && <p><button type="button" data-consent-manage class="underline hover:underline">{consentStrings(lang).manage}</button></p>}
           </div>
         </div>

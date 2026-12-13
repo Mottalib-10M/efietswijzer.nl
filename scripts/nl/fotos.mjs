@@ -1,20 +1,20 @@
-// Photos des fiches : du dossier de relevé (reports/…/photos, hors dépôt) vers public/fotos/<id>.webp, 900 × 600.
-// `foto.uitsnede` = [x, y, l, h] en fractions de l'image (recadrage sur le modèle), `foto.afdekken` = zones masquées
-// (texte d'un stand), `foto.passend` = image entière sur fond blanc au lieu d'un recadrage (§19 : adaptation déclarée).
+// Photos du catalogue : reports/…/photos-velos (94 vélos vérifiés, hors dépôt) → public/fotos/<id>.webp (900 × 675) et klein/ (450 × 338).
+// Format 4:3 comme la plupart des originaux : le vélo entier reste visible sur la carte, au téléphone aussi. Une photo d'un autre
+// format est posée entière sur son propre fond flouté ; `UIT` = recadrage [x, y, l, h] en fractions, pour les photos en hauteur ou avec bords vides.
 import sharp from 'sharp'; import fs from 'node:fs'; import os from 'node:os';
-const R = `${os.homedir()}/Documents/GitHub/reports/etude-ve-velo-pays-2026-12-12/construction/efietswijzer`;
+const R = `${os.homedir()}/Documents/GitHub/reports/etude-ve-velo-pays-2026-12-12/photos-velos`;
+const BRON = JSON.parse(fs.readFileSync('scripts/nl/fotos.json', 'utf8'));
+const UIT = { 'cowboy-cross': [0, 0.08, 1, 0.82], 'isy-p12-adventure': [0.16, 0.16, 0.7, 0.79], 'isy-xxl-adventure': [0.14, 0.14, 0.76, 0.78], 'kalkhoff-entice-3': [0.18, 0.14, 0.7, 0.8] };
+fs.mkdirSync('public/fotos/klein', { recursive: true });
 const { modellen } = JSON.parse(fs.readFileSync('src/data/modellen.json', 'utf8'));
-const extra = Object.fromEntries(JSON.parse(fs.readFileSync('scripts/nl/modellen-extra.json', 'utf8')).map((e) => [e.id, e]));
-fs.mkdirSync('public/fotos', { recursive: true });
+for (const f of fs.readdirSync('public/fotos')) if (f.endsWith('.webp') && !modellen.some((m) => m.foto.bestand === f)) fs.rmSync(`public/fotos/${f}`);
 for (const m of modellen) {
-  const e = extra[m.id] ?? {}, src = `${R}/${m._bron_foto}`;
-  let img = sharp(src).rotate();
-  const { width: W, height: H } = await sharp(src).metadata();
-  if (e.afdekken) {
-    const lagen = e.afdekken.map(([x, y, l, h, kleur]) => ({ input: { create: { width: Math.round(l * W), height: Math.round(h * H), channels: 3, background: kleur } }, left: Math.round(x * W), top: Math.round(y * H) }));
-    img = sharp(await img.composite(lagen).toBuffer());
-  }
-  if (e.uitsnede) { const [x, y, l, h] = e.uitsnede; img = sharp(await img.extract({ left: Math.round(x * W), top: Math.round(y * H), width: Math.round(l * W), height: Math.round(h * H) }).toBuffer()); }
-  await img.resize(900, 600, e.passend ? { fit: 'contain', background: '#ffffff' } : { fit: 'cover' }).webp({ quality: 80 }).toFile(`public/fotos/${m.foto.bestand}`);
-  console.log('✓', m.foto.bestand);
+  const src = `${R}/${BRON[m.id]}`, { width: W, height: H } = await sharp(src).metadata();
+  let img = sharp(src);
+  if (UIT[m.id]) { const [x, y, l, h] = UIT[m.id]; img = sharp(await img.extract({ left: Math.round(x * W), top: Math.round(y * H), width: Math.round(l * W), height: Math.round(h * H) }).toBuffer()); }
+  const heel = await img.resize(900, 675, { fit: 'inside' }).toBuffer();
+  const groot = await sharp(await sharp(heel).resize(900, 675, { fit: 'cover' }).blur(28).toBuffer()).composite([{ input: heel }]).png().toBuffer();
+  await sharp(groot).webp({ quality: 78 }).toFile(`public/fotos/${m.foto.bestand}`);
+  await sharp(groot).resize(450).webp({ quality: 74 }).toFile(`public/fotos/klein/${m.foto.bestand}`);
 }
+console.log(modellen.length, 'photos');

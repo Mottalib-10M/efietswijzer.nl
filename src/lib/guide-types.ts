@@ -35,5 +35,5 @@ export interface PageText {
   faqs: (h: Helpers) => FAQ[];
   body: (h: Helpers) => string;
 }
-export interface PageDef { id: string; group: Group; order: number; mini: string; /** Galerie de photos des modèles (d'une catégorie) sous l'outil. */ galerie?: import('./engine/params').Categorie | 'alle'; related: string[]; sources: SourceKey[]; nl: PageText; en: PageText }
+export interface PageDef { id: string; group: Group; order: number; /** Outil de la page ; absent : la grille ou le duel tient ce rôle. */ mini?: string; /** Duel libre (EigenDuel) et liste des duels écrits. */ duel?: boolean; /** Grille de cartes photo filtrable (toutes, ou une catégorie). */ galerie?: import('./engine/params').Categorie | 'alle'; related: string[]; sources: SourceKey[]; nl: PageText; en: PageText }
 export const definePage = (g: PageDef): PageDef => g;

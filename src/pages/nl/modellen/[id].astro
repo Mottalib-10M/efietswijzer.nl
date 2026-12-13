@@ -1,7 +1,7 @@
 ---
 import ModelPage from '../../../components/ModelPage.astro';
 import { MODELLEN, type Model } from '../../../lib/engine/params';
-export function getStaticPaths() { return MODELLEN.map((m) => ({ params: { id: m.id }, props: { m } })); }
+export function getStaticPaths() { return MODELLEN.filter((m) => m.pagina).map((m) => ({ params: { id: m.id }, props: { m } })); }
 const { m } = Astro.props as { m: Model };
 ---
 <ModelPage m={m} lang="nl" />

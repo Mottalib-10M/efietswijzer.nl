@@ -12,3 +12,5 @@ export const SOORTEN: Record<Categorie, { kort: Paar; een: Paar; meer: Paar; geb
   mtb: { kort: { nl: 'Mountainbike', en: 'Mountain bike' }, een: { nl: 'elektrische mountainbike', en: 'electric mountain bike' }, meer: { nl: 'elektrische mountainbikes', en: 'electric mountain bikes' }, gebruik: { nl: 'Bos en heide', en: 'Woods and trails' } },
 };
 export const CATEGORIEEN = Object.keys(SOORTEN) as Categorie[];
+/** Grote merken op de Nederlandse markt zonder vrije foto van een huidig model : niet in het overzicht, en dat zeggen we. */
+export const ONTBREEKT = ['Batavus', 'Sparta', 'Cortina', 'Stella', 'QWIC', 'Koga', 'Giant', 'Trek'];
