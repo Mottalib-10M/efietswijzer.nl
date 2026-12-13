@@ -34,11 +34,13 @@ export function Tabel({ ms, lang }: Omit<P, 'hrefs'>) {
     </table>
   );
 }
-export function VoorWie({ ms, lang, hrefs }: P) {
+/** `wie` : de zinnen van een uitgeschreven duel ; zonder (eigen duel) geldt de regel uit de cijfers. */
+export function VoorWie({ ms, lang, hrefs, wie }: P & { wie?: string[] }) {
+  const zinnen = wie ? ms.map((m, i) => ({ m, tekst: wie[i] })) : voorWie(ms, lang);
   return (
     <>
-      <ul className={`voor-wie ${ms.length === 3 ? 'drie' : ''}`}>{voorWie(ms, lang).map(({ m, tekst }) => <li key={m.id}><a href={hrefs[m.id]} className="font-semibold text-accent-600 underline">{naam(m)}</a> {tekst}</li>)}</ul>
-      {zonderOordeel(ms, lang).map((z) => <p key={z} className="mt-2 text-sm text-navy-700">{z}</p>)}
+      <ul className={`voor-wie ${ms.length === 3 ? 'drie' : ''}`}>{zinnen.map(({ m, tekst }) => <li key={m.id}><a href={hrefs[m.id]} className="font-semibold text-accent-600 underline">{naam(m)}</a> {tekst}</li>)}</ul>
+      {!wie && zonderOordeel(ms, lang).map((z) => <p key={z} className="mt-2 text-sm text-navy-700">{z}</p>)}
     </>
   );
 }

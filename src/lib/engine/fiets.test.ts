@@ -75,6 +75,11 @@ describe('catalogus en duels', () => {
     expect(M.steun({ gemeente: 'eindhoven', sloop: false, prijs: 3000 })).toEqual({ fiets: 0, sloopMin: 0, sloopMax: 0 });
     expect(M.steun({ gemeente: 'utrecht', sloop: true, prijs: 3000 })).toEqual({ fiets: 0, sloopMin: 500, sloopMax: 1000 }); expect(M.steun({ gemeente: 'anders', sloop: true, prijs: 3000 }).sloopMax).toBe(0);
   });
+  it('« voor wie » van de uitgeschreven duels : overal een eigen zin, nergens de zin van de automatische regel', () => {
+    const z = DUELS.flatMap((d) => d.wie);
+    expect(z.length).toBe(DUELS.length * 2); expect(new Set(z.map((x) => x.toLowerCase())).size).toBe(z.length);
+    for (const x of z) { expect(x).toMatch(/^[a-z].{60,}\.$/); expect(x).not.toMatch(/geen van deze cijfers|past beter als/); }
+  });
   it('raad alleen bij een duidelijk verschil en een passend niveau ; aanbieding nooit tegen gewone prijs', () => {
     const r = (a: string, b: string) => voorWie([M.model(a), M.model(b)], 'nl').map((x) => x.tekst).join(' ');
     expect(r('tenways-ago-t', 'tenways-ago-air')).not.toMatch(/ver rijdt|beladen/);
