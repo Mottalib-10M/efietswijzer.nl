@@ -12,6 +12,8 @@ export const model = (id: string) => { const m = MODELLEN.find((x) => x.id === i
 export const modelNr = (i: number) => MODELLEN[Math.min(Math.max(Math.round(i), 1), MODELLEN.length) - 1];
 export const nrVan = (id: string) => MODELLEN.findIndex((m) => m.id === id) + 1;
 export const vanCategorie = (c: Categorie) => MODELLEN.filter((m) => m.categorie === c);
+/** Laagste gewone prijs van een groep, en iedereen die hem deelt ; een aanbieding telt niet mee. */
+export const goedkoopste = (l: Model[]) => { const g = l.filter((m) => !m.aanbieding), p = Math.min(...g.map((m) => m.prijs)); return { prijs: p, wie: g.filter((m) => m.prijs === p) }; };
 /** Wh par km d'après l'accu et l'autonomie annoncées par le fabricant (milieu de la fourchette, plus grande accu). */
 /** Plus grande accu annoncée, null si le fabricant n'en publie pas. */
 export const maxWh = (m: Model): number | null => (m.wh.length ? m.wh[m.wh.length - 1] : null);

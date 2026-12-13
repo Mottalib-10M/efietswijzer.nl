@@ -22,7 +22,7 @@ export function helpers(lang: Locale): Helpers {
     maand: (ym) => new Date(`${ym}-01T12:00:00Z`).toLocaleDateString(LANG_TAGS[lang], { month: 'long', year: 'numeric', timeZone: 'UTC' }),
     src: (key: SourceKey, text?: string) => `<a href="${P.sources[key].url}" target="_blank" rel="nofollow noopener noreferrer">${text ?? P.sources[key].label[lang]}</a>`,
     modellen: (lijst, caption) => table(
-      nl ? ['Model', 'Adviesprijs vanaf', 'Accu', 'Gewicht', 'Bereik (fabrikant)'] : ['Model', 'Price from', 'Battery', 'Weight', 'Range (manufacturer)'],
+      nl ? ['Model', 'Vanafprijs', 'Accu', 'Gewicht', 'Bereik (fabrikant)'] : ['Model', 'Price from', 'Battery', 'Weight', 'Range (manufacturer)'],
       lijst.map((m) => [fiche(m), `${eur(m.prijs)}${m.aanbieding ? (nl ? ' (aanbieding)' : ' (offer)') : ''}`, m.wh.length ? `${m.wh.map((w) => num(w)).join(' / ')} Wh` : '–', m.gewicht ? `${num(m.gewicht, m.gewicht % 1 ? 1 : 0)} kg` : '–', m.bereik_max ? bereikTekst(m, lang) : '–']), caption),
   };
 }
