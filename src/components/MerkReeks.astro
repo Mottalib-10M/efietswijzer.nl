@@ -12,28 +12,30 @@ const eur = (n: number, d = 0) => formatMoney(n, d, 'nl');
 const netto = (r: Rij) => bijtelling({ prijs: r.prijs, loon: P.exemple.valeurs.loon, eigenBijdrageJaar: 0, jaar: '2026' }).perMaand;
 const grenzen = [1500, 2000, 2500, 3000, 3500, 4000, 5000].filter((g) => koop.some((r) => nu(r) <= g) && koop.some((r) => nu(r) > g));
 const acties = rs.some((r) => r.actie);
+const laag = koop.some((r) => /lage/.test(r.info)) && koop.some((r) => !/lage/.test(r.info));
 const id = `budget-${rs[0].merk.toLowerCase().replace(/\W/g, '')}`;
 ---
 <div data-reeks>
   {grenzen.length > 0 && <form onsubmit="return false"><label for={id} class="mb-1 block font-bold text-navy-900">Hoeveel wilt u hoogstens betalen?</label>
-    <select id={id} class="keuzelijst block w-full max-w-sm rounded-lg border border-navy-300 bg-white px-3 py-2.5 text-base text-navy-900"><option value="">Elk bedrag</option>{grenzen.map((g) => <option value={g}>tot {eur(g)}</option>)}</select></form>}
+    <select id={id} class="keuzelijst block w-full max-w-sm rounded-lg border border-navy-300 bg-white px-3 py-2.5 text-base text-navy-900"><option value="">Elk bedrag</option>{grenzen.map((g) => <option value={g}>tot {eur(g)}</option>)}</select>
+    {laag && <label class="mt-3 flex items-center gap-2 text-navy-900"><input type="checkbox" data-laag class="h-5 w-5" /> Alleen fietsen die er met lage instap zijn</label>}</form>}
   {!grenzen.length && model && <form action={route('elektrische-fiets-vergelijken', 'nl')} method="get"><label for={id} class="mb-1 block font-bold text-navy-900">Zet de {naam(model)} naast een andere fiets</label>
-    <input type="hidden" name="a" value={model.id} /><div class="zoekbalk"><select id={id} name="b" class="keuzelijst rounded-lg border border-navy-300 bg-white px-3 py-2.5 text-base text-navy-900">{MODELLEN.filter((m) => m.categorie === model.categorie && m.id !== model.id).map((m) => <option value={m.id}>{naam(m)}</option>)}</select><button type="submit">Vergelijk</button></div></form>}
+    <input type="hidden" name="a" value={model.id} /><div class="zoekbalk"><select id={id} name="b" class="keuzelijst rounded-lg border border-navy-300 bg-white px-3 py-2.5 text-base text-navy-900">{MODELLEN.filter((m) => m.categorie === model.categorie && m.id !== model.id).sort((a, b) => a.prijs - b.prijs).map((m) => <option value={m.id}>{naam(m)}, {eur(m.prijs)}</option>)}</select><button type="submit">Vergelijk</button></div></form>}
   <div data-resultat aria-live="polite"><p class="mt-3 text-lg font-semibold text-navy-900"><span data-n>{koop.length}</span> <span data-woord>{koop.length === 1 ? 'model' : 'modellen'}</span>, vanaf {eur(nu(rs[0]))}</p></div>
+  <p class="mt-1 text-sm text-navy-700">Prijzen gelezen op 13 december 2026{acties && '; een actie kan intussen voorbij zijn'}.{rs.some((r) => r.url) && ' Tik op een naam voor foto’s en gegevens bij het merk.'} De rechterkolom geldt alleen als uw werkgever de fiets betaalt en u hem ook privé gebruikt: u betaalt dan belasting over {P.fiscaal.bijtelling_pct}% van de gewone prijs, hier bij {formatNumber(P.exemple.valeurs.loon, 0, 'nl')} euro bruto per jaar.</p>
   <table class="reeks mt-2" data-pas-de-fiches>
-    <thead><tr><th scope="col">Model</th><th scope="col">Prijs</th><th scope="col">Via werkgever, netto per maand</th></tr></thead>
-    <tbody>{rs.map((r) => <tr data-nu={r.weg ? undefined : nu(r)}><th scope="row">{metMerk && `${r.merk} `}{r.naam}{r.info && <small>{r.info}</small>}</th><td>{r.weg ? 'uitverkocht' : eur(nu(r))}{r.actie && <small>actie; normaal {eur(r.prijs)}</small>}</td><td>{r.weg ? '–' : eur(netto(r), 2)}</td></tr>)}</tbody>
+    <thead><tr><th scope="col">Model</th><th scope="col">Prijs</th><th scope="col">Belasting per maand als uw werkgever betaalt</th></tr></thead>
+    <tbody>{rs.map((r) => <tr data-nu={r.weg ? undefined : nu(r)} data-lage={/lage/.test(r.info) ? '' : undefined}><th scope="row">{r.url ? <a href={r.url} target="_blank" rel="nofollow noopener" class="underline">{metMerk && `${r.merk} `}{r.naam}</a> : `${metMerk ? `${r.merk} ` : ''}${r.naam}`}{r.info && <small>{r.info}</small>}</th><td>{r.weg ? 'uitverkocht' : eur(nu(r))}{r.actie && <small>actie; normaal {eur(r.prijs)}</small>}</td><td>{r.weg ? '–' : eur(netto(r), 2)}</td></tr>)}</tbody>
   </table>
-  <p class="mt-2 text-sm text-navy-700">Prijzen gelezen op 13 december 2026{acties && '; een actieprijs kan intussen voorbij zijn'}. Laatste kolom: de belasting die u betaalt als uw werkgever de fiets betaalt en u hem ook privé gebruikt, over de gewone prijs en bij {formatNumber(P.exemple.valeurs.loon, 0, 'nl')} euro bruto per jaar.</p>
 </div>
 <script>
   document.querySelectorAll<HTMLElement>('[data-reeks]').forEach((w) => {
-    const s = w.querySelector<HTMLSelectElement>('select:not([name])'); if (!s) return;
+    const s = w.querySelector<HTMLSelectElement>('select:not([name])'); if (!s) return; const lage = w.querySelector<HTMLInputElement>('[data-laag]');
     const toon = () => {
       let n = 0;
-      w.querySelectorAll<HTMLElement>('tr[data-nu]').forEach((r) => { const ok = !s.value || Number(r.dataset.nu) <= Number(s.value); r.hidden = !ok; if (ok) n++; });
+      w.querySelectorAll<HTMLElement>('tr[data-nu]').forEach((r) => { const ok = (!s.value || Number(r.dataset.nu) <= Number(s.value)) && (!lage?.checked || r.dataset.lage !== undefined); r.hidden = !ok; if (ok) n++; });
       w.querySelector('[data-n]')!.textContent = String(n); w.querySelector('[data-woord]')!.textContent = n === 1 ? 'model' : 'modellen';
     };
-    s.addEventListener('change', toon); toon();
+    w.addEventListener('change', toon); toon();
   });
 </script>

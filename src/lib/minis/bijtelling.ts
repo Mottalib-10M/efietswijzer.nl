@@ -12,7 +12,7 @@ export default (l: L): MiniSpec => ({
   inputs: [fPrijs(l, 'Adviesprijs van de fiets', 'Recommended price of the bike', T(l, 'De consumentenadviesprijs van de fabrikant, niet de leaseprijs per maand.', 'The manufacturer’s recommended retail price, not the monthly lease.')),
     { id: 'loon', label: T(l, 'Uw bruto jaarloon', 'Your gross yearly salary'), help: T(l, 'Uw loon blijft op dit apparaat; we vragen geen naam of e-mail.', 'Your salary stays on this device; we ask for no name or email.'), def: X.loon, unit: '€', max: 1000000, remember: 'efw-loon' },
     { id: 'belastingjaar', label: T(l, 'Belastingjaar', 'Tax year'), def: X.belastingjaar, options: [{ value: '2026', label: '2026' }, { value: '2027', label: '2027' }] },
-    { id: 'eigen', label: T(l, 'Eigen bijdrage per maand', 'Own contribution a month'), help: T(l, 'Wat u zelf elke maand aan uw werkgever betaalt. Dat komt bij uw kosten; de belasting wordt er wel lager door. Weet u het niet? Laat 0 staan.', 'What you pay your employer each month. It is added to your cost, though it lowers the tax. Not sure? Leave it at 0.'), def: 0, unit: '€', max: 1000, avance: true }],
+    { id: 'eigen', label: T(l, 'Eigen bijdrage per maand', 'Own contribution a month'), help: T(l, 'Wat u zelf elke maand aan uw werkgever betaalt. Dat komt bij uw kosten; de belasting wordt er wel lager door. Weet u het niet? Laat 0 staan.', 'What you pay your employer each month. It is added to your cost, though it lowers the tax. Not sure? Leave it at 0.'), def: 0, unit: '€', max: 1000 }],
   run: (v) => {
     const j = (v.belastingjaar === 2027 ? '2027' : '2026') as Jaar;
     const b = bijtelling({ prijs: v.prijs, loon: v.loon, eigenBijdrageJaar: v.eigen * 12, jaar: j });

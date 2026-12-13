@@ -7,182 +7,218 @@
    {
     "naam": "Curb C1",
     "prijs": 2399,
-    "info": "lage en hoge instap"
+    "info": "één versnelling, lage of hoge instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/curb-c1"
    },
    {
     "naam": "Curb T9",
     "prijs": 2399,
-    "info": "lage en hoge instap"
+    "info": "9 versnellingen, lage of hoge instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/curb-t9"
    },
    {
     "naam": "Paris C7",
     "prijs": 2399,
-    "info": "lage en hoge instap"
+    "info": "7 versnellingen, lage of hoge instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/paris-c7"
    },
    {
     "naam": "Esprit C7",
     "prijs": 2499,
-    "info": "lage en hoge instap"
+    "info": "7 versnellingen, lage of hoge instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/esprit-c7"
    },
    {
     "naam": "Paris C7+",
     "prijs": 2699,
-    "info": "lage en hoge instap"
+    "info": "7 versnellingen, lage of hoge instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/paris-c7plus"
    },
    {
     "naam": "Miss Grace C7",
     "prijs": 2699,
-    "info": "lage instap"
+    "info": "7 versnellingen, lage instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/miss-grace-c7"
    },
    {
     "naam": "HeavyDutyNL C7",
     "prijs": 2699,
-    "info": "lage en hoge instap"
+    "info": "7 versnellingen, lage of hoge instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/heavydutynl-c7"
    },
    {
     "naam": "Bloom C7",
     "prijs": 2799,
-    "info": "lage instap"
+    "info": "7 versnellingen, lage instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/bloom-c7"
    },
    {
     "naam": "Bloom C7 26\"",
     "prijs": 2799,
-    "info": "lage instap"
+    "info": "7 versnellingen, lage instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/bloom-c7-26"
    },
    {
     "naam": "HeavyDutyNL C7+",
     "prijs": 2899,
-    "info": "lage en hoge instap"
+    "info": "7 versnellingen, lage of hoge instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/heavydutynl-c7plus"
    },
    {
     "naam": "Orange C8 26\"",
     "prijs": 2999,
-    "info": "lage instap"
+    "info": "8 versnellingen, lage instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/orange-c8-26"
    },
    {
     "naam": "HeavyDutyNL C5",
     "prijs": 2999,
-    "info": "lage en hoge instap"
+    "info": "5 versnellingen, lage of hoge instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/heavydutynl-c5"
    },
    {
     "naam": "Orange C8",
     "prijs": 2999,
-    "info": "lage en hoge instap"
+    "info": "8 versnellingen, lage of hoge instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/orange-c8"
    },
    {
     "naam": "Bloom C310",
     "prijs": 3099,
-    "info": "lage instap"
+    "info": "traploos, lage instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/bloom-c310"
    },
    {
     "naam": "Chamonix C5",
     "prijs": 3199,
-    "info": "lage en hoge instap"
+    "info": "5 versnellingen, lage of hoge instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/chamonix-c5"
    },
    {
     "naam": "Orange C8+",
     "prijs": 3299,
-    "info": "lage en hoge instap"
+    "info": "8 versnellingen, lage of hoge instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/orange-c8plus"
    },
    {
     "naam": "Easyflow C7",
     "prijs": 3399,
-    "info": "lage instap"
+    "info": "7 versnellingen, lage instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/easyflow-c7"
    },
    {
     "naam": "Grenoble C8",
     "prijs": 3399,
-    "info": "lage en hoge instap"
+    "info": "8 versnellingen, lage of hoge instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/grenoble-c8"
    },
    {
     "naam": "Cayo C1",
     "prijs": 3599,
-    "info": "lage en hoge instap"
+    "info": "één versnelling, lage of hoge instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/cayo-c1"
    },
    {
     "naam": "Grenoble C5",
     "prijs": 3699,
-    "info": "lage en hoge instap"
+    "info": "5 versnellingen, lage of hoge instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/grenoble-c5"
    },
    {
     "naam": "Easyflow C8",
     "prijs": 3799,
-    "info": "lage instap"
+    "info": "8 versnellingen, lage instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/easyflow-c8"
    },
    {
     "naam": "Grenoble C5+",
     "prijs": 3999,
-    "info": "lage en hoge instap"
+    "info": "5 versnellingen, lage of hoge instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/grenoble-c5plus"
    },
    {
     "naam": "Cayo C310",
     "prijs": 3999,
-    "info": "lage en hoge instap"
+    "info": "traploos, lage of hoge instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/cayo-c310"
    },
    {
     "naam": "Grenoble C5+ First Edition",
     "prijs": 4199,
-    "info": "lage en hoge instap"
+    "info": "5 versnellingen, lage of hoge instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/grenoble-c5plus-first-edition"
    },
    {
     "naam": "Ultimate C5+",
     "prijs": 4199,
-    "info": "lage en hoge instap"
+    "info": "5 versnellingen, lage of hoge instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/ultimate-c5plus"
    },
    {
     "naam": "Grenoble C310",
     "prijs": 4299,
-    "info": "lage en hoge instap"
+    "info": "traploos, lage of hoge instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/grenoble-c310"
    },
    {
     "naam": "Ultimate T11",
     "prijs": 4299,
-    "info": "lage en hoge instap"
+    "info": "11 versnellingen, lage of hoge instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/ultimate-t11"
    },
    {
     "naam": "Avignon C380",
     "prijs": 4799,
-    "info": "lage instap"
+    "info": "traploos, lage instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/avignon-c380"
    },
    {
     "naam": "Ultimate C380",
     "prijs": 4799,
-    "info": "lage en hoge instap"
+    "info": "traploos, lage of hoge instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/ultimate-c380"
    },
    {
     "naam": "Makki Urban",
     "prijs": 4999,
-    "info": "lage instap"
+    "info": "lage instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/makki-urban"
    },
    {
     "naam": "Avignon C380+",
     "prijs": 5199,
-    "info": "lage instap"
+    "info": "traploos, lage instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/avignon-c380plus"
    },
    {
     "naam": "Eclipse T11",
     "prijs": 5199,
-    "info": "lage en hoge instap"
+    "info": "11 versnellingen, lage of hoge instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/eclipse-t11"
    },
    {
     "naam": "Eclipse C380",
     "prijs": 5699,
-    "info": "lage en hoge instap"
+    "info": "traploos, lage of hoge instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/eclipse-c380"
    },
    {
     "naam": "Makki Load",
     "prijs": 5699,
-    "info": "lage instap"
+    "info": "lage instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/makki-load"
    },
    {
     "naam": "Cabby C380",
     "prijs": 5699,
-    "info": "lage instap"
+    "info": "traploos, lage instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/cabby-c380"
    },
    {
     "naam": "Makki Travel",
     "prijs": 6699,
-    "info": "lage instap"
+    "info": "lage instap",
+    "url": "https://www.gazelle.nl/elektrische-fietsen/makki-travel"
    }
   ]
  },

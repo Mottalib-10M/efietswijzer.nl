@@ -188,14 +188,6 @@
    },
    "retrieved_at": "2026-12-13"
   },
-  "maastricht": {
-   "url": "https://subsidies.gemeentemaastricht.nl/verduurzaming/subsidieregeling-inruil-brom-en-snorfietsen-gemeente-maastricht-2026",
-   "label": {
-    "nl": "Gemeente Maastricht: inruil brom- en snorfietsen 2026",
-    "en": "City of Maastricht: moped trade-in scheme 2026"
-   },
-   "retrieved_at": "2026-12-13"
-  },
   "crvb": {
    "url": "https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:CRVB:2024:1362",
    "label": {

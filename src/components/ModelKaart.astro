@@ -25,14 +25,14 @@ const alles = nl ? 'Bekijk alle gegevens' : 'See all data';
   <span class="kaart-merk">{m.merk}</span>
   <h3 class="kaart-naam">{m.model}</h3>
   <span class="kaart-prijs"><small>{m.aanbieding ? (nl ? 'actie' : 'offer') : nl ? 'vanaf' : 'from'}</small> {formatMoney(m.prijs, 0, lang)}</span>
-  <span class="kaart-cijfers"><span>{wh ? <Fragment><b>{num(wh)} Wh</b><small>{nl ? 'accu' : 'battery'}</small></Fragment> : m.bereik_max ? <Fragment><b>{num(m.bereik_max)} km</b><small>{nl ? 'bereik' : 'range'}</small></Fragment> : <small>{nl ? 'accu niet gepubliceerd' : 'battery not published'}</small>}</span><span>{m.gewicht ? <Fragment><b>{kg(Math.round(m.gewicht), lang)}</b><small>{nl ? 'gewicht' : 'weight'}</small></Fragment> : <small>{nl ? 'gewicht niet gepubliceerd' : 'weight not published'}</small>}</span></span>
+  <span class="kaart-cijfers"><span>{wh ? <Fragment><b>{num(wh)} Wh</b><small>{nl ? 'accu' : 'battery'}</small></Fragment> : m.bereik_max ? <Fragment><b>{num(m.bereik_max)} km</b><small>{nl ? 'bereik' : 'range'}</small></Fragment> : <small>{nl ? 'accu niet gepubliceerd' : 'battery not published'}</small>}</span><span>{m.gewicht ? <Fragment><b>{kg(m.gewicht, lang)}</b><small>{nl ? 'gewicht' : 'weight'}</small></Fragment> : <small>{nl ? 'gewicht niet gepubliceerd' : 'weight not published'}</small>}</span></span>
   <span class="kaart-soort">{SOORTEN[m.categorie].kort[lang]}{m.kinderen ? ` · ${m.kinderen} ${nl ? (m.kinderen === 1 ? 'kind' : 'kinderen') : m.kinderen === 1 ? 'child' : 'children'}` : ''}</span>
   {vol && !open && <span class="kaart-meer">{alles}</span>}
   {open && (
     <details class="kaart-data">
       <summary class="kaart-meer">{alles}</summary>
       <dl>{gegevens(m, lang).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-      <p class="kaart-bron">{nl ? 'Bron' : 'Source'}: <a href={m.bron} target="_blank" rel="nofollow noopener">{bronNaam(m)}</a>{m.bron2 && <Fragment> {nl ? 'en' : 'and'} <a href={m.bron2.url} target="_blank" rel="nofollow noopener">{m.bron2.naam}</a></Fragment>}, {nl ? 'gelezen op' : 'read on'} {displayDate(m.gelezen, LANG_TAGS[lang])}. {nl ? 'Foto' : 'Photo'}: <a href={m.foto.pagina} target="_blank" rel="nofollow noopener">{m.foto.auteur}</a>, <a href={m.foto.licentie_url} target="_blank" rel="license nofollow noopener">{m.foto.licentie}</a>.</p>
+      <p class="kaart-bron">{nl ? 'Bron' : 'Source'}: <a href={m.bron} target="_blank" rel="nofollow noopener">{bronNaam(m)}</a>{m.bron2 && <Fragment>{nl ? ' en ' : ' and '}<a href={m.bron2.url} target="_blank" rel="nofollow noopener">{m.bron2.naam}</a></Fragment>}, {nl ? 'gelezen op' : 'read on'} {displayDate(m.gelezen, LANG_TAGS[lang])}. {nl ? 'Foto' : 'Photo'}: <a href={m.foto.pagina} target="_blank" rel="nofollow noopener">{m.foto.auteur}</a>, <a href={m.foto.licentie_url} target="_blank" rel="license nofollow noopener">{m.foto.licentie}</a>.</p>
       <a class="kaart-vergelijk" href={`${route('elektrische-fiets-vergelijken', lang)}?a=${m.id}`}>{nl ? `Vergelijk de ${naam(m)}` : `Compare the ${naam(m)}`}</a>
     </details>
   )}

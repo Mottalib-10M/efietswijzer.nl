@@ -4,7 +4,7 @@ import { model } from '../../lib/engine/fiets';
 const T = reeks('tenways'), p = (n: string) => T.find((r) => r.naam === n)!;
 const pro = model('tenways-cgo600-pro');
 export default definePage({
-  id: 'tenways', group: 'merken', order: 5, galerie: (m) => m.merk === 'Tenways', reeks: (r) => r.merk === 'Tenways', related: ['duel-tenways-cgo600-pro-tenways-cgo009', 'duel-tenways-ago-t-tenways-ago-air', 'lichte-elektrische-fiets'], sources: ['mTenways', 'bdFietsplan', 'rvoRegels'],
+  id: 'tenways', group: 'merken', order: 5, galerie: (m) => m.merk === 'Tenways', reeks: (r) => r.merk === 'Tenways', related: ['lichte-elektrische-fiets', 'goedkope-elektrische-fiets', 'vanmoof'], sources: ['mTenways', 'bdFietsplan', 'rvoRegels'],
   nl: {
     slug: 'tenways', nav: 'Tenways', menu: 'Tenways', card: 'CGO, AGO en Cargo One: elf modellen met prijs en actie.',
     title: 'Tenways 2026: alle e-bikes met prijs, van CGO tot AGO',
@@ -15,7 +15,7 @@ export default definePage({
     faqs: (h) => [
       { q: 'Wat is het verschil tussen de CGO600, de CGO600 Pro en de CGO009?', a: `De CGO600 is het instapmodel: ongeveer ${h.num(15)} kilo en een bereik tot 70 kilometer volgens het merk. De Pro weegt ${h.num(pro.gewicht!)} kilo, haalt volgens Tenways tot ${h.num(pro.bereik_max!)} kilometer en heeft een accu die u uit het frame neemt. De CGO009 is de strakke versie met de meeste afwerking. Alle drie hebben ze een riem en een motor in het achterwiel.` },
       { q: 'Heeft Tenways een fiets met lage instap?', a: `Ja. De AGO T en de AGO Air hebben een laag frame en een middenmotor; de CGO800S is de lichtere stadsversie met lage instap, voor ${h.eur(p('CGO800S').prijs)}. Wie moeite heeft met opstappen, let ook op het gewicht: de AGO T weegt volgens winkelketen Mantel 31 kilo. Dat merkt u bij het op de standaard zetten.` },
-      { q: 'Zijn de acties van Tenways echte korting?', a: 'Op de leesdatum waren vier modellen afgeprijsd ten opzichte van de prijs die Tenways er zelf bij zet. Wij tonen beide bedragen en rekenen in onze duels met de gewone prijs. Vergelijk ook met winkels als Mantel: daar krijgt u dezelfde fiets afgesteld mee en kunt u er voor een beurt mee terug.' },
+      { q: 'Zijn de acties van Tenways echte korting?', a: 'Op 13 december 2026 waren vier modellen afgeprijsd ten opzichte van de prijs die Tenways er zelf bij zet. Wij tonen beide bedragen en rekenen in onze duels met de gewone prijs. Vergelijk ook met winkels als Mantel: daar krijgt u dezelfde fiets afgesteld mee en kunt u er voor een beurt mee terug.' },
     ],
     body: (h) => `
 <h2>Tenways CGO: licht en eenvoudig door de stad</h2>

@@ -36,6 +36,7 @@ const rijen = page.reeks ? REEKS.filter(page.reeks) : [];
 const hrefs = page.duel ? Object.fromEntries(MODELLEN.map((m) => [m.id, modelHref(m, lang)])) : {};
 const geschreven = page.duel && nl ? Object.fromEntries(DUELS.map((d) => [[d.a, d.b].sort().join('|'), [[model(d.a), model(d.b)].map(naam).join(' of '), route(d.id, lang)] as [string, string]])) : {};
 const merk = page.group === 'merken';
+const merkDuels = merk ? DUELS.filter((d) => lijst.some((m) => m.id === d.a || m.id === d.b)).slice(0, 6) : [];
 // Wat vóór <!--open--> staat, is het antwoord zelf (tabel met alle regelingen) : zichtbaar, niet opgevouwen.
 const [open, dicht] = x.body(H).includes('<!--open-->') ? x.body(H).split('<!--open-->') : ['', x.body(H)];
 const parts = dicht.split(/<!--mini:([A-Za-z0-9_]+)-->/);
@@ -50,8 +51,9 @@ const related = page.related.filter((id) => hasRoute(id, lang)).map((id) => ({ h
     </Kop>
   </article>
   {open && <section class="prose prose-slate mt-8 max-w-none" set:html={open} />}
-  {!merk && rijen.length > 0 && <section class="mt-8"><h2 class="mb-1 text-2xl font-bold text-navy-900">Ook te koop, zonder foto</h2><p class="mb-3 text-navy-800">Prijzen van de eigen sites van {[...new Set(rijen.map((r) => r.merk))].join(', ')}. Van deze modellen vonden wij geen foto die wij mogen tonen.</p><MerkReeks rijen={rijen} metMerk /></section>}
-  {merk && lijst.length > 0 && <section class="mt-8" data-chrome><h2 class="mb-3 text-2xl font-bold text-navy-900">Met foto in ons overzicht</h2><div class="kaarten">{lijst.map((m) => <ModelKaart m={m} lang={lang} />)}</div></section>}
+  {!merk && rijen.length > 0 && <section class="mt-8"><h2 class="mb-1 text-2xl font-bold text-navy-900">{[...new Set(rijen.map((r) => r.merk))].length === 1 ? `${rijen[0].merk}, zonder foto` : 'Ook te koop, zonder foto'}</h2><p class="mb-3 text-navy-800">Prijzen van de eigen sites van {[...new Set(rijen.map((r) => r.merk))].join(', ')}. Van deze modellen vonden wij geen foto die wij mogen tonen.</p><MerkReeks rijen={rijen} metMerk /></section>}
+  {merk && lijst.length > 0 && <section class="mt-8" data-chrome><h2 class="mb-3 text-2xl font-bold text-navy-900">Met foto op deze site</h2>{rijen.length > lijst.length && <p class="mb-3 text-navy-800">Van de andere modellen van {rijen[0].merk} vonden wij geen foto die wij mogen tonen.</p>}<div class="kaarten">{lijst.map((m) => <ModelKaart m={m} lang={lang} />)}</div></section>}
+  {merkDuels.length > 0 && <section class="mt-8" data-chrome><h2 class="mb-3 text-2xl font-bold text-navy-900">{rijen[0].merk} tegenover een andere fiets</h2><div class="duos">{merkDuels.map((d) => <DuoKaart d={d} lang={lang} />)}</div></section>}
   {page.mini && g && <section class="mt-8" data-chrome><h2 class="mb-3 text-2xl font-bold text-navy-900">{nl ? 'De modellen in foto’s' : 'The models in photos'}</h2><ModelGrid lang={lang} lijst={lijst} bijlage /></section>}
   {page.duel && <section class="mt-8" data-chrome><h2 class="mb-3 text-2xl font-bold text-navy-900">{nl ? 'Duels die wij uitschreven' : 'Comparisons we wrote out'}</h2><div class="duos">{DUELS.map((d) => <DuoKaart d={d} lang={lang} />)}</div></section>}
   <Fragment slot="fond">{parts.map((p, i) => i % 2 === 0 ? <Fragment set:html={p} /> : <div class="not-prose"><MiniSim client:load kind={p} lang={lang} /></div>)}</Fragment>

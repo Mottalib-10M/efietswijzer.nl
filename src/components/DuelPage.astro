@@ -32,6 +32,6 @@ const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, l
   <section class="mt-6"><h2 class="mb-2 text-2xl font-bold text-navy-900">{`${ms.map(naam).join(' of ')}: het oordeel uit de cijfers`}</h2><KortOordeel ms={ms} lang={lang} /></section>
   <div class="mt-5 space-y-3 text-navy-900">{x.tekst.map((p) => <p>{p}</p>)}</div>
   <section class="mt-8"><h2 class="mb-2 text-2xl font-bold text-navy-900">Alle gegevens naast elkaar</h2><Tabel ms={ms} lang={lang} /></section>
-  <section class="mt-8"><h2 class="mb-2 text-2xl font-bold text-navy-900">Voor wie welk model</h2><VoorWie ms={ms} lang={lang} hrefs={hrefs} /></section>
+  <section class="mt-8"><h2 class="mb-2 text-2xl font-bold text-navy-900">Voor wie welk model</h2><VoorWie ms={ms} lang={lang} hrefs={hrefs} />{d.extra && <p class="mt-3 text-navy-900">{d.extra}</p>}</section>
   {andere.length > 0 && <section class="mt-8" data-chrome><h2 class="mb-3 text-2xl font-bold text-navy-900">Andere duels</h2><div class="duos">{andere.map((o) => <DuoKaart d={o} lang={lang} />)}</div></section>}
 </PageLayout>

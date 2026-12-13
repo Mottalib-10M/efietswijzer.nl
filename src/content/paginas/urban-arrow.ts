@@ -3,7 +3,7 @@ import { reeks } from '../../lib/merken';
 import { model } from '../../lib/engine/fiets';
 const U = reeks('urban-arrow'), p = (n: string) => U.find((r) => r.naam === n)!.prijs, F = model('urban-arrow-family');
 export default definePage({
-  id: 'urban-arrow', group: 'merken', order: 6, galerie: (m) => m.merk === 'Urban Arrow', reeks: (r) => r.merk === 'Urban Arrow', related: ['duel-urban-arrow-family-lovens-explorer', 'duel-urban-arrow-family-tenways-cargo-one', 'elektrische-bakfiets'], sources: ['mUrban', 'rvoHelm', 'bdFietsplan'],
+  id: 'urban-arrow', group: 'merken', order: 6, galerie: (m) => m.merk === 'Urban Arrow', reeks: (r) => r.merk === 'Urban Arrow', related: ['elektrische-bakfiets', 'longtail-fiets', 'fiets-van-de-zaak'], sources: ['mUrban', 'rvoHelm', 'bdFietsplan'],
   nl: {
     slug: 'urban-arrow', nav: 'Urban Arrow', menu: 'Urban Arrow', card: 'Family, FamilyNext, Breeze en Shorty met prijs.',
     title: 'Urban Arrow 2026: prijzen van Family, FamilyNext en Shorty',

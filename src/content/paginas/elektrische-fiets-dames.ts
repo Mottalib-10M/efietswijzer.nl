@@ -2,7 +2,7 @@ import { definePage } from '../../lib/guide-types';
 import type { Model } from '../../lib/engine/params';
 const kies = (m: Model) => m.lage_instap && ['stad', 'toer'].includes(m.categorie);
 export default definePage({
-  id: 'elektrische-fiets-dames', group: 'kiezen', order: 4, galerie: kies, reeks: (r) => /lage instap/.test(r.info) && r.prijs <= 3500 && r.merk === 'Gazelle', related: ['gazelle-elektrische-fiets', 'lichte-elektrische-fiets', 'goedkope-elektrische-fiets'], sources: ['mGazelle', 'mCortina', 'bdFietsplan'],
+  id: 'elektrische-fiets-dames', group: 'kiezen', order: 4, galerie: kies, reeks: (r) => /lage/.test(r.info) && r.prijs <= 3500 && r.merk === 'Gazelle', related: ['gazelle-elektrische-fiets', 'lichte-elektrische-fiets', 'goedkope-elektrische-fiets'], sources: ['mGazelle', 'mCortina', 'bdFietsplan'],
   nl: {
     slug: 'elektrische-fiets-dames', nav: 'Elektrische fiets dames, lage instap', menu: 'Dames, lage instap', card: 'Fietsen met een laag frame, met foto, prijs en gewicht.',
     title: 'Elektrische fiets dames 2026: lage instap en middenmotor',

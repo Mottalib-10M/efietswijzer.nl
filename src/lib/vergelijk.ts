@@ -33,9 +33,9 @@ export function rijen(ms: Model[], l: L): Array<[string, ...string[]]> {
     r(nl ? 'Koppel (trekkracht bij wegrijden)' : 'Torque (pull when starting off)', (m) => (m.nm ? `${num(m.nm, l)} Nm` : NP[l])),
     r(nl ? 'Versnellingen' : 'Gears', (m) => m.versnelling[l]),
     r(nl ? 'Gewicht' : 'Weight', (m) => (m.gewicht ? `${kg(m.gewicht, l)} (${m.gewicht_toelichting[l]})` : NP[l])),
-    r(nl ? 'Kinderen volgens de fabrikant' : 'Children, as the maker states', (m) => (m.kinderen ? num(m.kinderen, l) : NP[l])),
+    ...(ms.length === 1 || ms.some((m) => m.kinderen) ? [r(nl ? 'Kinderen volgens de fabrikant' : 'Children, as the maker states', (m) => (m.kinderen ? num(m.kinderen, l) : NP[l]))] : []),
     r(nl ? 'Ondersteuning tot' : 'Assistance up to', (m) => `${m.kmh} km/h`),
-    r(nl ? `Kosten per jaar bij ${num(X.km, l)} km (berekend)` : `Cost a year at ${num(X.km, l)} km (calculated)`, (m) => eur(perJaar(m), l)),
+    r(nl ? `Per jaar bij ${num(X.km, l)} km: waardeverlies, stroom, accu, onderhoud, verzekering` : `A year at ${num(X.km, l)} km: loss of value, electricity, battery, upkeep, insurance`, (m) => eur(perJaar(m), l)),
     ...(ms.some((m) => m.noot) ? [r(nl ? 'Let op' : 'Please note', (m) => m.noot?.[l] ?? '–')] : []),
   ];
 }
@@ -73,7 +73,7 @@ export function winnaars(ms: Model[], l: L): Array<{ titel: string; wie: string;
     const w = winnaar(ms, id);
     if (!w) { const v = ms.map(wert); return id !== 'kinderen' && v[0] !== null && new Set(v).size === 1 ? [{ titel: TITEL[id].gelijk[l], wie: nl ? 'gelijk' : 'the same', detail: waarde[id](v[0], l) }] : []; }
     const a = wert(w.m)!, b = wert(w.tweede)!, d = duidelijk(w, id), paar = `${waarde[id](a, l)} ${nl ? 'tegen' : 'against'} ${waarde[id](b, l)}`;
-    return [{ titel: d ? TITEL[id][l] : TITEL[id].gelijk[l], wie: d ? naam(w.m) : nl ? 'bijna gelijk' : 'nearly the same', detail: d && id === 'prijs' ? `${eur(w.verschil, l)} ${nl ? 'minder' : 'less'}` : paar }];
+    return [{ titel: d ? TITEL[id][l] : TITEL[id].gelijk[l], wie: d ? naam(w.m) : nl ? 'bijna gelijk' : 'nearly the same', detail: id === 'bereik' ? paar.replace(/\d+ km/g, (x) => `${nl ? 'tot' : 'up to'} ${x}`) : d && id === 'prijs' ? `${eur(w.verschil, l)} ${nl ? 'minder' : 'less'}` : paar }];
   });
 }
 const waarde: Record<KritId, (n: number, l: L) => string> = { prijs: eur, bereik: (n, l) => `${num(n, l)} km`, accu: (n, l) => `${num(n, l)} Wh`, koppel: (n, l) => `${num(n, l)} Nm`, gewicht: kg, kinderen: (n, l) => num(n, l) };
