@@ -1,49 +1,81 @@
 ---
-/** Galerie des modèles en photos (accueil, page de comparaison) : photo libre de droits, nom, prix et accu du fabricant. */
-import { MODELLEN, type Categorie } from '../lib/engine/params';
-import { route, type Locale } from '../i18n/routes';
+/** Het overzicht : fotokaarten met zoeken, filters (merk, soort, budget, bereik, kinderen) en sorteren. Zonder JavaScript staan
+ *  alle kaarten er. De filters lezen de adresregel (?soort=, ?max=, ?merk=, ?zoek=), zodat de startpagina ernaartoe kan linken. */
+import { MODELLEN, type Model } from '../lib/engine/params';
+import type { Locale } from '../i18n/routes';
+import ModelKaart from './ModelKaart.astro';
+import { SOORTEN, CATEGORIEEN } from '../lib/soorten';
 import { formatMoney, formatNumber } from '../lib/format';
-import { kostenJaar, whPerKm, mediaanWhKm, stroomPrijs } from '../lib/engine/fiets';
-import { P } from '../lib/engine/params';
-const X = P.exemple.valeurs;
-// Coût par an au même exemple que l'outil de l'accueil (testeurs du 2026-12-12 : « combien par an pour CE vélo ? »).
-const perJaar = (m: (typeof MODELLEN)[number]) => kostenJaar({ prijs: m.prijs, km: X.km, whkm: whPerKm(m) ?? mediaanWhKm(), onderhoud: X.onderhoud, verzekeringMaand: X.verzekering }).totaal;
-// Seule l'électricité dépend des km : coût par km, pour recalculer la carte avec les km retenus du lecteur.
-const stroomKm = (m: (typeof MODELLEN)[number]) => ((whPerKm(m) ?? mediaanWhKm()) / 1000) * stroomPrijs();
-interface Props { lang: Locale; titel: string; categorie?: Categorie; max?: number }
-const { lang, titel, categorie, max = 99 } = Astro.props;
+interface Props { lang: Locale; lijst?: Model[]; zoek?: boolean }
+const { lang, lijst = MODELLEN, zoek = false } = Astro.props;
 const nl = lang === 'nl';
-const lijst = MODELLEN.filter((m) => !categorie || m.categorie === categorie).slice(0, max);
-const CAT: Record<Categorie, [string, string]> = { stad: ['Stad en toer', 'City and touring'], bakfiets: ['Bakfiets', 'Cargo bike'], vouwfiets: ['Vouwfiets', 'Folding bike'], speed: ['Speed pedelec', 'Speed pedelec'], fatbike: ['Fatbike', 'Fat bike'], mtb: ['Mountainbike', 'Mountain bike'] };
+const ms = [...lijst].sort((a, b) => a.prijs - b.prijs);
+const deelt = (xs: number[], f: (m: Model, g: number) => boolean) => xs.filter((g) => ms.some((m) => f(m, g)) && ms.some((m) => !f(m, g)));
+const MERKEN = [...new Set(ms.map((m) => m.merk))].sort((a, b) => a.localeCompare(b, 'nl'));
+const SOORT = CATEGORIEEN.filter((c) => ms.some((m) => m.categorie === c));
+const BUDGET = deelt([2500, 3000, 4000, 5000, 6000], (m, g) => m.prijs <= g);
+const BEREIK = deelt([80, 100, 150], (m, g) => (m.bereik_max ?? 0) >= g);
+const KIND = deelt([1, 2, 3], (m, g) => (m.kinderen ?? 0) >= g);
+const veld = 'keuzelijst mt-1 block w-full rounded-lg border border-navy-300 bg-white px-3 py-2 text-base text-navy-900';
+const STAP = 24;
 ---
-<section class="not-prose mt-10" data-chrome data-galerie>
-  <h2 class="text-2xl font-bold text-navy-900">{titel}</h2>
-  <ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-    {lijst.map((m) => (
-      <li class="overflow-hidden rounded-lg border border-navy-200 bg-white"><article>
-        <a href={route(`model-${m.id}`, lang)} class="block no-underline hover:bg-navy-50">
-          <figure class="m-0"><img src={`/fotos/${m.foto.bestand}`} alt={`${m.merk} ${m.model}`} width="900" height="600" loading="eager" decoding="async" class="aspect-[3/2] h-auto w-full object-cover" /></figure>
-          <span class="block px-3 pt-2 text-xs font-semibold uppercase tracking-wide text-accent-700">{CAT[m.categorie][nl ? 0 : 1]}</span>
-          <span class="block px-3 text-base font-semibold text-navy-900">{m.merk} {m.model}</span>
-          <span class="block px-3 pb-3 text-sm text-navy-700">{nl ? 'vanaf' : 'from'} {formatMoney(m.prijs, 0, lang)}{m.wh.length > 0 && ` · ${formatNumber(m.wh[m.wh.length - 1], 0, lang)} Wh`}<br /><span data-kaart-kosten={perJaar(m) - stroomKm(m) * X.km} data-per-km={stroomKm(m)}>± <span data-k-bedrag>{formatMoney(perJaar(m), 0, lang)}</span> {nl ? 'per jaar bij' : 'a year at'} <span data-k-km>{formatNumber(X.km, 0, lang)}</span> km</span></span>
-        </a>
-      </article></li>
-    ))}
-  </ul>
-</section>
+<div data-catalogus>
+  <form data-filter class="filterbalk" onsubmit="return false" aria-label={nl ? 'Modellen filteren en sorteren' : 'Filter and sort the models'}>
+    {zoek && <label class="breed">{nl ? 'Zoek een model' : 'Search a model'}<input data-f="zoek" type="search" autocomplete="off" placeholder={nl ? 'bijv. Urban Arrow' : 'e.g. Urban Arrow'} class={veld.replace('keuzelijst ', '')} /></label>}
+    {MERKEN.length > 2 && <label>{nl ? 'Merk' : 'Brand'}<select data-f="merk" class={veld}><option value="">{nl ? 'Alle merken' : 'All brands'}</option>{MERKEN.map((x) => <option value={x}>{x}</option>)}</select></label>}
+    {SOORT.length > 1 && <label>{nl ? 'Soort' : 'Type'}<select data-f="soort" class={veld}><option value="">{nl ? 'Alle soorten' : 'All types'}</option>{SOORT.map((c) => <option value={c}>{SOORTEN[c].kort[lang]}</option>)}</select></label>}
+    {BUDGET.length > 0 && <label>{nl ? 'Budget' : 'Budget'}<select data-f="max" class={veld}><option value="">{nl ? 'Elke prijs' : 'Any price'}</option>{BUDGET.map((g) => <option value={g}>{nl ? 'tot' : 'up to'} {formatMoney(g, 0, lang)}</option>)}</select></label>}
+    {BEREIK.length > 0 && <label>{nl ? 'Bereik volgens fabrikant' : 'Range the maker states'}<select data-f="bereik" class={veld}><option value="">{nl ? 'Maakt niet uit' : 'Any'}</option>{BEREIK.map((g) => <option value={g}>{nl ? 'minstens' : 'at least'} {formatNumber(g, 0, lang)} km</option>)}</select></label>}
+    {KIND.length > 0 && <label>{nl ? 'Kinderen mee' : 'Children on board'}<select data-f="kinderen" class={veld}><option value="">{nl ? 'Maakt niet uit' : 'Any'}</option>{KIND.map((g) => <option value={g}>{nl ? 'minstens' : 'at least'} {g}</option>)}</select></label>}
+    <label>{nl ? 'Sorteren op' : 'Sort by'}<select data-f="sort" class={veld}>
+      <option value="prijs">{nl ? 'Prijs, laagste eerst' : 'Price, lowest first'}</option>
+      <option value="-prijs">{nl ? 'Prijs, hoogste eerst' : 'Price, highest first'}</option>
+      <option value="-bereik">{nl ? 'Bereik, verste eerst' : 'Range, longest first'}</option>
+      <option value="-accu">{nl ? 'Accu, grootste eerst' : 'Battery, largest first'}</option>
+      <option value="gewicht">{nl ? 'Gewicht, lichtste eerst' : 'Weight, lightest first'}</option>
+    </select></label>
+  </form>
+  <div data-resultat aria-live="polite"><p class="mt-3 text-sm font-semibold text-navy-900"><span data-aantal>{ms.length}</span> {nl ? (ms.length === 1 ? 'model' : 'modellen') : (ms.length === 1 ? 'model' : 'models')}</p></div>
+  <div class="kaarten vol mt-2" data-kaarten data-stap={STAP}>{ms.map((m, i) => <ModelKaart m={m} lang={lang} vol eager={i < 2} />)}</div>
+  <button type="button" class="meer-knop" data-meer hidden>{nl ? 'Toon meer modellen' : 'Show more models'}</button>
+  <p data-leeg hidden class="mt-3 text-sm font-medium text-navy-900">{nl ? 'Geen model past bij al deze filters. Zet er één terug.' : 'No model matches all these filters. Reset one of them.'}</p>
+</div>
 <script>
-  // Cartes au kilométrage du lecteur (testeurs du 2026-12-12 : « bij 3.000 km » contre sa saisie) : même clé que l'outil.
-  import { formatMoney, formatNumber } from '../lib/format';
-  const maj = () => {
-    let km = NaN; try { km = Number(localStorage.getItem('efw-km')); } catch { /* stockage bloqué : exemple gardé */ }
-    if (!(km > 0)) return;
-    const lang = document.documentElement.lang.startsWith('en') ? 'en' : 'nl';
-    for (const el of document.querySelectorAll<HTMLElement>('[data-kaart-kosten]')) {
-      el.querySelector('[data-k-bedrag]')!.textContent = formatMoney(Number(el.dataset.kaartKosten) + Number(el.dataset.perKm) * km, 0, lang);
-      el.querySelector('[data-k-km]')!.textContent = formatNumber(km, 0, lang);
-    }
-  };
-  maj();
-  // L'outil écrit la mémoire à chaque saisie ; on relit juste après.
-  for (const t of ['input', 'change']) document.addEventListener(t, () => setTimeout(maj, 0));
+  document.querySelectorAll<HTMLElement>('[data-catalogus]').forEach((w) => {
+    const f = w.querySelector<HTMLFormElement>('[data-filter]')!, grid = w.querySelector<HTMLElement>('[data-kaarten]')!;
+    const meer = w.querySelector<HTMLButtonElement>('[data-meer]')!, leeg = w.querySelector<HTMLElement>('[data-leeg]')!, aantal = w.querySelector<HTMLElement>('[data-aantal]')!;
+    const el = (k: string) => f.querySelector<HTMLSelectElement | HTMLInputElement>(`[data-f="${k}"]`);
+    const v = (k: string) => el(k)?.value ?? '';
+    const kaal = (x: string) => x.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
+    const stap = matchMedia('(max-width: 900px)').matches ? 12 : Number(grid.dataset.stap);
+    let grens = stap;
+    const toon = () => {
+      const s = v('sort') || 'prijs', af = s.startsWith('-'), k = s.replace('-', ''), zoek = kaal(v('zoek'));
+      const ks = [...grid.children] as HTMLElement[];
+      ks.sort((a, b) => (Number(a.dataset[k]) - Number(b.dataset[k])) * (af ? -1 : 1)).forEach((x) => grid.appendChild(x));
+      let n = 0;
+      for (const x of ks) {
+        const d = x.dataset;
+        const ok = (!v('merk') || d.merk === v('merk')) && (!v('soort') || d.soort === v('soort')) && (!v('max') || Number(d.prijs) <= Number(v('max'))) && Number(d.bereik) >= Number(v('bereik') || 0) && Number(d.kinderen) >= Number(v('kinderen') || 0) && (!zoek || kaal(d.naam!).includes(zoek));
+        if (ok) n++;
+        x.hidden = !ok || n > grens;
+      }
+      aantal.textContent = String(n); leeg.hidden = n > 0; meer.hidden = n <= grens;
+    };
+    const opnieuw = () => { grens = stap; toon(); };
+    f.addEventListener('change', opnieuw);
+    el('zoek')?.addEventListener('input', opnieuw);
+    meer.addEventListener('click', () => { grens += stap * 2; toon(); });
+    const q = new URLSearchParams(location.search);
+    for (const k of ['merk', 'soort', 'max', 'bereik', 'kinderen', 'zoek']) { const x = q.get(k), e = el(k); if (x && e) { e.value = x; if (e.value !== x) e.value = ''; } }
+    toon();
+    // Link naar een model zonder fiche (#id) : kaart tonen en uitklappen.
+    const doel = () => {
+      const k = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+      if (!k || k.parentElement !== grid) return;
+      f.reset(); grens = Infinity; toon();
+      k.querySelector('details')?.setAttribute('open', ''); k.scrollIntoView({ block: 'center' });
+    };
+    doel(); addEventListener('hashchange', doel);
+  });
 </script>

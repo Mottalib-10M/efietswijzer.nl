@@ -1,0 +1,36 @@
+---
+/** Geschreven duel : twee foto's tegenover elkaar, oordeel uit de cijfers, tabel met bron, eigen tekst, voor wie. */
+import PageLayout from '../layouts/PageLayout.astro';
+import DuoKaart from './DuoKaart.astro';
+import { Tegenover, KortOordeel, Tabel, VoorWie } from './calc/Duel';
+import { DUELS, type Duel } from '../lib/duels';
+import { route, type Locale } from '../i18n/routes';
+import { helpers } from '../lib/helpers';
+import { model, naam } from '../lib/engine/fiets';
+import { modelHref } from '../lib/catalogus';
+import { MODELLEN } from '../lib/engine/params';
+import { bronnen } from '../lib/bronnen';
+import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema } from '../lib/seo';
+interface Props { d: Duel; lang: Locale }
+const { d, lang } = Astro.props;
+const nl = lang === 'nl', H = helpers(lang), x = d[lang], path = route(d.id, lang), vergelijk = route('elektrische-fiets-vergelijken', lang);
+const ms = [model(d.a), model(d.b)];
+const hrefs = Object.fromEntries(ms.map((m) => [m.id, modelHref(m, lang)]));
+const bron = ms.map((m) => ({ name: `${naam(m)}: ${nl ? `productpagina van de fabrikant, gelezen op ${H.date(m.gelezen)}` : `manufacturer’s product page, read on ${H.date(m.gelezen)}`}`, url: m.bron }));
+const andere = DUELS.filter((o) => o.id !== d.id).sort((p, q) => Number([q.a, q.b].some((i) => i === d.a || i === d.b)) - Number([p.a, p.b].some((i) => i === d.a || i === d.b))).slice(0, 3);
+const opties = [...MODELLEN].sort((p, q) => naam(p).localeCompare(naam(q), 'nl'));
+const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: nl ? 'Start' : 'Home', path: route('home', lang) }, { name: nl ? 'Vergelijken' : 'Compare', path: vergelijk }, { name: ms.map(naam).join(nl ? ' of ' : ' or '), path }]), faqSchema(x.faqs, lang)];
+---
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={x.faqs} sources={[...bron, ...bronnen(['anwbOnderhoud', 'cbsEnergie'], lang)]} breadcrumbs={[{ label: nl ? 'Vergelijken' : 'Compare', href: vergelijk }, { label: ms.map(naam).join(nl ? ' of ' : ' or ') }]} hero={{ h1: x.h1, intro: x.intro }}>
+  <div class="mt-3"><Tegenover ms={ms} lang={lang} hrefs={hrefs} eager /></div>
+  <section class="mt-6"><h2 class="mb-2 text-2xl font-bold text-navy-900">{nl ? 'Oordeel uit de cijfers' : 'Verdict from the figures'}</h2><KortOordeel ms={ms} lang={lang} /></section>
+  <div class="mt-5 space-y-3 text-navy-900">{x.tekst.map((p) => <p>{p}</p>)}</div>
+  <section class="mt-8"><h2 class="mb-2 text-2xl font-bold text-navy-900">{nl ? 'Alle gegevens naast elkaar' : 'All data side by side'}</h2><Tabel ms={ms} lang={lang} /></section>
+  <section class="mt-8"><h2 class="mb-2 text-2xl font-bold text-navy-900">{nl ? 'Voor wie welk model' : 'Which model for whom'}</h2><VoorWie ms={ms} lang={lang} hrefs={hrefs} /></section>
+  <form data-outil action={vergelijk} method="get" class="bloc-teinte mt-8">
+    <label for="ander-model" class="mb-2 block font-semibold text-navy-900">{nl ? `Zet de ${naam(ms[0])} naast een ander model` : `Set the ${naam(ms[0])} beside another model`}</label>
+    <input type="hidden" name="a" value={ms[0].id} />
+    <div class="zoekbalk"><select id="ander-model" name="b" class="keuzelijst rounded-lg border border-navy-300 bg-white px-3 py-2.5 text-base text-navy-900">{opties.filter((m) => m.id !== ms[0].id).map((m) => <option value={m.id} selected={m.id === ms[1].id}>{naam(m)}</option>)}</select><button type="submit">{nl ? 'Vergelijk' : 'Compare'}</button></div>
+  </form>
+  {andere.length > 0 && <section class="mt-8" data-chrome><h2 class="mb-3 text-2xl font-bold text-navy-900">{nl ? 'Andere duels' : 'Other comparisons'}</h2><div class="duos">{andere.map((o) => <DuoKaart d={o} lang={lang} />)}</div></section>}
+</PageLayout>

@@ -1,0 +1,42 @@
+/** Duel van twee of drie modellen : foto's tegenover elkaar, kort oordeel, tabel, « voor wie ». Dezelfde weergave in de
+ *  geschreven duels (statisch) en in het eigen duel (browser). */
+import type { Model } from '../../lib/engine/params';
+import type { Locale } from '../../i18n/routes';
+import { naam } from '../../lib/engine/fiets';
+import { rijen, winnaars, voorWie, zonderOordeel, NP } from '../../lib/vergelijk';
+import { formatMoney } from '../../lib/format';
+type P = { ms: Model[]; lang: Locale; hrefs: Record<string, string> };
+
+export function Tegenover({ ms, lang, hrefs, eager = false }: P & { eager?: boolean }) {
+  const nl = lang === 'nl';
+  const fig = (m: Model) => (
+    <figure key={m.id}>
+      <img src={`/fotos/${m.foto.bestand}`} width={900} height={600} alt={`${naam(m)}, ${m.foto.toont[lang]}`} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      <a href={hrefs[m.id]} className="duel-naam">{naam(m)}</a>
+      <span className="duel-prijs">{nl ? 'vanaf' : 'from'} {formatMoney(m.prijs, 0, lang)}</span>
+      <figcaption className="mt-1 text-xs text-navy-600">{nl ? 'Foto' : 'Photo'}: <a href={m.foto.pagina} target="_blank" rel="nofollow noopener" className="underline">{m.foto.auteur}</a>, <a href={m.foto.licentie_url} target="_blank" rel="license nofollow noopener" className="underline">{m.foto.licentie}</a></figcaption>
+    </figure>
+  );
+  return ms.length === 2
+    ? <div className="duel">{fig(ms[0])}<div className="duel-of" aria-hidden="true">{nl ? 'of' : 'or'}</div>{fig(ms[1])}</div>
+    : <div className="duel drie">{ms.map(fig)}</div>;
+}
+export function KortOordeel({ ms, lang }: Omit<P, 'hrefs'>) {
+  return <div className="cijferblok"><dl>{winnaars(ms, lang).map((w) => <div key={w.titel}><dt>{w.titel}</dt><dd>{naam(w.m)}<small>{w.detail}</small></dd></div>)}</dl></div>;
+}
+export function Tabel({ ms, lang }: Omit<P, 'hrefs'>) {
+  return (
+    <table className="steektabel" data-vergelijk-tabel>
+      <thead><tr><th scope="col"><span className="sr-only">{lang === 'nl' ? 'Gegeven' : 'Item'}</span></th>{ms.map((m) => <th key={m.id} scope="col">{naam(m)}</th>)}</tr></thead>
+      <tbody>{rijen(ms, lang).map(([k, ...w]) => <tr key={k}><th scope="row">{k}</th>{w.map((x, i) => <td key={i} className={x === NP[lang] ? 'np' : undefined}>{x}</td>)}</tr>)}</tbody>
+    </table>
+  );
+}
+export function VoorWie({ ms, lang, hrefs }: P) {
+  return (
+    <>
+      <ul className="m-0 list-none space-y-2 p-0">{voorWie(ms, lang).map(({ m, tekst }) => <li key={m.id}><a href={hrefs[m.id]} className="font-semibold text-accent-600 underline">{naam(m)}</a> {tekst}</li>)}</ul>
+      {zonderOordeel(ms, lang).map((z) => <p key={z} className="mt-2 text-sm text-navy-700">{z}</p>)}
+    </>
+  );
+}

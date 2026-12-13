@@ -1,0 +1,34 @@
+---
+/** Grote fotokaart : foto, merk, naam, drie cijfers (prijs, accu, bereik), soort. Model met een fiche : de hele kaart is de
+ *  link. Zonder fiche : link naar zijn kaart in het overzicht ; daar (`vol`) klappen alle gegevens, bron en fotograaf uit. */
+import type { Model } from '../lib/engine/params';
+import type { Locale } from '../i18n/routes';
+import { route } from '../i18n/routes';
+import { naam, maxWh } from '../lib/engine/fiets';
+import { modelHref, gegevens } from '../lib/catalogus';
+import { SOORTEN } from '../lib/soorten';
+import { formatMoney, formatNumber, displayDate } from '../lib/format';
+import { LANG_TAGS } from '../data/site-config';
+interface Props { m: Model; lang: Locale; eager?: boolean; vol?: boolean }
+const { m, lang, eager = false, vol = false } = Astro.props;
+const nl = lang === 'nl', num = (n: number) => formatNumber(n, 0, lang);
+const open = vol && !m.pagina;
+const Tag = open ? 'div' : 'a';
+const wh = maxWh(m);
+---
+<Tag {...(open ? { id: m.id } : { href: modelHref(m, lang) })} class="kaart" data-merk={m.merk} data-naam={naam(m)} data-prijs={m.prijs} data-bereik={m.bereik_max ?? 0} data-accu={wh ?? 0} data-gewicht={m.gewicht ?? 999} data-kinderen={m.kinderen ?? 0} data-soort={m.categorie} data-instap={m.lage_instap ? 1 : 0}>
+  <img class="kaart-foto" src={`/fotos/klein/${m.foto.bestand}`} srcset={`/fotos/klein/${m.foto.bestand} 450w, /fotos/${m.foto.bestand} 900w`} sizes="(max-width: 900px) 46vw, 280px" width="450" height="300" alt={`${naam(m)}, ${m.foto.toont[lang]}`} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  <span class="kaart-merk">{m.merk}</span>
+  <h3 class="kaart-naam">{m.model}</h3>
+  <span class="kaart-prijs"><small>{nl ? 'vanaf' : 'from'}</small> {formatMoney(m.prijs, 0, lang)}</span>
+  <span class="kaart-cijfers"><span>{wh ? <Fragment><b>{num(wh)} Wh</b><small>{nl ? 'accu' : 'battery'}</small></Fragment> : <small>{nl ? 'accu niet gepubliceerd' : 'battery not published'}</small>}</span><span>{m.bereik_max ? <Fragment><b>{num(m.bereik_max)} km</b><small>{nl ? 'bereik tot' : 'range up to'}</small></Fragment> : <small>{nl ? 'bereik niet gepubliceerd' : 'range not published'}</small>}</span></span>
+  <span class="kaart-soort">{SOORTEN[m.categorie].kort[lang]}</span>
+  {open && (
+    <details class="kaart-meer">
+      <summary>{nl ? 'Alle gegevens' : 'All data'}</summary>
+      <dl>{gegevens(m, lang).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <p><a href={`${route('elektrische-fiets-vergelijken', lang)}?a=${m.id}`}>{nl ? `Vergelijk de ${naam(m)}` : `Compare the ${naam(m)}`}</a></p>
+      <p>{nl ? 'Bron' : 'Source'}: <a href={m.bron} target="_blank" rel="nofollow noopener">{m.merk}</a>, {nl ? 'gelezen op' : 'read on'} {displayDate(m.gelezen, LANG_TAGS[lang])}. {nl ? 'Foto' : 'Photo'}: <a href={m.foto.pagina} target="_blank" rel="nofollow noopener">{m.foto.auteur}</a>, <a href={m.foto.licentie_url} target="_blank" rel="license nofollow noopener">{m.foto.licentie}</a>.</p>
+    </details>
+  )}
+</Tag>
