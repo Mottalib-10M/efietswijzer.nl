@@ -3,8 +3,8 @@
 import type { Model } from '../../lib/engine/params';
 import type { Locale } from '../../i18n/routes';
 import { naam } from '../../lib/engine/fiets';
-import { rijen, winnaars, voorWie, zonderOordeel, NP } from '../../lib/vergelijk';
-import { formatMoney } from '../../lib/format';
+import { rijen, winnaars, voorWie, zonderOordeel, kg, NP } from '../../lib/vergelijk';
+import { formatMoney, formatNumber } from '../../lib/format';
 type P = { ms: Model[]; lang: Locale; hrefs: Record<string, string> };
 
 export function Tegenover({ ms, lang, hrefs, eager = false }: P & { eager?: boolean }) {
@@ -13,7 +13,7 @@ export function Tegenover({ ms, lang, hrefs, eager = false }: P & { eager?: bool
     <figure key={m.id}>
       <img src={`/fotos/${m.foto.bestand}`} width={900} height={675} alt={`${naam(m)}, ${m.foto.toont[lang]}`} loading={eager ? 'eager' : 'lazy'} decoding="async" />
       <a href={hrefs[m.id]} className="duel-naam">{naam(m)}</a>
-      <span className="duel-prijs">{m.aanbieding ? (nl ? 'aanbieding' : 'offer') : nl ? 'vanaf' : 'from'} {formatMoney(m.prijs, 0, lang)}</span>
+      <span className="duel-cijfers"><span><b>{formatMoney(m.prijs, 0, lang)}</b>{m.aanbieding ? (nl ? 'aanbieding' : 'offer') : nl ? 'vanaf' : 'from'}</span><span><b>{m.wh[0] ? `${formatNumber(m.wh[0], 0, lang)} Wh` : '–'}</b>{nl ? 'accu' : 'battery'}</span><span><b>{m.gewicht ? kg(m.gewicht, lang) : '–'}</b>{nl ? 'gewicht' : 'weight'}</span></span>
       <figcaption className="mt-1 text-xs text-navy-600">{nl ? 'Foto' : 'Photo'}: <a href={m.foto.pagina} target="_blank" rel="nofollow noopener" className="underline">{m.foto.auteur}</a>, <a href={m.foto.licentie_url} target="_blank" rel="license nofollow noopener" className="underline">{m.foto.licentie}</a></figcaption>
     </figure>
   );
