@@ -41,6 +41,7 @@ const STAP = 24;
   </form>
   <div data-resultat={bijlage ? undefined : ''} aria-live="polite"><p class="mt-3 text-sm font-semibold text-navy-900"><span data-aantal>{ms.length}</span> {nl ? (ms.length === 1 ? 'model' : 'modellen') : (ms.length === 1 ? 'model' : 'models')}</p></div>
   <div class="kaarten vol mt-2" data-kaarten data-stap={STAP}>{ms.map((m, i) => <ModelKaart m={m} lang={lang} vol eager={i < 2} />)}</div>
+  <dialog class="fiets-venster" data-venster aria-labelledby="venster-naam"><button type="button" class="venster-dicht" data-dicht aria-label={nl ? 'Sluiten' : 'Close'}>×</button><div data-inhoud></div></dialog>
   <button type="button" class="meer-knop" data-meer hidden>{nl ? 'Toon meer modellen' : 'Show more models'}</button>
   <p data-leeg hidden class="mt-3 text-sm font-medium text-navy-900">{nl ? 'Geen model past bij al deze filters. Zet er één terug.' : 'No model matches all these filters. Reset one of them.'}</p>
 </div>
@@ -76,12 +77,26 @@ const STAP = 24;
     const q = new URLSearchParams(location.search);
     for (const k of ['merk', 'soort', 'max', 'bereik', 'kinderen', 'zoek']) { const x = q.get(k), e = el(k); if (x && e) { e.value = x; if (e.value !== x) e.value = ''; } }
     toon();
-    // Link naar een model zonder fiche (#id) : kaart tonen en uitklappen.
+    // Model zonder fiche : een klik waar dan ook op de kaart opent een venster met grote foto en alle gegevens.
+    const venster = w.querySelector<HTMLDialogElement>('[data-venster]')!;
+    const open = (k: HTMLElement) => {
+      if (!k.querySelector('details')) return;
+      const foto = k.querySelector('img')!.cloneNode() as HTMLImageElement, titel = document.createElement('h2');
+      foto.sizes = '(max-width: 760px) 100vw, 720px'; foto.loading = 'eager'; foto.className = '';
+      titel.id = 'venster-naam'; titel.textContent = k.dataset.naam!;
+      const delen = ['.kaart-prijs', '.kaart-cijfers', '.kaart-vergelijk', 'dl', '.kaart-bron'].map((s) => k.querySelector(s)?.cloneNode(true)).filter((x): x is Node => !!x);
+      venster.querySelector('[data-inhoud]')!.replaceChildren(foto, titel, ...delen);
+      venster.showModal(); venster.scrollTop = 0;
+    };
+    grid.addEventListener('click', (e) => { const s = (e.target as HTMLElement).closest('summary'); if (s) { e.preventDefault(); open(s.closest<HTMLElement>('.kaart')!); } });
+    venster.addEventListener('click', (e) => { if (e.target === venster || (e.target as HTMLElement).closest('[data-dicht]')) venster.close(); });
+    venster.addEventListener('close', () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); });
+    // Link naar een model zonder fiche (#id) : zijn kaart tonen en het venster openen.
     const doel = () => {
       const k = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
       if (!k || k.parentElement !== grid) return;
       f.reset(); grens = Infinity; toon();
-      k.querySelector('details')?.setAttribute('open', ''); k.scrollIntoView({ block: 'center' });
+      k.scrollIntoView({ block: 'center', behavior: 'instant' }); open(k);
     };
     doel(); addEventListener('hashchange', doel);
   });

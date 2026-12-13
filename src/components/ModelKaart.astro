@@ -1,6 +1,7 @@
 ---
 /** Grote fotokaart : foto, merk, naam, drie cijfers (prijs, accu, gewicht), soort. Model met een fiche : de hele kaart is de
- *  link. Zonder fiche : link naar zijn kaart in het overzicht ; daar (`vol`) klappen alle gegevens, bron en fotograaf uit. */
+ *  link. Zonder fiche : link naar zijn kaart in het overzicht ; daar (`vol`) opent een klik op de kaart een venster met alle
+ *  gegevens, bron en fotograaf (ModelGrid). De <details> is alleen de terugval zonder JavaScript. */
 import type { Model } from '../lib/engine/params';
 import type { Locale } from '../i18n/routes';
 import { route } from '../i18n/routes';
@@ -17,6 +18,7 @@ const open = vol && !m.pagina;
 const Tag = open ? 'div' : 'a';
 /** Accu van de vanafprijs : de kleinste die de fabrikant aanbiedt ; grotere accu's staan bij de gegevens. */
 const wh = m.wh[0];
+const alles = nl ? 'Bekijk alle gegevens' : 'See all data';
 ---
 <Tag {...(open ? { id: m.id } : { href: modelHref(m, lang) })} class="kaart" data-merk={m.merk} data-naam={naam(m)} data-prijs={m.prijs} data-bereik={m.bereik_max ?? 0} data-accu={wh ?? 0} data-gewicht={m.gewicht ?? 999} data-kinderen={m.kinderen ?? 0} data-soort={m.categorie}>
   <img class="kaart-foto" src={`/fotos/klein/${m.foto.bestand}`} srcset={`/fotos/klein/${m.foto.bestand} 450w, /fotos/${m.foto.bestand} 900w`} sizes="(max-width: 900px) 46vw, 280px" width="450" height="338" alt={`${naam(m)}, ${m.foto.toont[lang]}`} loading={eager ? 'eager' : 'lazy'} decoding="async" />
@@ -25,13 +27,13 @@ const wh = m.wh[0];
   <span class="kaart-prijs"><small>{m.aanbieding ? (nl ? 'actie' : 'offer') : nl ? 'vanaf' : 'from'}</small> {formatMoney(m.prijs, 0, lang)}</span>
   <span class="kaart-cijfers"><span>{wh ? <Fragment><b>{num(wh)} Wh</b><small>{nl ? 'accu' : 'battery'}</small></Fragment> : m.bereik_max ? <Fragment><b>{num(m.bereik_max)} km</b><small>{nl ? 'bereik' : 'range'}</small></Fragment> : <small>{nl ? 'accu niet gepubliceerd' : 'battery not published'}</small>}</span><span>{m.gewicht ? <Fragment><b>{kg(Math.round(m.gewicht), lang)}</b><small>{nl ? 'gewicht' : 'weight'}</small></Fragment> : <small>{nl ? 'gewicht niet gepubliceerd' : 'weight not published'}</small>}</span></span>
   <span class="kaart-soort">{SOORTEN[m.categorie].kort[lang]}</span>
-  {vol && m.pagina && <span class="kaart-meer font-bold text-accent-600 underline">{nl ? 'Bekijk de fiche' : 'See the full page'}</span>}
+  {vol && m.pagina && <span class="kaart-meer">{alles}</span>}
   {open && (
-    <details class="kaart-meer">
-      <summary>{nl ? 'Alle gegevens' : 'All data'}</summary>
+    <details class="kaart-data">
+      <summary class="kaart-meer">{alles}</summary>
       <dl>{gegevens(m, lang).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-      <p><a href={`${route('elektrische-fiets-vergelijken', lang)}?a=${m.id}`}>{nl ? `Vergelijk de ${naam(m)}` : `Compare the ${naam(m)}`}</a></p>
-      <p>{nl ? 'Bron' : 'Source'}: <a href={m.bron} target="_blank" rel="nofollow noopener">{bronNaam(m)}</a>{m.bron2 && <Fragment> {nl ? 'en' : 'and'} <a href={m.bron2.url} target="_blank" rel="nofollow noopener">{m.bron2.naam}</a></Fragment>}, {nl ? 'gelezen op' : 'read on'} {displayDate(m.gelezen, LANG_TAGS[lang])}. {nl ? 'Foto' : 'Photo'}: <a href={m.foto.pagina} target="_blank" rel="nofollow noopener">{m.foto.auteur}</a>, <a href={m.foto.licentie_url} target="_blank" rel="license nofollow noopener">{m.foto.licentie}</a>.</p>
+      <p class="kaart-bron">{nl ? 'Bron' : 'Source'}: <a href={m.bron} target="_blank" rel="nofollow noopener">{bronNaam(m)}</a>{m.bron2 && <Fragment> {nl ? 'en' : 'and'} <a href={m.bron2.url} target="_blank" rel="nofollow noopener">{m.bron2.naam}</a></Fragment>}, {nl ? 'gelezen op' : 'read on'} {displayDate(m.gelezen, LANG_TAGS[lang])}. {nl ? 'Foto' : 'Photo'}: <a href={m.foto.pagina} target="_blank" rel="nofollow noopener">{m.foto.auteur}</a>, <a href={m.foto.licentie_url} target="_blank" rel="license nofollow noopener">{m.foto.licentie}</a>.</p>
+      <a class="kaart-vergelijk" href={`${route('elektrische-fiets-vergelijken', lang)}?a=${m.id}`}>{nl ? `Vergelijk de ${naam(m)}` : `Compare the ${naam(m)}`}</a>
     </details>
   )}
 </Tag>
