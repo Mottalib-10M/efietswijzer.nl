@@ -190,6 +190,7 @@ main td[data-long] { text-align: left; }
   .duel-of { align-self: center; font-family: var(--font-serif); font-size: 1.3rem; font-weight: 700; color: var(--color-navy-700); }
   .duel-naam { display: block; margin-top: 8px; font-family: var(--font-serif); font-size: 1.35rem; font-weight: 700; line-height: 1.2; color: var(--color-accent-600); text-decoration: underline; text-decoration-color: var(--color-nloranje); text-underline-offset: 3px; }
   .duel-prijs { display: block; margin-top: 2px; font-weight: 700; white-space: nowrap; }
+  .duel.drie .duel-prijs { white-space: normal; }
   .cijferblok { border: 1px solid var(--color-navy-200); border-left: 6px solid var(--color-nloranje); border-radius: 10px; padding: 16px 18px; background: var(--color-accent-50); } .cijferblok dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px 18px; margin: 0; } .cijferblok dt { font-size: 13px; color: var(--color-navy-700); font-weight: 600; } .cijferblok dd { margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--color-accent-700); line-height: 1.25; } .cijferblok dd small { display: block; font-size: 13px; font-weight: 500; color: var(--color-navy-700); }
   .cijferblok.kern dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .carte-outil.kaal { background: #fff; border: 1px solid var(--color-navy-200); border-top: 6px solid var(--color-nloranje); border-radius: .75rem; padding: 1.1rem; }
@@ -198,6 +199,7 @@ main td[data-long] { text-align: left; }
     .kaarten, .tegels, .tegels.zes, .duos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .hulp { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 560px) {
+    .zoekbalk { flex-wrap: wrap; } .zoekbalk select { flex: 1 0 100%; } .zoekbalk button { flex: 1; }
     .kaart { padding: 0 10px 10px; } .kaart-foto, .duo-fotos { margin-left: -10px; margin-right: -10px; margin-bottom: 8px; } .kaart-foto { width: calc(100% + 20px); }
     .kaart-naam { font-size: 1.02rem; } .kaart-cijfers { gap: 4px; } .kaart-cijfers b { font-size: 13px; } .kaart-cijfers small { font-size: 11px; }
     .kaarten.kort > :nth-child(n+5), .duos.kort > :nth-child(n+5) { display: none; }

@@ -26,7 +26,7 @@ const bronFoto = { name: `${nl ? 'Foto' : 'Photo'}: ${m.foto.auteur}, ${m.foto.l
 const k = M.kostenJaar({ prijs: m.prijs, km: X.km, whkm: M.whPerKm(m) ?? M.mediaanWhKm(), onderhoud: X.onderhoud, verzekeringMaand: X.verzekering });
 const zaak = M.bijtelling({ prijs: m.prijs, loon: X.loon, eigenBijdrageJaar: 0, jaar: '2026' });
 const mw = M.maxWh(m), NG = nl ? 'niet gepubliceerd' : 'not published';
-const kern: Array<[string, string]> = [[nl ? 'Vanafprijs' : 'Price from', H.eur(m.prijs)], [nl ? 'Accu' : 'Battery', mw ? `${H.num(mw)} Wh` : NG], [nl ? 'Gewicht' : 'Weight', m.gewicht ? kg(m.gewicht, lang) : NG]];
+const kern: Array<[string, string]> = [[nl ? 'Vanafprijs' : 'Price from', H.eur(m.prijs)], m.wh.length || !m.bereik_max ? [nl ? 'Accu' : 'Battery', mw ? `${H.num(m.wh[0])} Wh` : NG] : [nl ? 'Gemiddeld bereik' : 'Average range', `${H.num(m.bereik_max)} km`], [nl ? 'Gewicht' : 'Weight', m.gewicht ? kg(m.gewicht, lang) : NG]];
 const st = punten(m, MODELLEN, lang), duels = duelsMet(m.id);
 const lijkt = MODELLEN.filter((o) => o.id !== m.id).sort((a, b) => Number(b.categorie === m.categorie) - Number(a.categorie === m.categorie) || Math.abs(a.prijs - m.prijs) - Math.abs(b.prijs - m.prijs)).slice(0, 4);
 /** Keuze voor het duel : de acht fietsen van dezelfde soort met de dichtstbijzijnde prijs ; de rest kiest u op de vergelijkingspagina. */
@@ -40,16 +40,18 @@ const jsonLd = [webPageSchema({ name: x.h1, description: x.description, path, la
       <figcaption data-chrome class="mt-1 text-xs text-navy-700">{nl ? 'Foto' : 'Photo'}: {m.foto.toont[lang]}. {m.foto.auteur}, <a href={m.foto.licentie_url} rel="license nofollow noopener" target="_blank" class="underline">{m.foto.licentie}</a>, <a href={m.foto.pagina} rel="nofollow noopener" target="_blank" class="underline">{nl ? 'bron' : 'source'}</a>.</figcaption>
     </figure>
     <div class="space-y-4">
-      <div class="cijferblok kern"><dl>{kern.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div>
-      <div class="cijferblok"><dl>
-        <div><dt><a href={route('elektrische-fiets-kosten', lang)} class="underline">{nl ? `Kosten per jaar bij ${H.num(X.km)} km` : `Cost a year at ${H.num(X.km)} km`}</a></dt><dd>{H.eur(k.totaal)}<small>{nl ? `waarvan ${H.eur(k.afschrijving)} waardeverlies` : `of which ${H.eur(k.afschrijving)} loss of value`}</small></dd></div>
-        <div><dt><a href={route('fiets-van-de-zaak', lang)} class="underline">{nl ? 'Fiets van de zaak, ook privé' : 'Company bike, private use too'}</a></dt><dd>{H.eur(zaak.perMaand, 2)} {nl ? 'per maand' : 'a month'}<small>{nl ? `belasting bij ${H.eur(X.loon)} bruto per jaar` : `tax at ${H.eur(X.loon)} gross a year`}</small></dd></div>
-      </dl></div>
       <form data-outil action={vergelijk} method="get" class="m-0">
         <label for="ander-model" class="mb-1 block text-sm font-semibold text-navy-900">{nl ? 'Zet hem naast een andere fiets' : 'Set it beside another bike'}</label>
         <input type="hidden" name="a" value={m.id} />
         <div class="zoekbalk"><select id="ander-model" name="b" class="keuzelijst rounded-lg border border-navy-300 bg-white px-3 py-2.5 text-base text-navy-900">{rivalen.map((o) => <option value={o.id}>{M.naam(o)}</option>)}</select><button type="submit">{nl ? 'Vergelijk' : 'Compare'}</button></div>
       </form>
+      <div data-resultat class="space-y-4">
+      <div class="cijferblok kern"><dl>{kern.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div>
+      <div class="cijferblok"><dl>
+        <div><dt><a href={route('elektrische-fiets-kosten', lang)} class="underline">{nl ? `Kosten per jaar bij ${H.num(X.km)} km` : `Cost a year at ${H.num(X.km)} km`}</a></dt><dd>{H.eur(k.totaal)}<small>{nl ? `waarvan ${H.eur(k.afschrijving)} waardeverlies` : `of which ${H.eur(k.afschrijving)} loss of value`}</small></dd></div>
+        <div><dt><a href={route('fiets-van-de-zaak', lang)} class="underline">{nl ? 'Fiets van de zaak, ook privé' : 'Company bike, private use too'}</a></dt><dd>{H.eur(zaak.perMaand, 2)} {nl ? 'per maand' : 'a month'}<small>{nl ? `belasting bij ${H.eur(X.loon)} bruto per jaar` : `tax at ${H.eur(X.loon)} gross a year`}</small></dd></div>
+      </dl></div>
+      </div>
     </div>
   </div>
   <div data-chrome><Clamp text={x.resume.replace(/<!--\/?ex-->/g, '')} lang={lang} id={`clamp-${m.id}`} sentences={2} class="mt-6 border-t border-navy-200 pt-4" /></div>

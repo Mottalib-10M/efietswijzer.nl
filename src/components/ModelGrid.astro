@@ -6,8 +6,8 @@ import type { Locale } from '../i18n/routes';
 import ModelKaart from './ModelKaart.astro';
 import { SOORTEN, CATEGORIEEN } from '../lib/soorten';
 import { formatMoney, formatNumber } from '../lib/format';
-interface Props { lang: Locale; lijst?: Model[]; zoek?: boolean }
-const { lang, lijst = MODELLEN, zoek = false } = Astro.props;
+interface Props { lang: Locale; lijst?: Model[]; zoek?: boolean; /** Onder een rekenhulp : het resultaat van de pagina is dan dat van de rekenhulp. */ bijlage?: boolean }
+const { lang, lijst = MODELLEN, zoek = false, bijlage = false } = Astro.props;
 const nl = lang === 'nl';
 const ms = [...lijst].sort((a, b) => a.prijs - b.prijs);
 const deelt = (xs: number[], f: (m: Model, g: number) => boolean) => xs.filter((g) => ms.some((m) => f(m, g)) && ms.some((m) => !f(m, g)));
@@ -32,14 +32,14 @@ const STAP = 24;
     {/* Telefoon : deze filters zitten in een vak dat pas de knop opent (CSS .filter-meer). */}
     <button type="button" class="filter-knop" data-filter-knop aria-expanded="false">Filters<span data-filter-aantal></span></button>
     <div class="filter-meer" data-filter-meer>
-    {MERKEN.length > 2 && <label>{nl ? 'Merk' : 'Brand'}<select data-f="merk" class={veld}><option value="">{nl ? 'Alle merken' : 'All brands'}</option>{MERKEN.map((x) => <option value={x}>{x}</option>)}</select></label>}
+    {MERKEN.length > 8 && <label>{nl ? 'Merk' : 'Brand'}<select data-f="merk" class={veld}><option value="">{nl ? 'Alle merken' : 'All brands'}</option>{MERKEN.map((x) => <option value={x}>{x}</option>)}</select></label>}
     {SOORT.length > 1 && <label>{nl ? 'Soort' : 'Type'}<select data-f="soort" class={veld}><option value="">{nl ? 'Alle soorten' : 'All types'}</option>{SOORT.map((c) => <option value={c}>{SOORTEN[c].kort[lang]}</option>)}</select></label>}
     {BUDGET.length > 0 && <label>{nl ? 'Budget' : 'Budget'}<select data-f="max" class={veld}><option value="">{nl ? 'Elke prijs' : 'Any price'}</option>{BUDGET.map((g) => <option value={g}>{nl ? 'tot' : 'up to'} {formatMoney(g, 0, lang)}</option>)}</select></label>}
     {BEREIK.length > 0 && <label>{nl ? 'Bereik volgens fabrikant' : 'Range the maker states'}<select data-f="bereik" class={veld}><option value="">{nl ? 'Maakt niet uit' : 'Any'}</option>{BEREIK.map((g) => <option value={g}>{nl ? 'minstens' : 'at least'} {formatNumber(g, 0, lang)} km</option>)}</select></label>}
     {KIND.length > 0 && <label>{nl ? 'Kinderen mee' : 'Children on board'}<select data-f="kinderen" class={veld}><option value="">{nl ? 'Maakt niet uit' : 'Any'}</option>{KIND.map((g) => <option value={g}>{nl ? 'minstens' : 'at least'} {g}</option>)}</select></label>}
     </div>
   </form>
-  <div data-resultat aria-live="polite"><p class="mt-3 text-sm font-semibold text-navy-900"><span data-aantal>{ms.length}</span> {nl ? (ms.length === 1 ? 'model' : 'modellen') : (ms.length === 1 ? 'model' : 'models')}</p></div>
+  <div data-resultat={bijlage ? undefined : ''} aria-live="polite"><p class="mt-3 text-sm font-semibold text-navy-900"><span data-aantal>{ms.length}</span> {nl ? (ms.length === 1 ? 'model' : 'modellen') : (ms.length === 1 ? 'model' : 'models')}</p></div>
   <div class="kaarten vol mt-2" data-kaarten data-stap={STAP}>{ms.map((m, i) => <ModelKaart m={m} lang={lang} vol eager={i < 2} />)}</div>
   <button type="button" class="meer-knop" data-meer hidden>{nl ? 'Toon meer modellen' : 'Show more models'}</button>
   <p data-leeg hidden class="mt-3 text-sm font-medium text-navy-900">{nl ? 'Geen model past bij al deze filters. Zet er één terug.' : 'No model matches all these filters. Reset one of them.'}</p>

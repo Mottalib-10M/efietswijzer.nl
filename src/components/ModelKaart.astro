@@ -4,7 +4,7 @@
 import type { Model } from '../lib/engine/params';
 import type { Locale } from '../i18n/routes';
 import { route } from '../i18n/routes';
-import { naam, maxWh } from '../lib/engine/fiets';
+import { naam } from '../lib/engine/fiets';
 import { kg } from '../lib/vergelijk';
 import { modelHref, gegevens, bronNaam } from '../lib/catalogus';
 import { SOORTEN } from '../lib/soorten';
@@ -15,13 +15,14 @@ const { m, lang, eager = false, vol = false } = Astro.props;
 const nl = lang === 'nl', num = (n: number) => formatNumber(n, 0, lang);
 const open = vol && !m.pagina;
 const Tag = open ? 'div' : 'a';
-const wh = maxWh(m);
+/** Accu van de vanafprijs : de kleinste die de fabrikant aanbiedt ; grotere accu's staan bij de gegevens. */
+const wh = m.wh[0];
 ---
 <Tag {...(open ? { id: m.id } : { href: modelHref(m, lang) })} class="kaart" data-merk={m.merk} data-naam={naam(m)} data-prijs={m.prijs} data-bereik={m.bereik_max ?? 0} data-accu={wh ?? 0} data-gewicht={m.gewicht ?? 999} data-kinderen={m.kinderen ?? 0} data-soort={m.categorie}>
   <img class="kaart-foto" src={`/fotos/klein/${m.foto.bestand}`} srcset={`/fotos/klein/${m.foto.bestand} 450w, /fotos/${m.foto.bestand} 900w`} sizes="(max-width: 900px) 46vw, 280px" width="450" height="338" alt={`${naam(m)}, ${m.foto.toont[lang]}`} loading={eager ? 'eager' : 'lazy'} decoding="async" />
   <span class="kaart-merk">{m.merk}</span>
   <h3 class="kaart-naam">{m.model}</h3>
-  <span class="kaart-prijs"><small>{m.aanbieding ? (nl ? 'aanbieding' : 'offer') : nl ? 'vanaf' : 'from'}</small> {formatMoney(m.prijs, 0, lang)}</span>
+  <span class="kaart-prijs"><small>{m.aanbieding ? (nl ? 'actie' : 'offer') : nl ? 'vanaf' : 'from'}</small> {formatMoney(m.prijs, 0, lang)}</span>
   <span class="kaart-cijfers"><span>{wh ? <Fragment><b>{num(wh)} Wh</b><small>{nl ? 'accu' : 'battery'}</small></Fragment> : m.bereik_max ? <Fragment><b>{num(m.bereik_max)} km</b><small>{nl ? 'bereik' : 'range'}</small></Fragment> : <small>{nl ? 'accu niet gepubliceerd' : 'battery not published'}</small>}</span><span>{m.gewicht ? <Fragment><b>{kg(Math.round(m.gewicht), lang)}</b><small>{nl ? 'gewicht' : 'weight'}</small></Fragment> : <small>{nl ? 'gewicht niet gepubliceerd' : 'weight not published'}</small>}</span></span>
   <span class="kaart-soort">{SOORTEN[m.categorie].kort[lang]}</span>
   {vol && m.pagina && <span class="kaart-meer font-bold text-accent-600 underline">{nl ? 'Bekijk de fiche' : 'See the full page'}</span>}

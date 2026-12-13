@@ -26,7 +26,7 @@ const GOEDKOOP = [...MODELLEN].sort((a, b) => a.prijs - b.prijs).filter((m) => !
 const zoek = [...MODELLEN].sort((a, b) => naam(a).localeCompare(naam(b), 'nl'));
 const ingang: Array<[string, string]> = [
   [`${alle}?max=2500`, nl ? `Tot ${H.eur(2500)}` : `Up to ${H.eur(2500)}`], [`${alle}?max=4000`, nl ? `Tot ${H.eur(4000)}` : `Up to ${H.eur(4000)}`],
-  [`${alle}?soort=stad`, nl ? 'Stadsfiets' : 'City bike'], [route('elektrische-bakfiets', lang), nl ? 'Bakfiets' : 'Cargo bike'], [route('elektrische-vouwfiets', lang), nl ? 'Vouwfiets' : 'Folding bike'], [route('fatbike', lang), 'Fatbike'],
+  [`${alle}?soort=stad`, nl ? 'Stadsfiets' : 'City bike'], [route('elektrische-bakfiets', lang), nl ? 'Bakfiets' : 'Cargo bike'], [route('elektrische-vouwfiets', lang), nl ? 'Vouwfiets' : 'Folding bike'], [route('fatbike', lang), nl ? 'Fatbike' : 'Fat bike'],
 ];
 const TEGELS: Array<[string, string, string, string]> = [
   [`${alle}?soort=stad`, 'tenways-ago-t', nl ? 'Stad en werk' : 'Town and work', nl ? 'Licht of met lage instap' : 'Light or step-through'],
@@ -45,8 +45,8 @@ const GIDS = ['elektrische-fiets-regels', 'helmplicht-e-bike-2027', 'fatbike', '
       <label for="zoek-model" class="mb-2 block font-bold text-navy-900">{nl ? 'Welke elektrische fiets zoekt u?' : 'Which electric bike are you looking for?'}</label>
       <div class="zoekbalk"><select id="zoek-model" name="zoek" class="keuzelijst rounded-lg border border-navy-300 bg-white px-3 py-2.5 text-base text-navy-900"><option value="">{nl ? 'Kies een model' : 'Choose a model'}</option>{zoek.map((m) => <option value={naam(m)} data-href={modelHref(m, lang)}>{naam(m)}</option>)}</select><button type="submit">{nl ? 'Bekijk' : 'View'}</button></div>
     </form>
-    <p class="mb-2 mt-4 text-sm font-semibold text-navy-900">{nl ? 'Of kies op budget en soort' : 'Or choose by budget and type'}</p>
-    <div class="knoppen">{ingang.map(([h, l]) => <a href={h}>{l}</a>)}</div>
+    <div data-resultat><p class="mb-2 mt-4 text-sm font-semibold text-navy-900">{nl ? 'Of kies op budget en soort' : 'Or choose by budget and type'}</p>
+    <div class="knoppen">{ingang.map(([h, l]) => <a href={h}>{l}</a>)}</div></div>
     <Fragment slot="onder">
       <div class="hulp mt-4">
         <a href={route('fiets-van-de-zaak', lang)}><strong>{nl ? 'Fiets van de zaak' : 'Company bike'}</strong><small>{nl ? 'Wat betaalt u netto per maand?' : 'What do you pay net a month?'}</small></a>

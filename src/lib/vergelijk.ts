@@ -3,7 +3,7 @@
  *  dat punt geen oordeel ; gewichten met en zonder accu worden niet met elkaar vergeleken. */
 import type { Model } from './engine/params';
 import { P } from './engine/params';
-import { naam, kostenJaar, whPerKm, mediaanWhKm, maxWh } from './engine/fiets';
+import { naam, kostenJaar, whPerKm, mediaanWhKm } from './engine/fiets';
 import { SOORTEN } from './soorten';
 import { formatMoney, formatNumber } from './format';
 
@@ -45,7 +45,7 @@ type Krit = { id: KritId; wert: (m: Model) => number | null; klein: boolean };
 const KRIT: Krit[] = [
   { id: 'prijs', wert: (m) => (m.aanbieding ? null : m.prijs), klein: true },
   { id: 'bereik', wert: (m) => (m.bereik_gemiddeld ? null : m.bereik_max), klein: false },
-  { id: 'accu', wert: maxWh, klein: false },
+  { id: 'accu', wert: (m) => m.wh[0] ?? null, klein: false },
   { id: 'koppel', wert: (m) => m.nm, klein: false },
   { id: 'gewicht', wert: (m) => m.gewicht, klein: true },
   { id: 'kinderen', wert: (m) => m.kinderen ?? null, klein: false },
@@ -117,7 +117,7 @@ export function zonderOordeel(ms: Model[], l: L): string[] {
 export function punten(m: Model, alle: Model[], l: L): Array<{ plus: boolean; tekst: string }> {
   const nl = l === 'nl', groep = alle.filter((o) => o.categorie === m.categorie);
   const F: Record<KritId, (x: Model) => string> = {
-    prijs: (x) => `${nl ? 'Prijs: vanaf' : 'Price: from'} ${eur(x.prijs, l)}`, bereik: (x) => `${nl ? 'Bereik: tot' : 'Range: up to'} ${num(x.bereik_max!, l)} km`, accu: (x) => `${nl ? 'Accu: tot' : 'Battery: up to'} ${num(maxWh(x)!, l)} Wh`,
+    prijs: (x) => `${nl ? 'Prijs: vanaf' : 'Price: from'} ${eur(x.prijs, l)}`, bereik: (x) => `${nl ? 'Bereik: tot' : 'Range: up to'} ${num(x.bereik_max!, l)} km`, accu: (x) => `${nl ? 'Accu: vanaf' : 'Battery: from'} ${num(x.wh[0], l)} Wh`,
     koppel: (x) => `${nl ? 'Koppel' : 'Torque'}: ${num(x.nm!, l)} Nm`, gewicht: (x) => `${nl ? 'Gewicht' : 'Weight'}: ${kg(x.gewicht!, l)}`, kinderen: (x) => `${nl ? 'Kinderen' : 'Children'}: ${num(x.kinderen!, l)}`,
   };
   return KRIT.flatMap((k): Array<{ plus: boolean; tekst: string }> => {

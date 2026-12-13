@@ -1,13 +1,15 @@
 import { route, type Locale } from './routes';
 import { PAGES, pageById } from '../lib/guides';
 import { MODELLEN, type Model } from '../lib/engine/params';
+import { DUELS } from '../lib/duels';
 export interface NavLink { href: string; label: string } export interface NavCategory { label: string; links: NavLink[] }
 const CORE: Record<Locale, Record<string, string>> = {
   nl: { home: 'Start', method: 'Methode en bronnen', about: 'Over ons', widget: 'Rekenhulp insluiten', contact: 'Contact', editorial: 'Redactiebeleid', privacy: 'Privacy', terms: 'Colofon', cookies: 'Cookies' },
   en: { home: 'Home', method: 'Method and sources', about: 'About', widget: 'Embed the calculator', contact: 'Contact', editorial: 'Editorial policy', privacy: 'Privacy', terms: 'Legal notice', cookies: 'Cookies' },
 };
 const modelLabel = (id: string) => { const m = MODELLEN.find((x: Model) => `model-${x.id}` === id); return m ? `${m.merk} ${m.model}` : undefined; };
-export const label = (id: string, lang: Locale) => CORE[lang][id] ?? pageById(id)?.[lang].nav ?? modelLabel(id) ?? id;
+const duelLabel = (id: string, lang: Locale) => { const d = DUELS.find((x) => x.id === id); return d && [d.a, d.b].map((x) => modelLabel(`model-${x}`)).join(lang === 'nl' ? ' of ' : ' or '); };
+export const label = (id: string, lang: Locale) => CORE[lang][id] ?? pageById(id)?.[lang].nav ?? modelLabel(id) ?? duelLabel(id, lang) ?? id;
 const link = (id: string, lang: Locale): NavLink => ({ href: route(id, lang), label: label(id, lang) });
 /** Menu par situation du lecteur (trame 2026-11-25) : 3 rubriques, chaque lien dit la question qu'il règle. */
 const SITUATIONS: Record<Locale, Array<{ label: string; sub: string; group: string }>> = {
