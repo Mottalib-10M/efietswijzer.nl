@@ -22,7 +22,7 @@ const andere = DUELS.filter((o) => o.id !== d.id).sort((p, q) => Number([q.a, q.
 const derde = MODELLEN.filter((m) => m.categorie === ms[0].categorie && m.id !== d.a && m.id !== d.b).sort((p, q) => Math.abs(p.prijs - ms[0].prijs) - Math.abs(q.prijs - ms[0].prijs)).slice(0, 8);
 const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: nl ? 'Start' : 'Home', path: route('home', lang) }, { name: nl ? 'Vergelijken' : 'Compare', path: vergelijk }, { name: ms.map(naam).join(nl ? ' of ' : ' or '), path }]), faqSchema(x.faqs, lang)];
 ---
-<PageLayout dateEnHaut title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={x.faqs} sources={[...bron, ...bronnen(['anwbOnderhoud', 'cbsEnergie'], lang)]} breadcrumbs={[{ label: nl ? 'Vergelijken' : 'Compare', href: vergelijk }, { label: ms.map(naam).join(nl ? ' of ' : ' or ') }]} hero={{ h1: x.h1, intro: x.intro, outil: true }}>
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={x.faqs} sources={[...bron, ...bronnen(['anwbOnderhoud', 'cbsEnergie'], lang)]} breadcrumbs={[{ label: nl ? 'Vergelijken' : 'Compare', href: vergelijk }, { label: ms.map(naam).join(nl ? ' of ' : ' or ') }]} hero={{ h1: x.h1, intro: x.intro, outil: true }}>
   <form data-outil action={vergelijk} method="get" class="carte-outil kaal relative -mt-12">
     <label for="derde-model" class="mb-2 block font-semibold text-navy-900">{nl ? 'Wilt u er een derde fiets naast zetten?' : 'Want to add a third bike?'}</label>
     <input type="hidden" name="a" value={d.a} /><input type="hidden" name="b" value={d.b} />
