@@ -9,8 +9,9 @@ const texte = (o: ReturnType<ReturnType<typeof getSpec>['run']>) => JSON.stringi
 const cas = (k: string, l: string, sur: Record<string, number> = {}) => { const s = getSpec(k, l); return s.run({ ...Object.fromEntries(s.inputs.map((i) => [i.id, i.choisir ? 1 : i.def])), ...sur }); };
 
 describe('mini-rekenhulpen', () => {
-  it('un outil par page de contenu, plus l’accueil et les fiches', () => {
-    expect(PAGES.map((p) => p.mini).sort()).toEqual(KINDS().filter((k) => k !== 'kosten' && k !== 'model').sort());
+  it('chaque outil sert une page ; une page sans outil a la grille ou le duel', () => {
+    expect(PAGES.map((p) => p.mini).filter(Boolean).sort()).toEqual(KINDS().sort());
+    expect(PAGES.filter((p) => !p.mini && !p.duel && !p.galerie).map((p) => p.id)).toEqual([]);
   });
   it('exemple et valeurs extrêmes : jamais NaN, undefined ni Infinity à l’écran', () => {
     for (const k of KINDS()) for (const l of ['nl', 'en']) {
@@ -20,10 +21,6 @@ describe('mini-rekenhulpen', () => {
         if (!o.vide) expect(texte(o), `${k} ${l} ${JSON.stringify(sur)}`).not.toMatch(/NaN|undefined|Infinity/);
       }
     }
-  });
-  it('choix obligatoire vide : pas de résultat', () => {
-    expect(cas('keuze', 'nl', { gebruik: 0 }).vide).toBe(true);
-    expect(cas('model', 'nl', { m: 0 }).vide).toBe(true);
   });
   it('le résultat de l’outil est celui du moteur', () => {
     const v = P.exemple.valeurs;

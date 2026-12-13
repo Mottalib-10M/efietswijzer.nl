@@ -105,7 +105,7 @@ export function zonderOordeel(ms: Model[], l: L): string[] {
 
 /** Sterke en zwakke punten : plaats onder de fietsen van dezelfde soort (minstens drie met een waarde). */
 export function punten(m: Model, alle: Model[], l: L): Array<{ plus: boolean; tekst: string }> {
-  const nl = l === 'nl', groep = alle.filter((o) => o.categorie === m.categorie), soort = SOORTEN[m.categorie].meer[l];
+  const nl = l === 'nl', groep = alle.filter((o) => o.categorie === m.categorie);
   const F: Record<KritId, (x: Model) => string> = {
     prijs: (x) => `${nl ? 'Prijs: vanaf' : 'Price: from'} ${eur(x.prijs, l)}`, bereik: (x) => `${nl ? 'Bereik: tot' : 'Range: up to'} ${num(x.bereik_max!, l)} km`, accu: (x) => `${nl ? 'Accu: tot' : 'Battery: up to'} ${num(maxWh(x)!, l)} Wh`,
     koppel: (x) => `${nl ? 'Koppel' : 'Torque'}: ${num(x.nm!, l)} Nm`, gewicht: (x) => `${nl ? 'Gewicht' : 'Weight'}: ${kg(x.gewicht!, l)}`, kinderen: (x) => `${nl ? 'Kinderen' : 'Children'}: ${num(x.kinderen!, l)}`,
@@ -116,8 +116,8 @@ export function punten(m: Model, alle: Model[], l: L): Array<{ plus: boolean; te
     if (w.length < 3) return [];
     const beter = w.filter((x) => (k.klein ? x < v : x > v)).length, slechter = w.filter((x) => (k.klein ? x > v : x < v)).length;
     const derde = Math.ceil(w.length / 3);
-    if (beter < derde && slechter > 0) return [{ plus: true, tekst: `${F[k.id](m)}, ${nl ? `plaats ${beter + 1} van ${w.length} ${soort}` : `rank ${beter + 1} of ${w.length} ${soort}`}` }];
-    if (slechter < derde && beter > 0) return [{ plus: false, tekst: `${F[k.id](m)}, ${nl ? `plaats ${beter + 1} van ${w.length} ${soort}` : `rank ${beter + 1} of ${w.length} ${soort}`}` }];
+    if (beter < derde && slechter > 0) return [{ plus: true, tekst: `${F[k.id](m)}, ${nl ? `${beter + 1}e van ${w.length}` : `no. ${beter + 1} of ${w.length}`}` }];
+    if (slechter < derde && beter > 0) return [{ plus: false, tekst: `${F[k.id](m)}, ${nl ? `${beter + 1}e van ${w.length}` : `no. ${beter + 1} of ${w.length}`}` }];
     return [];
   });
 }

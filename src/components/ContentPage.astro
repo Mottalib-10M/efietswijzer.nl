@@ -37,7 +37,7 @@ const related = page.related.filter((id) => ROUTES.some((r) => r.id === id)).map
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={bronnen(page.sources, lang)} breadcrumbs={[{ label: x.nav }]} hero={{ h1: x.h1, intro: x.intro, outil: true }}>
   <article>
-    <Kop lang={lang} kind={page.mini} resume={x.resume(H)} id={page.id}>
+    <Kop lang={lang} kind={page.mini} resume={x.resume(H)} id={page.id} tekstEerst={!page.mini && !!page.galerie}>
       {page.duel ? <EigenDuel client:load lang={lang} start={[DUELS[0].a, DUELS[0].b]} hrefs={hrefs} geschreven={geschreven} /> : page.galerie && <ModelGrid lang={lang} lijst={lijst} zoek={page.galerie === 'alle'} />}
     </Kop>
   </article>

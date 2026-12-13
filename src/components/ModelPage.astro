@@ -28,11 +28,12 @@ const zaak = M.bijtelling({ prijs: m.prijs, loon: X.loon, eigenBijdrageJaar: 0, 
 const mw = M.maxWh(m), NG = nl ? 'niet gepubliceerd' : 'not published';
 const kern: Array<[string, string]> = [[nl ? 'Vanafprijs' : 'Price from', H.eur(m.prijs)], [nl ? 'Accu' : 'Battery', mw ? `${H.num(mw)} Wh` : NG], [nl ? 'Gewicht' : 'Weight', m.gewicht ? kg(m.gewicht, lang) : NG]];
 const st = punten(m, MODELLEN, lang), duels = duelsMet(m.id);
-const opties = MODELLEN.filter((o) => o.id !== m.id).sort((a, b) => M.naam(a).localeCompare(M.naam(b), 'nl'));
 const lijkt = MODELLEN.filter((o) => o.id !== m.id).sort((a, b) => Number(b.categorie === m.categorie) - Number(a.categorie === m.categorie) || Math.abs(a.prijs - m.prijs) - Math.abs(b.prijs - m.prijs)).slice(0, 4);
+/** Keuze voor het duel : de acht fietsen van dezelfde soort met de dichtstbijzijnde prijs ; de rest kiest u op de vergelijkingspagina. */
+const rivalen = [...lijkt, ...MODELLEN.filter((o) => o.id !== m.id && o.categorie === m.categorie && !lijkt.includes(o))].slice(0, 8);
 const jsonLd = [webPageSchema({ name: x.h1, description: x.description, path, lang }), articleSchema({ title: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: nl ? 'Start' : 'Home', path: route('home', lang) }, { name: nl ? 'Alle modellen' : 'All models', path: overzicht }, { name: n, path }]), faqSchema(x.faqs, lang)];
 ---
-<PageLayout faqChrome title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={x.faqs} sources={[...bronPagina, ...bronnen(['anwbOnderhoud', 'cbsEnergie', 'bdFietsplan'], lang), bronFoto]} breadcrumbs={[{ label: nl ? 'Alle modellen' : 'All models', href: overzicht }, { label: n }]} hero={{ h1: x.h1, intro: x.intro }}>
+<PageLayout faqChrome title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={x.faqs} sources={[...bronPagina, ...bronnen(['anwbOnderhoud'], lang), bronFoto]} breadcrumbs={[{ label: nl ? 'Alle modellen' : 'All models', href: overzicht }, { label: n }]} hero={{ h1: x.h1, intro: x.intro }}>
   <div class="grid items-start gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
     <figure class="m-0" data-photo-modele>
       <img src={`/fotos/${m.foto.bestand}`} alt={`${n}, ${m.foto.toont[lang]}`} width="900" height="675" class="block h-auto w-full rounded-xl" loading="eager" />
@@ -41,23 +42,22 @@ const jsonLd = [webPageSchema({ name: x.h1, description: x.description, path, la
     <div class="space-y-4">
       <div class="cijferblok"><dl>{kern.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div>
       <div class="cijferblok"><dl>
-        <div><dt>{nl ? `Kosten per jaar bij ${H.num(X.km)} km` : `Cost a year at ${H.num(X.km)} km`}</dt><dd>{H.eur(k.totaal)}<small>{nl ? `waarvan ${H.eur(k.afschrijving)} waardeverlies` : `of which ${H.eur(k.afschrijving)} loss of value`}</small></dd></div>
-        <div><dt>{nl ? 'Fiets van de zaak, ook privé' : 'Company bike, private use too'}</dt><dd>{H.eur(zaak.perMaand, 2)} {nl ? 'per maand' : 'a month'}<small>{nl ? `belasting bij ${H.eur(X.loon)} bruto per jaar` : `tax at ${H.eur(X.loon)} gross a year`}</small></dd></div>
-      </dl><p class="mt-3 text-sm"><a href={route('elektrische-fiets-kosten', lang)} class="text-accent-700 underline">{nl ? 'Reken met uw kilometers' : 'Use your own kilometres'}</a> · <a href={route('fiets-van-de-zaak', lang)} class="text-accent-700 underline">{nl ? 'Reken met uw loon' : 'Use your own salary'}</a></p></div>
+        <div><dt><a href={route('elektrische-fiets-kosten', lang)} class="underline">{nl ? `Kosten per jaar bij ${H.num(X.km)} km` : `Cost a year at ${H.num(X.km)} km`}</a></dt><dd>{H.eur(k.totaal)}<small>{nl ? `waarvan ${H.eur(k.afschrijving)} waardeverlies` : `of which ${H.eur(k.afschrijving)} loss of value`}</small></dd></div>
+        <div><dt><a href={route('fiets-van-de-zaak', lang)} class="underline">{nl ? 'Fiets van de zaak, ook privé' : 'Company bike, private use too'}</a></dt><dd>{H.eur(zaak.perMaand, 2)} {nl ? 'per maand' : 'a month'}<small>{nl ? `belasting bij ${H.eur(X.loon)} bruto per jaar` : `tax at ${H.eur(X.loon)} gross a year`}</small></dd></div>
+      </dl></div>
       <form data-outil action={vergelijk} method="get" class="m-0">
         <label for="ander-model" class="mb-1 block text-sm font-semibold text-navy-900">{nl ? 'Zet hem naast een andere fiets' : 'Set it beside another bike'}</label>
         <input type="hidden" name="a" value={m.id} />
-        <div class="zoekbalk"><select id="ander-model" name="b" class="keuzelijst rounded-lg border border-navy-300 bg-white px-3 py-2.5 text-base text-navy-900">{opties.map((o) => <option value={o.id} selected={o.id === lijkt[0].id}>{M.naam(o)}</option>)}</select><button type="submit">{nl ? 'Vergelijk' : 'Compare'}</button></div>
+        <div class="zoekbalk"><select id="ander-model" name="b" class="keuzelijst rounded-lg border border-navy-300 bg-white px-3 py-2.5 text-base text-navy-900">{rivalen.map((o) => <option value={o.id}>{M.naam(o)}</option>)}</select><button type="submit">{nl ? 'Vergelijk' : 'Compare'}</button></div>
       </form>
     </div>
   </div>
   <div data-chrome><Clamp text={x.resume.replace(/<!--\/?ex-->/g, '')} lang={lang} id={`clamp-${m.id}`} sentences={2} class="mt-6 border-t border-navy-200 pt-4" /></div>
-  <section class="mt-8" data-chrome><h2 class="mb-2 text-2xl font-bold text-navy-900">{nl ? 'Alle gegevens' : 'All data'}</h2>
+  <section class="mt-8"><h2 class="mb-2 text-2xl font-bold text-navy-900">{nl ? `Alle gegevens, ${gelezen}` : `All data, ${gelezen}`}</h2>
     <table class="steektabel"><tbody>{gegevens(m, lang).map(([a, b]) => <tr><th scope="row">{a}</th><td class={ontbreekt(b, lang) ? 'np' : undefined}>{b}</td></tr>)}</tbody></table>
-    <p class="mt-2 text-sm text-navy-700">{nl ? 'Bron' : 'Source'}: {bronPagina.map((b, i) => <Fragment>{i > 0 && '; '}<a href={b.url} target="_blank" rel="nofollow noopener" class="underline">{b.name}</a></Fragment>)}.</p>
   </section>
-  {m.versies && <section class="mt-8" data-chrome><h2 class="mb-2 text-2xl font-bold text-navy-900">{nl ? `Uitvoeringen van de ${n}` : `Versions of the ${n}`}</h2><table class="steektabel"><tbody>{m.versies.map((v) => <tr><th scope="row">{v.naam}</th><td>{H.eur(v.prijs)}</td></tr>)}</tbody></table></section>}
-  {st.length > 0 && <section class="mt-8" data-chrome><h2 class="mb-2 text-2xl font-bold text-navy-900">{nl ? `Sterk en zwak tussen de ${SOORTEN[m.categorie].meer.nl} in ons overzicht` : `Strong and weak among the ${SOORTEN[m.categorie].meer.en} in our overview`}</h2>
+  {m.versies && <section class="mt-8"><h2 class="mb-2 text-2xl font-bold text-navy-900">{nl ? `Uitvoeringen van de ${n}` : `Versions of the ${n}`}</h2><table class="steektabel"><tbody>{m.versies.map((v) => <tr><th scope="row">{v.naam}</th><td>{H.eur(v.prijs)}</td></tr>)}</tbody></table></section>}
+  {st.length > 0 && <section class="mt-8"><h2 class="mb-2 text-2xl font-bold text-navy-900">{nl ? `Sterk en zwak tussen de ${SOORTEN[m.categorie].meer.nl} in ons overzicht` : `Strong and weak among the ${SOORTEN[m.categorie].meer.en} in our overview`}</h2>
     <div class="grid gap-4 sm:grid-cols-2">{[true, false].map((plus) => <div class="bloc-teinte"><p class="font-bold text-navy-900">{plus ? (nl ? 'Sterk' : 'Strong') : (nl ? 'Zwak' : 'Weak')}</p><ul class="mt-1 space-y-1 text-sm text-navy-900">{st.filter((z) => z.plus === plus).map((z) => <li>{z.tekst}</li>)}{!st.some((z) => z.plus === plus) && <li>{plus ? (nl ? 'Geen cijfer in het beste derde deel.' : 'No figure in the best third.') : (nl ? 'Geen cijfer in het laagste derde deel.' : 'No figure in the lowest third.')}</li>}</ul></div>)}</div>
   </section>}
   {duels.length > 0 && <section class="mt-8" data-chrome><div class="kop-rij"><h2 class="text-2xl font-bold text-navy-900">{nl ? `Duels met de ${n}` : `Comparisons with the ${n}`}</h2><a href={`${vergelijk}?a=${m.id}`}>{nl ? 'Eigen duel' : 'Your own pair'}</a></div><div class="duos">{duels.map((d) => <DuoKaart d={d} lang={lang} />)}</div></section>}
