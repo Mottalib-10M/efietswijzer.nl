@@ -86,7 +86,7 @@ function raad(ms: Model[], id: KritId, m: Model, l: L): string | null {
   if (id === 'bereik') return m.bereik_max! >= 100 ? (nl ? 'u ver rijdt zonder tussendoor te laden' : 'you ride far without charging in between') : (nl ? 'u minder vaak wilt laden' : 'you want to charge less often');
   if (id === 'accu') return ms.every((x) => x.bereik_max && !x.bereik_gemiddeld) ? null : (nl ? 'u een grotere accu belangrijk vindt' : 'a larger battery matters to you');
   if (id === 'koppel') return m.nm! >= 60 ? (nl ? 'u vaak beladen of bergop wegrijdt' : 'you often pull away loaded or uphill') : null;
-  if (id === 'gewicht') return m.gewicht! <= 25 ? (nl ? 'u de fiets geregeld moet tillen' : 'you regularly have to lift the bike') : (nl ? 'u hem vaak over een drempel of stoep duwt' : 'you often push it over a doorstep or kerb');
+  if (id === 'gewicht') return m.gewicht! <= 20 ? (nl ? 'u de fiets geregeld moet tillen' : 'you regularly have to lift the bike') : (nl ? 'u hem vaak over een drempel of stoep duwt' : 'you often push it over a doorstep or kerb');
   return nl ? 'er meer kinderen mee moeten' : 'more children have to come along';
 }
 /** « Voor wie » : elk model met de punten waarop het duidelijk vooraan staat. */
