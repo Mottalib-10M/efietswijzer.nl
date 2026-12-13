@@ -23,7 +23,7 @@ const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, l
 ---
 <PageLayout dateEnHaut title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={x.faqs} sources={[...bron, ...bronnen(['anwbOnderhoud', 'cbsEnergie'], lang)]} breadcrumbs={[{ label: nl ? 'Vergelijken' : 'Compare', href: vergelijk }, { label: ms.map(naam).join(nl ? ' of ' : ' or ') }]} hero={{ h1: x.h1, intro: x.intro }}>
   <div class="mt-3"><Tegenover ms={ms} lang={lang} hrefs={hrefs} eager /></div>
-  <section class="mt-6"><h2 class="mb-2 text-2xl font-bold text-navy-900">{nl ? 'Oordeel uit de cijfers' : 'Verdict from the figures'}</h2><KortOordeel ms={ms} lang={lang} /></section>
+  <section class="mt-6"><h2 class="mb-2 text-2xl font-bold text-navy-900">{`${ms.map(naam).join(nl ? ' of ' : ' or ')}: ${nl ? 'het oordeel uit de cijfers' : 'the verdict from the figures'}`}</h2><KortOordeel ms={ms} lang={lang} /></section>
   <div class="mt-5 space-y-3 text-navy-900">{x.tekst.map((p) => <p>{p}</p>)}</div>
   <section class="mt-8"><h2 class="mb-2 text-2xl font-bold text-navy-900">{nl ? 'Alle gegevens naast elkaar' : 'All data side by side'}</h2><Tabel ms={ms} lang={lang} /></section>
   <section class="mt-8"><h2 class="mb-2 text-2xl font-bold text-navy-900">{nl ? 'Voor wie welk model' : 'Which model for whom'}</h2><VoorWie ms={ms} lang={lang} hrefs={hrefs} /></section>

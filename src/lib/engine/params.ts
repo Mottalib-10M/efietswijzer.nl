@@ -31,6 +31,7 @@ export interface Model {
   /** Réserve affichée avec les données : promotion du jour, version des chiffres, stock restant. */
   noot?: Paar;
   /** Textes propres, seulement pour un modèle qui a sa fiche. */
+  intro?: Paar;
   kenmerken?: { nl: string[]; en: string[] };
   /** Texte propre à la fiche (MASTERFACTORY §6.2) : l'angle de ce modèle, une langue chacun. */
   angle?: Paar;

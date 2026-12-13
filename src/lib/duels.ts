@@ -122,6 +122,7 @@ const kop = (a: string, b: string, l: L): Kop => {
       : [', battery and weight side by side', ', with photos', ' and a verdict from the figures', ', motor', ' and who each one suits', ' in 2026', ', with sources', '. Plus your own pair']),
   };
 };
+const inl = (a: string, b: string, l: L, t: string) => `${l === 'nl' ? 'Wordt het de' : 'Should it be the'} ${naam(model(a))} ${l === 'nl' ? 'of' : 'or'} ${naam(model(b))}? ${t}`;
 /** Derde vraag van elk duel : de kosten per jaar, uit de motor gerekend. */
 const kosten = (a: string, b: string, l: L) => {
   const x = model(a), y = model(b), e = (n: number) => formatMoney(n, 0, l), km = formatNumber(P.exemple.valeurs.km, 0, l), pct = P.fiscaal.bijtelling_pct, d = Math.abs(perJaar(x) - perJaar(y)), gelijk = d < 25;
@@ -129,5 +130,5 @@ const kosten = (a: string, b: string, l: L) => {
     ? { q: `Wat kost de ${x.model} per jaar vergeleken met de ${y.model}?`, a: `Bij ${km} km rekenen wij in de eerste drie jaar op ongeveer ${e(perJaar(x))} per jaar voor de ${x.model} en ${e(perJaar(y))} voor de ${y.model}, waardeverlies inbegrepen${gelijk ? '; dat is nagenoeg gelijk' : ''}. Komt de fiets van uw werkgever en rijdt u er ook privé op, dan betaalt u alleen belasting over ${pct}% van de adviesprijs en wordt het verschil klein.` }
     : { q: `What does the ${x.model} cost a year compared with the ${y.model}?`, a: `At ${km} km we count on about ${e(perJaar(x))} a year for the ${x.model} and ${e(perJaar(y))} for the ${y.model} over the first three years, loss of value included${gelijk ? '; that is practically the same' : ''}. If the bike comes from your employer and you also ride it privately, you only pay tax on ${pct}% of the recommended price and the gap becomes small.` };
 };
-export const DUELS: Duel[] = BRON.map((d) => ({ id: `duel-${d.a}-${d.b}`, a: d.a, b: d.b, slug: { nl: `${d.a}-of-${d.b}`, en: `${d.a}-or-${d.b}` }, nl: { ...kop(d.a, d.b, 'nl'), ...d.nl, faqs: [...d.nl.faqs, kosten(d.a, d.b, 'nl')] }, en: { ...kop(d.a, d.b, 'en'), ...d.en, faqs: [...d.en.faqs, kosten(d.a, d.b, 'en')] } }));
+export const DUELS: Duel[] = BRON.map((d) => ({ id: `duel-${d.a}-${d.b}`, a: d.a, b: d.b, slug: { nl: `${d.a}-of-${d.b}`, en: `${d.a}-or-${d.b}` }, nl: { ...kop(d.a, d.b, 'nl'), ...d.nl, intro: inl(d.a, d.b, 'nl', d.nl.intro), faqs: [...d.nl.faqs, kosten(d.a, d.b, 'nl')] }, en: { ...kop(d.a, d.b, 'en'), ...d.en, intro: inl(d.a, d.b, 'en', d.en.intro), faqs: [...d.en.faqs, kosten(d.a, d.b, 'en')] } }));
 export const duelsMet = (id: string) => DUELS.filter((d) => d.a === id || d.b === id);

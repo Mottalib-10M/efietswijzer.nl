@@ -50,8 +50,7 @@ export function modelTexte(m: Model, lang: 'nl' | 'en', h: Helpers) {
     : [`, motor and range as ${m.merk} states`, ', with photo', ' and the yearly cost', ' in 2026', ', and how it compares with other models', ', with the date read', ' from the maker', '. Calculator for your own kilometres'];
   const description = vul(kern, extra);
   const h1 = nl ? `${n}: prijs, accu en kosten` : `${n}: price, battery and cost`;
-  // Chapeau : wat dit model bijzonder maakt, niet een zin die op elke fiche staat.
-  const intro = `${m.kenmerken![lang].slice(0, 2).map((z) => z.replace(/; .*$/, '')).join('; ').replace(/^./, (c) => c.toUpperCase())}.`;
+  const intro = m.intro![lang];
   const bereikZin = !m.bereik_min && m.bereik_max
     ? (nl ? `${m.merk} noemt een bereik tot ${h.num(m.bereik_max)} km, zonder ondergrens; wij rekenen daarom met het middelste verbruik van de modellen op deze site, ${h.num(wk, 1)} Wh per kilometer.` : `${m.merk} quotes a range of up to ${h.num(m.bereik_max)} km, with no lower figure, so we use the median consumption of the models on this site, ${h.num(wk, 1)} Wh per kilometre.`)
     : m.bereik_min && m.bereik_max && mw

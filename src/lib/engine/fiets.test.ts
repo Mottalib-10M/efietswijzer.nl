@@ -50,7 +50,7 @@ describe('catalogus en duels', () => {
       expect(m.prijs, m.id).toBeGreaterThan(500); expect(m.prijs_max, m.id).toBeGreaterThanOrEqual(m.prijs);
       for (const p of ['', 'klein/']) expect(existsSync(`public/fotos/${p}${m.foto.bestand}`), m.id).toBe(true);
       expect(m.bron).toMatch(/^https:/); expect([...m.wh].sort((a, b) => a - b), m.id).toEqual(m.wh);
-      if (m.pagina) expect(m.angle && m.meer && m.kenmerken, m.id).toBeTruthy();
+      if (m.pagina) expect(m.intro && m.angle && m.meer && m.kenmerken, m.id).toBeTruthy();
       if (m.versies) expect(Math.min(...m.versies.map((v) => v.prijs)), m.id).toBe(m.prijs);
     }
     expect(new Set(MODELLEN.map((m) => m.id)).size).toBe(MODELLEN.length);
