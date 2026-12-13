@@ -631,7 +631,7 @@ T['nl'] = dict(
     </>)}
     {CLARITY_ID && (<><h2>Microsoft Clarity, zonder cookies</h2><p>De stabiliteit van de pagina’s wordt gemeten met Microsoft Clarity in de modus zonder cookies: Clarity plaatst geen cookies, elke paginaweergave krijgt een eenmalige code en de inhoud en uw invoer worden afgeschermd. Wie <code>clarity.ms</code> blokkeert, stopt de meting.</p></>)}
     <h2>Wat u invult</h2>
-    <p>De berekeningen gebeuren in uw browser: wat u invult gaat naar geen enkele server en is weg zodra u de pagina sluit.</p>
+    <p>De berekeningen gebeuren in uw browser: wat u invult gaat naar geen enkele server; uw browser kan het van pagina tot pagina onthouden, en als u de sitegegevens wist, is het weg.</p>
     <p>Vragen: «MAIL». Laatst bijgewerkt: {LAST_UPDATED}.</p>""",
     terms_h2='Persoonsgegevens en cookies',
     terms_sec="""    {GA4_ID ? (<p>Wat u in de rekenhulpen invult, verlaat uw browser niet. De site plaatst cookies voor bezoekersmeting van Google Analytics (<code>_ga</code>, <code>_ga_«ID»</code>, hoogstens 13 maanden), zonder advertenties{CLARITY_ID && '; de stabiliteit van de pagina’s wordt gemeten met Microsoft Clarity, zonder cookies'}. Details, grondslag en bezwaar: <a href={route('privacy', lang)}>privacyverklaring</a> en pagina <a href={route('cookies', lang)}>cookies</a>.</p>) : (<p>Wat u in de rekenhulpen invult, verlaat uw browser niet en de site plaatst geen cookies{CLARITY_ID && '; de stabiliteit van de pagina’s wordt anoniem gemeten met Microsoft Clarity, zonder cookies'}. Zie de <a href={route('privacy', lang)}>privacyverklaring</a> en de pagina <a href={route('cookies', lang)}>cookies</a>.</p>)}""",
