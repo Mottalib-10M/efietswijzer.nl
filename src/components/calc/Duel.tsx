@@ -13,7 +13,7 @@ export function Tegenover({ ms, lang, hrefs, eager = false }: P & { eager?: bool
     <figure key={m.id}>
       <img src={`/fotos/${m.foto.bestand}`} width={900} height={675} alt={`${naam(m)}, ${m.foto.toont[lang]}`} loading={eager ? 'eager' : 'lazy'} decoding="async" />
       <a href={hrefs[m.id]} className="duel-naam">{naam(m)}</a>
-      <span className="duel-prijs">{nl ? 'vanaf' : 'from'} {formatMoney(m.prijs, 0, lang)}</span>
+      <span className="duel-prijs">{m.aanbieding ? (nl ? 'aanbieding' : 'offer') : nl ? 'vanaf' : 'from'} {formatMoney(m.prijs, 0, lang)}</span>
       <figcaption className="mt-1 text-xs text-navy-600">{nl ? 'Foto' : 'Photo'}: <a href={m.foto.pagina} target="_blank" rel="nofollow noopener" className="underline">{m.foto.auteur}</a>, <a href={m.foto.licentie_url} target="_blank" rel="license nofollow noopener" className="underline">{m.foto.licentie}</a></figcaption>
     </figure>
   );
@@ -22,7 +22,7 @@ export function Tegenover({ ms, lang, hrefs, eager = false }: P & { eager?: bool
     : <div className="duel drie">{ms.map(fig)}</div>;
 }
 export function KortOordeel({ ms, lang }: Omit<P, 'hrefs'>) {
-  return <div className="cijferblok"><dl>{winnaars(ms, lang).map((w) => <div key={w.titel}><dt>{w.titel}</dt><dd>{naam(w.m)}<small>{w.detail}</small></dd></div>)}</dl></div>;
+  return <div className="cijferblok"><dl>{winnaars(ms, lang).map((w) => <div key={w.titel}><dt>{w.titel}</dt><dd>{w.wie}<small>{w.detail}</small></dd></div>)}</dl></div>;
 }
 export function Tabel({ ms, lang }: Omit<P, 'hrefs'>) {
   return (

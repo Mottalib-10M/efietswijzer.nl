@@ -40,6 +40,7 @@
     }
    },
    "kinderen": 3,
+   "bereik_gemiddeld": true,
    "kenmerken": {
     "nl": [
      "EPP-bak met driepuntsgordels, tot drie kinderen",
@@ -1195,8 +1196,8 @@
    "model": "CGO009",
    "categorie": "stad",
    "pagina": false,
-   "prijs": 1899,
-   "prijs_max": 1899,
+   "prijs": 1999,
+   "prijs_max": 1999,
    "wh": [
     374
    ],
@@ -1234,8 +1235,8 @@
     "url": "https://www.mantel.com/tenways-cgo009-elektrische-fiets"
    },
    "noot": {
-    "nl": "Prijs van Tenways; overige gegevens van winkelketen Mantel.",
-    "en": "Price from Tenways; other data from the Mantel shop chain."
+    "nl": "Op de leesdatum in de aanbieding voor € 1.899. Prijs van Tenways; overige gegevens van winkelketen Mantel.",
+    "en": "On offer at €1,899 on the date read. Price from Tenways; other data from the Mantel shop chain."
    }
   },
   {
@@ -1244,8 +1245,8 @@
    "model": "AGO T",
    "categorie": "stad",
    "pagina": true,
-   "prijs": 2299,
-   "prijs_max": 2299,
+   "prijs": 2699,
+   "prijs_max": 2699,
    "wh": [
     504
    ],
@@ -1283,8 +1284,8 @@
     "url": "https://www.mantel.com/tenways-ago-t-elektrische-fiets"
    },
    "noot": {
-    "nl": "Prijs van Tenways; overige gegevens van winkelketen Mantel.",
-    "en": "Price from Tenways; other data from the Mantel shop chain."
+    "nl": "Op de leesdatum in de aanbieding voor € 2.299. Prijs van Tenways; overige gegevens van winkelketen Mantel.",
+    "en": "On offer at €2,299 on the date read. Price from Tenways; other data from the Mantel shop chain."
    },
    "kenmerken": {
     "nl": [
@@ -1307,11 +1308,11 @@
    "meer": {
     "nl": [
      "Voor wie is de AGO T bedoeld? Voor wie comfortabel wil fietsen zonder de hoofdprijs te betalen: boodschappen, werk, een middag toeren. Door de lage instap is hij ook geschikt als opstappen moeilijker wordt. Een goedgekeurd ringslot is volgens de ANWB optioneel: reken dat mee. Mantel verkoopt het frame in één maat, voor rijders van 1,65 tot 1,94 meter; bent u kleiner, ga dan eerst zitten voordat u bestelt.",
-     "Let op het gewicht van ruim 31 kilo; de ANWB woog hem zelf. Een trap of een treincoupé is dan geen plezier. De winkelprijs verschilt: wij noemen de prijs op de site van Tenways, winkels zitten soms lager. Vraag wie het onderhoud doet, want de motor komt van Bafang en niet elke werkplaats werkt daarmee. De testers van de ANWB misten verder jasbeschermers en vonden de knopjes op het stuur te simpel; het laswerk en het achterlicht met dagrijverlichting vielen juist goed. De losse accu weegt volgens hen drie kilo, dus die neemt u zonder moeite mee naar boven."
+     "Let op het gewicht van ruim 31 kilo; de ANWB woog hem zelf. Een trap of een treincoupé is dan geen plezier. De prijs wisselt: wij noemen de gewone prijs op de site van Tenways, maar het merk en de winkels geven vaak korting. Vraag wie het onderhoud doet, want de motor komt van Bafang en niet elke werkplaats werkt daarmee. De testers van de ANWB misten verder jasbeschermers en vonden de knopjes op het stuur te simpel; het laswerk en het achterlicht met dagrijverlichting vielen juist goed. De losse accu weegt volgens hen drie kilo, dus die neemt u zonder moeite mee naar boven."
     ],
     "en": [
      "Who is the AGO T for? For people who want to ride in comfort without paying top price: shopping, work, an afternoon out. The low step also suits you if getting on is becoming harder. An approved ring lock is optional according to the ANWB, so budget for one. Mantel sells the frame in a single size, for riders from 1.65 to 1.94 metres; if you are shorter, sit on it before you order.",
-     "Watch the weight of just over 31 kilos, measured by the ANWB itself. Stairs or a train carriage are no fun with that. Shop prices differ: we give the price on the Tenways site, and shops are sometimes lower. Ask who does the servicing, because the motor comes from Bafang and not every workshop handles it. The ANWB testers also missed coat guards and found the handlebar buttons too basic; the welding and the rear light were to their liking. They weighed the loose battery at three kilos, so carrying it upstairs is no trouble."
+     "Watch the weight of just over 31 kilos, measured by the ANWB itself. Stairs or a train carriage are no fun with that. The price moves: we give the normal price on the Tenways site, but the brand and shops often discount it. Ask who does the servicing, because the motor comes from Bafang and not every workshop handles it. The ANWB testers also missed coat guards and found the handlebar buttons too basic; the welding and the rear light were to their liking. They weighed the loose battery at three kilos, so carrying it upstairs is no trouble."
     ]
    },
    "intro": {
@@ -1408,6 +1409,7 @@
      "en": "a black Engwe N1 Pro"
     }
    },
+   "aanbieding": true,
    "noot": {
     "nl": "Verkoopprijs in de eigen webwinkel op de leesdatum, niet de doorgestreepte € 2.899. Accu, gewicht en bereik van de productpagina (Duitse versie).",
     "en": "Selling price in the brand’s own web shop on the date read, not the crossed-out €2,899. Battery, weight and range from the product page (German version)."

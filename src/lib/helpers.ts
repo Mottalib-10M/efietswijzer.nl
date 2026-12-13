@@ -6,6 +6,7 @@ import type { Helpers } from './guide-types';
 import { formatMoney, formatNumber, formatPercent, displayDate } from './format';
 import { tableHtml } from './tableaux';
 import { modelHref } from './catalogus';
+import { bereikTekst } from './vergelijk';
 import { LANG_TAGS } from '../data/site-config';
 export function helpers(lang: Locale): Helpers {
   const eur = (n: number, d = 0) => formatMoney(n, d, lang);
@@ -22,6 +23,6 @@ export function helpers(lang: Locale): Helpers {
     src: (key: SourceKey, text?: string) => `<a href="${P.sources[key].url}" target="_blank" rel="nofollow noopener noreferrer">${text ?? P.sources[key].label[lang]}</a>`,
     modellen: (lijst, caption) => table(
       nl ? ['Model', 'Adviesprijs vanaf', 'Accu', 'Gewicht', 'Bereik (fabrikant)'] : ['Model', 'Price from', 'Battery', 'Weight', 'Range (manufacturer)'],
-      lijst.map((m) => [fiche(m), eur(m.prijs), m.wh.length ? `${m.wh.map((w) => num(w)).join(' / ')} Wh` : '–', m.gewicht ? `${num(m.gewicht, m.gewicht % 1 ? 1 : 0)} kg` : '–', m.bereik_max ? (m.bereik_min ? `${num(m.bereik_min)}–${num(m.bereik_max)} km` : `${nl ? 'tot' : 'up to'} ${num(m.bereik_max)} km`) : '–']), caption),
+      lijst.map((m) => [fiche(m), `${eur(m.prijs)}${m.aanbieding ? (nl ? ' (aanbieding)' : ' (offer)') : ''}`, m.wh.length ? `${m.wh.map((w) => num(w)).join(' / ')} Wh` : '–', m.gewicht ? `${num(m.gewicht, m.gewicht % 1 ? 1 : 0)} kg` : '–', m.bereik_max ? bereikTekst(m, lang) : '–']), caption),
   };
 }

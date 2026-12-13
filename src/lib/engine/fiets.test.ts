@@ -41,7 +41,7 @@ describe('décote, coûts, casque', () => {
   });
 });
 import { MODELLEN } from './params';
-import { winnaar, rijen } from '../vergelijk';
+import { winnaar, winnaars, voorWie, rijen } from '../vergelijk';
 import { DUELS } from '../duels';
 import { existsSync } from 'node:fs';
 describe('catalogus en duels', () => {
@@ -61,5 +61,14 @@ describe('catalogus en duels', () => {
     expect(winnaar([M.model('brompton-electric-g-line'), M.model('heybike-helio-f')], 'gewicht')).toBeNull();
     expect(winnaar([M.model('tern-gsd'), M.model('tern-quick-haul-long')], 'prijs')!.m.id).toBe('tern-quick-haul-long');
     expect(rijen([M.model('ca-go-cs70')], 'nl').find((r) => r[0] === 'Gewicht')![1]).toBe('niet gepubliceerd');
+  });
+  it('raad alleen bij een duidelijk verschil en een passend niveau ; aanbieding nooit tegen gewone prijs', () => {
+    const r = (a: string, b: string) => voorWie([M.model(a), M.model(b)], 'nl').map((x) => x.tekst).join(' ');
+    expect(r('tenways-ago-t', 'tenways-ago-air')).not.toMatch(/ver rijdt|beladen/);
+    expect(r('tern-gsd', 'tern-quick-haul-long')).not.toMatch(/ver rijdt|minder vaak/);
+    expect(r('urban-arrow-family', 'tenways-cargo-one')).not.toMatch(/ver rijdt|minder vaak/);
+    expect(r('vanmoof-s6', 'cowboy-cross')).toMatch(/ver rijdt/);
+    expect(winnaar([M.model('engwe-n1-pro'), M.model('tenways-cgo600-pro')], 'prijs')).toBeNull();
+    expect(winnaars([M.model('tenways-cargo-one'), M.model('urban-arrow-family')], 'nl').some((x) => x.titel === 'Verder')).toBe(false);
   });
 });

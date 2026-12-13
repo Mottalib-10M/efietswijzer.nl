@@ -51,7 +51,9 @@ export function modelTexte(m: Model, lang: 'nl' | 'en', h: Helpers) {
   const description = vul(kern, extra);
   const h1 = nl ? `${n}: prijs, accu en kosten` : `${n}: price, battery and cost`;
   const intro = m.intro![lang];
-  const bereikZin = !m.bereik_min && m.bereik_max
+  const bereikZin = m.bereik_gemiddeld
+    ? (nl ? `${m.merk} noemt gemiddeld ${h.num(m.bereik_max!)} km per volle accu; voor de kosten rekenen wij met het middelste verbruik van de modellen op deze site, ${h.num(wk, 1)} Wh per kilometer.` : `${m.merk} states an average of ${h.num(m.bereik_max!)} km per full battery; for the cost we use the median consumption of the models on this site, ${h.num(wk, 1)} Wh per kilometre.`)
+    : !m.bereik_min && m.bereik_max
     ? (nl ? `${m.merk} noemt een bereik tot ${h.num(m.bereik_max)} km, zonder ondergrens; wij rekenen daarom met het middelste verbruik van de modellen op deze site, ${h.num(wk, 1)} Wh per kilometer.` : `${m.merk} quotes a range of up to ${h.num(m.bereik_max)} km, with no lower figure, so we use the median consumption of the models on this site, ${h.num(wk, 1)} Wh per kilometre.`)
     : m.bereik_min && m.bereik_max && mw
     ? (nl ? `${m.merk} noemt een bereik van ${h.num(m.bereik_min)} tot ${h.num(m.bereik_max)} km; met de grootste accu komt dat neer op ongeveer ${h.num(wk, 1)} Wh per kilometer.` : `${m.merk} gives a range of ${h.num(m.bereik_min)} to ${h.num(m.bereik_max)} km; with the largest battery that works out at about ${h.num(wk, 1)} Wh per kilometre.`)

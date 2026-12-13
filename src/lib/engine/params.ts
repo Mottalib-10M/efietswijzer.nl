@@ -25,6 +25,10 @@ export interface Model {
   gewicht: number | null; gewicht_toelichting: { nl: string; en: string };
   /** Actieradius annoncée par le fabricant (km), null si non publiée. */
   bereik_min: number | null; bereik_max: number | null;
+  /** `bereik_max` est une moyenne pratique et non un maximum : pas de comparaison avec les autres marques. */
+  bereik_gemiddeld?: boolean;
+  /** `prijs` est une offre (aucun tarif normal crédible) : dit à côté du prix, jamais d'écart de prix annoncé. */
+  aanbieding?: boolean;
   kmh: 25 | 45; versnelling: Paar; lage_instap: boolean; kinderen?: number;
   /** Page lue, et son nom quand ce n'est pas la marque (magasin reconnu) ; `bron2` : deuxième page pour les valeurs que la marque ne montre pas. */
   bron: string; bronnaam?: string; bron2?: { naam: string; url: string }; gelezen: string; foto: Foto;

@@ -16,7 +16,7 @@ export const kg = (n: number, l: L) => `${num(n, l, n % 1 ? 1 : 0)} kg`;
 /** Kosten per jaar met hetzelfde voorbeeld voor elk model (kilometers, verzekering en onderhoud van de voorbeeldlezer). */
 export const perJaar = (m: Model, km: number = X.km) => kostenJaar({ prijs: m.prijs, km, whkm: whPerKm(m) ?? mediaanWhKm(), onderhoud: X.onderhoud, verzekeringMaand: X.verzekering }).totaal;
 export const zonderAccu = (m: Model) => /^zonder accu/.test(m.gewicht_toelichting.nl);
-export const bereikTekst = (m: Model, l: L) => (m.bereik_max ? (m.bereik_min ? `${num(m.bereik_min, l)}–${num(m.bereik_max, l)} km` : `${l === 'nl' ? 'tot' : 'up to'} ${num(m.bereik_max, l)} km`) : NP[l]);
+export const bereikTekst = (m: Model, l: L) => (m.bereik_max ? (m.bereik_gemiddeld ? `${l === 'nl' ? 'gemiddeld' : 'on average'} ${num(m.bereik_max, l)} km` : m.bereik_min ? `${num(m.bereik_min, l)}–${num(m.bereik_max, l)} km` : `${l === 'nl' ? 'tot' : 'up to'} ${num(m.bereik_max, l)} km`) : NP[l]);
 
 /** Motornaam in de taal van de pagina : de data zijn Nederlands, alleen de soortnamen worden vertaald. */
 export const motorTekst = (m: Model, l: L) => (l === 'nl' ? m.motor : m.motor.replace('achterwielmotor', 'rear hub motor').replace('voorwielmotor', 'front hub motor').replace('middenmotor', 'mid-drive motor').replace(' of ', ' or '));
@@ -24,7 +24,7 @@ export const motorTekst = (m: Model, l: L) => (l === 'nl' ? m.motor : m.motor.re
 export function rijen(ms: Model[], l: L): Array<[string, ...string[]]> {
   const nl = l === 'nl', r = (k: string, f: (m: Model) => string): [string, ...string[]] => [k, ...ms.map(f)];
   return [
-    r(nl ? 'Adviesprijs vanaf' : 'Recommended price from', (m) => eur(m.prijs, l)),
+    r(nl ? 'Vanafprijs' : 'Price from', (m) => `${eur(m.prijs, l)}${m.aanbieding ? ` (${nl ? 'aanbieding' : 'offer'})` : ''}`),
     r(nl ? 'Duurste uitvoering' : 'Dearest version', (m) => eur(m.prijs_max, l)),
     r(nl ? 'Soort' : 'Type', (m) => SOORTEN[m.categorie].kort[l]),
     r(nl ? 'Accu’s' : 'Batteries', (m) => (m.wh.length ? `${m.wh.map((w) => num(w, l)).join(' / ')} Wh` : NP[l])),
@@ -43,8 +43,8 @@ export function rijen(ms: Model[], l: L): Array<[string, ...string[]]> {
 type KritId = 'prijs' | 'accu' | 'bereik' | 'koppel' | 'gewicht' | 'kinderen';
 type Krit = { id: KritId; wert: (m: Model) => number | null; klein: boolean };
 const KRIT: Krit[] = [
-  { id: 'prijs', wert: (m) => m.prijs, klein: true },
-  { id: 'bereik', wert: (m) => m.bereik_max, klein: false },
+  { id: 'prijs', wert: (m) => (m.aanbieding ? null : m.prijs), klein: true },
+  { id: 'bereik', wert: (m) => (m.bereik_gemiddeld ? null : m.bereik_max), klein: false },
   { id: 'accu', wert: maxWh, klein: false },
   { id: 'koppel', wert: (m) => m.nm, klein: false },
   { id: 'gewicht', wert: (m) => m.gewicht, klein: true },
@@ -59,36 +59,44 @@ export function winnaar(ms: Model[], id: KritId): { m: Model; tweede: Model; ver
   const s = w.sort((a, b) => (k.klein ? a.v! - b.v! : b.v! - a.v!));
   return s[0].v === s[1].v ? null : { m: s[0].m, tweede: s[1].m, verschil: Math.abs(s[1].v! - s[0].v!) };
 }
-const TITEL: Record<KritId, { nl: string; en: string }> = {
-  prijs: { nl: 'Goedkoper', en: 'Cheaper' }, bereik: { nl: 'Verder', en: 'Goes further' }, accu: { nl: 'Grotere accu', en: 'Bigger battery' },
-  koppel: { nl: 'Meer koppel', en: 'More torque' }, gewicht: { nl: 'Lichter', en: 'Lighter' }, kinderen: { nl: 'Meer kinderen', en: 'More children' },
+/** Verschil met de tweede dat nodig is om van een cijfer een raad te maken : 3 % meer bereik maakt geen langeafstandsfiets. */
+const AFSTAND: Record<KritId, number> = { prijs: 0.05, bereik: 0.15, accu: 0.15, koppel: 0.15, gewicht: 0.15, kinderen: 0 };
+export const duidelijk = (w: { m: Model; tweede: Model }, id: KritId) => { const k = KRIT.find((x) => x.id === id)!, a = k.wert(w.m)!, b = k.wert(w.tweede)!; return Math.abs(a - b) / Math.max(a, b) >= AFSTAND[id]; };
+const TITEL: Record<KritId, { nl: string; en: string; gelijk: { nl: string; en: string } }> = {
+  prijs: { nl: 'Goedkoper', en: 'Cheaper', gelijk: { nl: 'Prijs', en: 'Price' } }, bereik: { nl: 'Verder', en: 'Goes further', gelijk: { nl: 'Bereik', en: 'Range' } }, accu: { nl: 'Grotere accu', en: 'Bigger battery', gelijk: { nl: 'Accu', en: 'Battery' } },
+  koppel: { nl: 'Meer koppel', en: 'More torque', gelijk: { nl: 'Koppel', en: 'Torque' } }, gewicht: { nl: 'Lichter', en: 'Lighter', gelijk: { nl: 'Gewicht', en: 'Weight' } }, kinderen: { nl: 'Meer kinderen', en: 'More children', gelijk: { nl: 'Kinderen', en: 'Children' } },
 };
-/** Kort oordeel als tegels : per punt het model dat vooraan staat en het verschil. */
-export function winnaars(ms: Model[], l: L): Array<{ titel: string; m: Model; detail: string }> {
+/** Kort oordeel als tegels : per punt het model dat duidelijk vooraan staat, of « bijna gelijk » met beide waarden. */
+export function winnaars(ms: Model[], l: L): Array<{ titel: string; wie: string; detail: string }> {
   const nl = l === 'nl';
-  return KRIT.flatMap(({ id }) => {
-    const w = winnaar(ms, id); if (!w) return [];
-    const m = w.m, t = w.tweede;
-    const d = { prijs: () => `${eur(w.verschil, l)} ${nl ? 'minder' : 'less'}`, bereik: () => `${num(m.bereik_max!, l)} ${nl ? 'tegen' : 'against'} ${num(t.bereik_max!, l)} km`, accu: () => `${num(maxWh(m)!, l)} ${nl ? 'tegen' : 'against'} ${num(maxWh(t)!, l)} Wh`, koppel: () => `${num(m.nm!, l)} ${nl ? 'tegen' : 'against'} ${num(t.nm!, l)} Nm`, gewicht: () => `${kg(w.verschil, l)} ${nl ? 'minder' : 'less'}`, kinderen: () => `${num(m.kinderen!, l)} ${nl ? 'tegen' : 'against'} ${num(t.kinderen!, l)}` }[id]();
-    return [{ titel: TITEL[id][l], m, detail: d }];
+  return KRIT.flatMap(({ id, wert }) => {
+    const w = winnaar(ms, id);
+    if (!w) { const v = ms.map(wert); return id !== 'kinderen' && v[0] !== null && new Set(v).size === 1 ? [{ titel: TITEL[id].gelijk[l], wie: nl ? 'gelijk' : 'the same', detail: waarde[id](v[0], l) }] : []; }
+    const a = wert(w.m)!, b = wert(w.tweede)!, d = duidelijk(w, id), paar = `${waarde[id](a, l)} ${nl ? 'tegen' : 'against'} ${waarde[id](b, l)}`;
+    return [{ titel: d ? TITEL[id][l] : TITEL[id].gelijk[l], wie: d ? naam(w.m) : nl ? 'bijna gelijk' : 'nearly the same', detail: d && id === 'prijs' ? `${eur(w.verschil, l)} ${nl ? 'minder' : 'less'}` : paar }];
   });
 }
-const PROFIEL: Record<KritId, { nl: string; en: string }> = {
-  prijs: { nl: 'de aankoopprijs het zwaarst weegt', en: 'the purchase price weighs most' },
-  bereik: { nl: 'u ver rijdt zonder tussendoor te laden', en: 'you ride far without charging in between' },
-  accu: { nl: 'u weinig wilt laden', en: 'you want to charge less often' },
-  koppel: { nl: 'u vaak beladen of bergop wegrijdt', en: 'you often pull away loaded or uphill' },
-  gewicht: { nl: 'u de fiets moet tillen of in een krappe stalling duwt', en: 'you have to lift the bike or push it into a tight shed' },
-  kinderen: { nl: 'er meer kinderen mee moeten', en: 'more children have to come along' },
-};
-/** « Voor wie » : elk model met de punten waarop het vooraan staat. */
+const waarde: Record<KritId, (n: number, l: L) => string> = { prijs: eur, bereik: (n, l) => `${num(n, l)} km`, accu: (n, l) => `${num(n, l)} Wh`, koppel: (n, l) => `${num(n, l)} Nm`, gewicht: kg, kinderen: (n, l) => num(n, l) };
+/** Raad bij een punt. Alleen bij een duidelijk verschil, en in woorden die bij het niveau passen : « ver » pas vanaf 100 km,
+ *  « tillen » tot 25 kg, « beladen of bergop » vanaf 60 Nm. Een grotere accu telt alleen als het bereik niet te vergelijken is. */
+function raad(ms: Model[], id: KritId, m: Model, l: L): string | null {
+  const w = winnaar(ms, id), nl = l === 'nl';
+  if (w?.m.id !== m.id || !duidelijk(w, id)) return null;
+  if (id === 'prijs') return nl ? 'de aankoopprijs het zwaarst weegt' : 'the purchase price weighs most';
+  if (id === 'bereik') return m.bereik_max! >= 100 ? (nl ? 'u ver rijdt zonder tussendoor te laden' : 'you ride far without charging in between') : (nl ? 'u minder vaak wilt laden' : 'you want to charge less often');
+  if (id === 'accu') return ms.every((x) => x.bereik_max && !x.bereik_gemiddeld) ? null : (nl ? 'u een grotere accu belangrijk vindt' : 'a larger battery matters to you');
+  if (id === 'koppel') return m.nm! >= 60 ? (nl ? 'u vaak beladen of bergop wegrijdt' : 'you often pull away loaded or uphill') : null;
+  if (id === 'gewicht') return m.gewicht! <= 25 ? (nl ? 'u de fiets geregeld moet tillen' : 'you regularly have to lift the bike') : (nl ? 'u hem vaak over een drempel of stoep duwt' : 'you often push it over a doorstep or kerb');
+  return nl ? 'er meer kinderen mee moeten' : 'more children have to come along';
+}
+/** « Voor wie » : elk model met de punten waarop het duidelijk vooraan staat. */
 export function voorWie(ms: Model[], l: L): Array<{ m: Model; tekst: string }> {
   const en = l === 'en';
   return ms.map((m) => {
-    const p = KRIT.filter((k) => winnaar(ms, k.id)?.m.id === m.id).map((k) => PROFIEL[k.id][l]);
+    const p = KRIT.map((k) => raad(ms, k.id, m, l)).filter((x): x is string => x !== null);
     return { m, tekst: p.length
       ? `${en ? 'fits better if' : 'past beter als'} ${p.length > 1 ? `${p.slice(0, -1).join(', ')} ${en ? 'and' : 'en'} ${p[p.length - 1]}` : p[0]}.`
-      : (en ? 'leads on none of these figures; equipment, a test ride and the dealer nearby then decide.' : 'staat op geen van deze cijfers vooraan; dan beslissen uitrusting, proefrit en een dealer in de buurt.') };
+      : (en ? 'is not clearly ahead on any of these figures; equipment, a test ride and the dealer nearby then decide.' : 'staat op geen van deze cijfers duidelijk vooraan; dan beslissen uitrusting, proefrit en een dealer in de buurt.') };
   });
 }
 /** Waar geen oordeel mogelijk is, en waarom. */
@@ -97,6 +105,8 @@ export function zonderOordeel(ms: Model[], l: L): string[] {
   return KRIT.flatMap((k) => {
     const mist = ms.filter((m) => k.wert(m) === null);
     if (k.id === 'kinderen' && mist.length === ms.length) return [];
+    if (mist.length && k.id === 'prijs') return [nl ? `Geen oordeel over prijs: van de ${mist.map(naam).join(' en de ')} kennen wij alleen een aanbieding.` : `No verdict on price: for the ${mist.map(naam).join(' and the ')} we only have an offer.`];
+    if (mist.some((m) => m.bereik_gemiddeld) && k.id === 'bereik') return [nl ? `Geen oordeel over bereik: de ${mist.filter((m) => m.bereik_gemiddeld).map(naam).join(' en ')} noemt een gemiddelde, andere merken een maximum.` : `No verdict on range: the ${mist.filter((m) => m.bereik_gemiddeld).map(naam).join(' and ')} states an average, other brands a maximum.`];
     if (mist.length) return [nl ? `Geen oordeel over ${N[k.id]}: ${mist.map(naam).join(' en ')} ${mist.length > 1 ? 'publiceren' : 'publiceert'} dat niet.` : `No verdict on ${N[k.id]}: not published for the ${mist.map(naam).join(' and the ')}.`];
     if (k.id === 'gewicht' && new Set(ms.map(zonderAccu)).size > 1) return [nl ? 'Geen oordeel over gewicht: het ene merk weegt met accu of zegt het niet, het andere zonder.' : 'No verdict on weight: one brand weighs with the battery or does not say, the other without.'];
     return [];

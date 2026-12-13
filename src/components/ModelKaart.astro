@@ -21,7 +21,7 @@ const wh = maxWh(m);
   <img class="kaart-foto" src={`/fotos/klein/${m.foto.bestand}`} srcset={`/fotos/klein/${m.foto.bestand} 450w, /fotos/${m.foto.bestand} 900w`} sizes="(max-width: 900px) 46vw, 280px" width="450" height="338" alt={`${naam(m)}, ${m.foto.toont[lang]}`} loading={eager ? 'eager' : 'lazy'} decoding="async" />
   <span class="kaart-merk">{m.merk}</span>
   <h3 class="kaart-naam">{m.model}</h3>
-  <span class="kaart-prijs"><small>{nl ? 'vanaf' : 'from'}</small> {formatMoney(m.prijs, 0, lang)}</span>
+  <span class="kaart-prijs"><small>{m.aanbieding ? (nl ? 'aanbieding' : 'offer') : nl ? 'vanaf' : 'from'}</small> {formatMoney(m.prijs, 0, lang)}</span>
   <span class="kaart-cijfers"><span>{wh ? <Fragment><b>{num(wh)} Wh</b><small>{nl ? 'accu' : 'battery'}</small></Fragment> : m.bereik_max ? <Fragment><b>{num(m.bereik_max)} km</b><small>{nl ? 'bereik' : 'range'}</small></Fragment> : <small>{nl ? 'accu niet gepubliceerd' : 'battery not published'}</small>}</span><span>{m.gewicht ? <Fragment><b>{kg(Math.round(m.gewicht), lang)}</b><small>{nl ? 'gewicht' : 'weight'}</small></Fragment> : <small>{nl ? 'gewicht niet gepubliceerd' : 'weight not published'}</small>}</span></span>
   <span class="kaart-soort">{SOORTEN[m.categorie].kort[lang]}</span>
   {open && (
