@@ -22,7 +22,7 @@ const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ n
 const alle = route('beste-elektrische-fiets', lang), duel = route('elektrische-fiets-vergelijken', lang);
 /** Bekendste : merken en soorten met het hoogste zoekvolume (Keyword Planner, 12-12-2026), met een foto in het overzicht. */
 const BEKEND = ['urban-arrow-family', 'vanmoof-s6', 'gazelle-makki-load', 'brekr-f250', 'tenways-cgo600-pro', 'cowboy-cross', 'lovens-explorer', 'tern-gsd'].map(model);
-const GOEDKOOP = [...MODELLEN].sort((a, b) => a.prijs - b.prijs).filter((m) => !BEKEND.includes(m)).slice(0, 4);
+const GOEDKOOP = [...MODELLEN].sort((a, b) => a.prijs - b.prijs).slice(0, 4);
 const zoek = [...MODELLEN].sort((a, b) => naam(a).localeCompare(naam(b), 'nl'));
 const ingang: Array<[string, string]> = [
   [`${alle}?max=2500`, nl ? `Tot ${H.eur(2500)}` : `Up to ${H.eur(2500)}`], [`${alle}?max=4000`, nl ? `Tot ${H.eur(4000)}` : `Up to ${H.eur(4000)}`],

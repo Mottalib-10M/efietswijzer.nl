@@ -25,12 +25,12 @@ export function rijen(ms: Model[], l: L): Array<[string, ...string[]]> {
   const nl = l === 'nl', r = (k: string, f: (m: Model) => string): [string, ...string[]] => [k, ...ms.map(f)];
   return [
     r(nl ? 'Vanafprijs' : 'Price from', (m) => `${eur(m.prijs, l)}${m.aanbieding ? ` (${nl ? 'aanbieding' : 'offer'})` : ''}`),
-    r(nl ? 'Duurste uitvoering' : 'Dearest version', (m) => eur(m.prijs_max, l)),
+    ...(ms.some((m) => m.prijs_max > m.prijs) ? [r(nl ? 'Duurste uitvoering' : 'Dearest version', (m) => (m.prijs_max > m.prijs ? eur(m.prijs_max, l) : '–'))] : []),
     r(nl ? 'Soort' : 'Type', (m) => SOORTEN[m.categorie].kort[l]),
     r(nl ? 'Accu’s' : 'Batteries', (m) => (m.wh.length ? `${m.wh.map((w) => num(w, l)).join(' / ')} Wh` : NP[l])),
     r(nl ? 'Bereik volgens de fabrikant' : 'Range the maker states', (m) => bereikTekst(m, l)),
     r('Motor', (m) => motorTekst(m, l) || NP[l]),
-    r(nl ? 'Koppel' : 'Torque', (m) => (m.nm ? `${num(m.nm, l)} Nm` : NP[l])),
+    r(nl ? 'Koppel (trekkracht bij wegrijden)' : 'Torque (pull when starting off)', (m) => (m.nm ? `${num(m.nm, l)} Nm` : NP[l])),
     r(nl ? 'Versnellingen' : 'Gears', (m) => m.versnelling[l]),
     r(nl ? 'Gewicht' : 'Weight', (m) => (m.gewicht ? `${kg(m.gewicht, l)} (${m.gewicht_toelichting[l]})` : NP[l])),
     r(nl ? 'Kinderen volgens de fabrikant' : 'Children, as the maker states', (m) => (m.kinderen ? num(m.kinderen, l) : NP[l])),
@@ -125,9 +125,9 @@ export function punten(m: Model, alle: Model[], l: L): Array<{ plus: boolean; te
     const w = groep.filter((o) => k.id !== 'gewicht' || zonderAccu(o) === zonderAccu(m)).map(k.wert).filter((x): x is number => x !== null);
     if (w.length < 3) return [];
     const beter = w.filter((x) => (k.klein ? x < v : x > v)).length, slechter = w.filter((x) => (k.klein ? x > v : x < v)).length;
-    const derde = Math.ceil(w.length / 3);
-    if (beter < derde && slechter > 0) return [{ plus: true, tekst: `${F[k.id](m)}, ${nl ? `${beter + 1}e van ${w.length}` : `no. ${beter + 1} of ${w.length}`}` }];
-    if (slechter < derde && beter > 0) return [{ plus: false, tekst: `${F[k.id](m)}, ${nl ? `${beter + 1}e van ${w.length}` : `no. ${beter + 1} of ${w.length}`}` }];
+    const derde = Math.ceil(w.length / 3), uitleg = k.id === 'prijs' && groep.some((o) => o.aanbieding) ? (nl ? ', actieprijzen niet meegeteld' : ', offers not counted') : '';
+    if (beter < derde && slechter > 0) return [{ plus: true, tekst: `${F[k.id](m)}, ${nl ? `${beter + 1}e van ${w.length}` : `no. ${beter + 1} of ${w.length}`}${uitleg}` }];
+    if (slechter < derde && beter > 0) return [{ plus: false, tekst: `${F[k.id](m)}, ${nl ? `${beter + 1}e van ${w.length}` : `no. ${beter + 1} of ${w.length}`}${uitleg}` }];
     return [];
   });
 }

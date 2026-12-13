@@ -30,11 +30,11 @@ const mw = M.maxWh(m), NG = nl ? 'niet gepubliceerd' : 'not published';
 const kern: Array<[string, string]> = [[nl ? 'Vanafprijs' : 'Price from', H.eur(m.prijs)], m.wh.length || !m.bereik_max ? [nl ? 'Accu' : 'Battery', mw ? `${H.num(m.wh[0])} Wh` : NG] : [nl ? 'Gemiddeld bereik' : 'Average range', `${H.num(m.bereik_max)} km`], [nl ? 'Gewicht' : 'Weight', m.gewicht ? kg(m.gewicht, lang) : NG],
   [nl ? 'Bereik' : 'Range', m.bereik_max ? bereikTekst(m, lang) : NG], [nl ? 'Koppel' : 'Torque', m.nm ? `${H.num(m.nm)} Nm` : NG], m.kinderen ? [nl ? 'Kinderen' : 'Children', H.num(m.kinderen)] : [nl ? 'Soort' : 'Type', SOORTEN[m.categorie].kort[lang]]];
 /** Voorgerekend met de voorbeeldlezer, geen rekenhulp : wat de fiets kost, zelf gekocht of via de werkgever. */
-const voor: Array<[string, string, string]> = [
-  [nl ? 'Kosten per jaar' : 'Cost a year', H.eur(k.totaal), nl ? `bij ${H.num(X.km)} km, waarvan ${H.eur(k.afschrijving)} waardeverlies` : `at ${H.num(X.km)} km, of which ${H.eur(k.afschrijving)} loss of value`],
-  [nl ? 'Fiets van de zaak, ook privé' : 'Company bike, private use too', `${H.eur(zaak.perMaand, 2)} ${nl ? 'per maand' : 'a month'}`, nl ? `belasting bij ${H.eur(X.loon)} bruto per jaar` : `tax at ${H.eur(X.loon)} gross a year`],
-  [nl ? 'Stroom per jaar' : 'Electricity a year', H.eur(k.stroom), nl ? 'tegen de CBS-prijs' : 'at the CBS price'],
-  [nl ? 'Waard na drie jaar' : 'Worth after three years', H.eur(M.waardeNa(m.prijs, 3)), nl ? 'afschrijving volgens de ANWB' : 'ANWB depreciation'],
+const voor: Array<[string, string, boolean?]> = [
+  [nl ? `Zelf kopen, per jaar bij ${H.num(X.km)} km` : `Buying it yourself, a year at ${H.num(X.km)} km`, H.eur(k.totaal), true],
+  [nl ? 'Waardeverlies, eerste drie jaar' : 'Loss of value, first three years', H.eur(k.afschrijving)], [nl ? 'Onderhoud en verzekering' : 'Upkeep and insurance', H.eur(k.onderhoud + k.verzekering)],
+  [nl ? 'Opzij voor een nieuwe accu' : 'Set aside for a new battery', H.eur(k.accu)], [nl ? 'Stroom' : 'Electricity', H.eur(k.stroom)],
+  [nl ? `Via uw werkgever en ook privé: extra belasting per maand bij ${H.eur(X.loon)} bruto per jaar` : `Through your employer, private use too: extra tax a month at ${H.eur(X.loon)} gross a year`, H.eur(zaak.perMaand, 2), true],
 ];
 const verwant = ['elektrische-fiets-kosten', 'fiets-van-de-zaak', m.categorie === 'bakfiets' ? 'elektrische-bakfiets' : m.categorie === 'vouwfiets' ? 'elektrische-vouwfiets' : m.categorie === 'fatbike' ? 'fatbike' : 'beste-elektrische-fiets'].map((id) => ({ href: route(id, lang), name: pageById(id)![lang].nav, description: pageById(id)![lang].card }));
 const st = punten(m, MODELLEN, lang), duels = duelsMet(m.id);
@@ -63,7 +63,8 @@ const jsonLd = [webPageSchema({ name: x.h1, description: x.description, path, la
   </div>
   <div data-chrome><Clamp text={x.resume.replace(/<!--\/?ex-->/g, '')} lang={lang} id={`clamp-${m.id}`} sentences={2} class="mt-6 border-t border-navy-200 pt-4" /></div>
   <section class="mt-8"><h2 class="mb-2 text-2xl font-bold text-navy-900">{nl ? 'Voorgerekend: zelf kopen of via de werkgever' : 'Worked out: buy it yourself or through your employer'}</h2>
-    <div class="cijferblok"><dl>{voor.map(([a, b, c]) => <div><dt>{a}</dt><dd>{b}<small>{c}</small></dd></div>)}</dl><p class="mt-3 text-sm"><a href={route('elektrische-fiets-kosten', lang)} class="text-accent-700 underline">{nl ? 'Met uw kilometers' : 'With your kilometres'}</a> · <a href={route('fiets-van-de-zaak', lang)} class="text-accent-700 underline">{nl ? 'Met uw loon' : 'With your salary'}</a></p></div>
+    <table class="steektabel"><tbody>{voor.map(([a, b, vet]) => <tr class={vet ? 'som' : undefined}><th scope="row">{a}</th><td>{b}</td></tr>)}</tbody></table>
+    <p class="mt-3 flex flex-wrap gap-2"><a href={route('fiets-van-de-zaak', lang)} class="knop">{nl ? 'Reken met uw eigen loon' : 'Use your own salary'}</a><a href={route('elektrische-fiets-kosten', lang)} class="knop">{nl ? 'Reken met uw kilometers' : 'Use your own kilometres'}</a></p>
   </section>
   <section class="mt-8"><h2 class="mb-2 text-2xl font-bold text-navy-900">{nl ? `Alle gegevens, ${gelezen}` : `All data, ${gelezen}`}</h2>
     <table class="steektabel"><tbody>{gegevens(m, lang).map(([a, b]) => <tr><th scope="row">{a}</th><td class={ontbreekt(b, lang) ? 'np' : undefined}>{b}</td></tr>)}</tbody></table>

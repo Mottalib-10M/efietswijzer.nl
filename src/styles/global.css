@@ -194,6 +194,9 @@ main td[data-long] { text-align: left; }
   .zoekbalk { display: flex; gap: 8px; } .zoekbalk select { flex: 1; min-width: 0; } .zoekbalk button { border-radius: 8px; background: var(--color-accent-600); color: #fff; font-weight: 700; padding: 0 22px; min-height: 48px; cursor: pointer; } .zoekbalk button:hover { background: var(--color-accent-700); }
   .filterbalk { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 12px; align-items: end; } .filterbalk label { font-size: 13px; font-weight: 600; color: var(--color-navy-800); }
   .filterbalk:has(.breed) { grid-template-columns: repeat(4, minmax(0, 1fr)); } .filterbalk .breed { grid-column: span 2; }
+  .steektabel tr.som :is(th, td) { font-weight: 700; color: var(--color-navy-900); background: var(--color-accent-50); } .steektabel tr.som td { font-size: 1.1rem; }
+  .knop { border: 1px solid var(--color-accent-500); border-radius: 8px; padding: 9px 14px; font-weight: 700; color: var(--color-accent-600); text-decoration: none; }
+  .toon-knop { display: none; }
   .filter-knop { display: none; } .filter-meer { display: contents; }
   .meer-knop { display: block; width: 100%; margin-top: 14px; border: 1px solid var(--color-accent-500); border-radius: 10px; padding: 12px; font-weight: 700; color: var(--color-accent-600); background: #fff; text-align: center; cursor: pointer; text-decoration: none; } .meer-knop[hidden] { display: none; }
   .duel { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 16px; align-items: start; } .duel.drie { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -207,7 +210,7 @@ main td[data-long] { text-align: left; }
   .voor-wie { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; } .voor-wie.drie { grid-template-columns: repeat(3, minmax(0, 1fr)); } .voor-wie li { border: 1px solid var(--color-navy-200); border-radius: 10px; padding: 14px 16px; text-align: center; }
   main table.vgl { display: block; width: 100%; max-width: 900px; margin-inline: auto; font-size: 15px; } .vgl :is(thead, tbody) { display: block; width: 100%; }
   .vgl tr { display: grid; align-items: center; gap: 2px 16px; border-bottom: 1px solid var(--color-navy-200); padding: 10px 0; } .vgl.twee tr { grid-template-columns: repeat(3, minmax(0, 1fr)); } .vgl.drie tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  main table.vgl :is(th, td), main table.vgl td[data-long] { display: block; padding: 0; border: 0; text-align: center; background: none; overflow-wrap: anywhere; } .vgl td { font-weight: 600; } .vgl tbody th { font-weight: 500; font-size: 14px; color: var(--color-navy-700); } .vgl thead th { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 700; color: var(--color-navy-900); } .vgl td.np { font-weight: 400; font-style: italic; color: var(--color-navy-600); }
+  main table.vgl :is(th, td), main table.vgl td[data-long] { display: block; padding: 0; border: 0; text-align: center !important; background: none; overflow-wrap: anywhere; } .vgl td { font-weight: 600; } .vgl tbody th { font-weight: 500; font-size: 14px; color: var(--color-navy-700); } .vgl thead th { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 700; color: var(--color-navy-900); } .vgl td.np { font-weight: 400; font-style: italic; color: var(--color-navy-600); }
   .vgl.twee tr > :nth-child(1) { order: 2; } .vgl.twee tr > :nth-child(2) { order: 1; } .vgl.twee tr > :nth-child(3) { order: 3; }
   .vgl.drie tr > :first-child { grid-column: 1 / -1; } .vgl.drie thead tr > :first-child { display: none; }
   main .steektabel:not(.empile) { display: table; width: 100%; }
@@ -226,7 +229,7 @@ main td[data-long] { text-align: left; }
     .kaart-naam { font-size: 1.02rem; } .kaart-cijfers { gap: 4px; } .kaart-cijfers b { font-size: 13px; } .kaart-cijfers small { font-size: 11px; }
     .kaarten.kort > :nth-child(n+5), .duos.kort > :nth-child(n+5) { display: none; }
     .tegel strong { font-size: 15px; } .filterbalk, .filterbalk:has(.breed) { grid-template-columns: minmax(0, 1fr) auto; } .filterbalk .breed, .filter-meer { grid-column: 1 / -1; }
-    .filter-knop { display: block; border: 1px solid var(--color-accent-500); border-radius: 8px; background: #fff; padding: 9px 14px; font-weight: 700; color: var(--color-accent-600); } .filter-meer { display: none; } .filter-meer.open { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .filter-knop { display: block; border: 1px solid var(--color-accent-500); border-radius: 8px; background: #fff; padding: 9px 14px; font-weight: 700; color: var(--color-accent-600); } .toon-knop { display: block; border-radius: 8px; padding: 12px; background: var(--color-accent-600); color: #fff; font-weight: 700; } .filter-meer { display: none; } .filter-meer.open { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
     .duel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; } .duel-of { display: none; } .duel.drie { gap: 6px; } .duel-naam { font-size: 1.02rem; } .duel.drie .duel-naam { font-size: .9rem; }
     .steektabel { font-size: 13px; } .steektabel :is(th, td) { padding: .5em .4em; }
   }

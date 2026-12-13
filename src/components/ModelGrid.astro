@@ -2,9 +2,9 @@
 /** Het overzicht : fotokaarten met zoeken, filters (merk, soort, budget, bereik, kinderen) en sorteren. Zonder JavaScript staan
  *  alle kaarten er. De filters lezen de adresregel (?soort=, ?max=, ?merk=, ?zoek=), zodat de startpagina ernaartoe kan linken. */
 import { MODELLEN, type Model } from '../lib/engine/params';
-import type { Locale } from '../i18n/routes';
+import { route, type Locale } from '../i18n/routes';
 import ModelKaart from './ModelKaart.astro';
-import { SOORTEN, CATEGORIEEN } from '../lib/soorten';
+import { SOORTEN, CATEGORIEEN, ONTBREEKT } from '../lib/soorten';
 import { formatMoney, formatNumber } from '../lib/format';
 interface Props { lang: Locale; lijst?: Model[]; zoek?: boolean; /** Onder een rekenhulp : het resultaat van de pagina is dan dat van de rekenhulp. */ bijlage?: boolean }
 const { lang, lijst = MODELLEN, zoek = false, bijlage = false } = Astro.props;
@@ -20,14 +20,14 @@ const veld = 'keuzelijst mt-1 block w-full rounded-lg border border-navy-300 bg-
 const STAP = 24;
 ---
 <div data-catalogus>
-  <form data-filter class="filterbalk" onsubmit="return false" aria-label={nl ? 'Modellen filteren en sorteren' : 'Filter and sort the models'}>
+  <form data-filter data-duelpagina={route('elektrische-fiets-vergelijken', lang)} class="filterbalk" onsubmit="return false" aria-label={nl ? 'Modellen filteren en sorteren' : 'Filter and sort the models'}>
     {zoek && <label class="breed">{nl ? 'Zoek een model' : 'Search a model'}<input data-f="zoek" type="search" autocomplete="off" placeholder={nl ? 'bijv. Urban Arrow' : 'e.g. Urban Arrow'} class={veld.replace('keuzelijst ', '')} /></label>}
     <label>{nl ? 'Sorteren op' : 'Sort by'}<select data-f="sort" class={veld}>
-      <option value="prijs">{nl ? 'Prijs, laagste eerst' : 'Price, lowest first'}</option>
-      <option value="-prijs">{nl ? 'Prijs, hoogste eerst' : 'Price, highest first'}</option>
-      <option value="-bereik">{nl ? 'Bereik, verste eerst' : 'Range, longest first'}</option>
-      <option value="-accu">{nl ? 'Accu, grootste eerst' : 'Battery, largest first'}</option>
-      <option value="gewicht">{nl ? 'Gewicht, lichtste eerst' : 'Weight, lightest first'}</option>
+      <option value="prijs">{nl ? 'Laagste prijs' : 'Lowest price'}</option>
+      <option value="-prijs">{nl ? 'Hoogste prijs' : 'Highest price'}</option>
+      <option value="-bereik">{nl ? 'Grootste bereik' : 'Longest range'}</option>
+      <option value="-accu">{nl ? 'Grootste accu' : 'Largest battery'}</option>
+      <option value="gewicht">{nl ? 'Lichtste fiets' : 'Lightest bike'}</option>
     </select></label>
     {/* Telefoon : deze filters zitten in een vak dat pas de knop opent (CSS .filter-meer). */}
     <button type="button" class="filter-knop" data-filter-knop aria-expanded="false">Filters<span data-filter-aantal></span></button>
@@ -37,9 +37,13 @@ const STAP = 24;
     {BUDGET.length > 0 && <label>{nl ? 'Budget' : 'Budget'}<select data-f="max" class={veld}><option value="">{nl ? 'Elke prijs' : 'Any price'}</option>{BUDGET.map((g) => <option value={g}>{nl ? 'tot' : 'up to'} {formatMoney(g, 0, lang)}</option>)}</select></label>}
     {BEREIK.length > 0 && <label>{nl ? 'Bereik volgens fabrikant' : 'Range the maker states'}<select data-f="bereik" class={veld}><option value="">{nl ? 'Maakt niet uit' : 'Any'}</option>{BEREIK.map((g) => <option value={g}>{nl ? 'minstens' : 'at least'} {formatNumber(g, 0, lang)} km</option>)}</select></label>}
     {KIND.length > 0 && <label>{nl ? 'Kinderen mee' : 'Children on board'}<select data-f="kinderen" class={veld}><option value="">{nl ? 'Maakt niet uit' : 'Any'}</option>{KIND.map((g) => <option value={g}>{nl ? 'minstens' : 'at least'} {g}</option>)}</select></label>}
+    <button type="button" class="toon-knop" data-toon>{nl ? 'Toon' : 'Show'} <span data-aantal-knop>{ms.length}</span> {nl ? 'fietsen' : 'bikes'}</button>
     </div>
   </form>
-  <div data-resultat={bijlage ? undefined : ''} aria-live="polite"><p class="mt-3 text-sm font-semibold text-navy-900"><span data-aantal>{ms.length}</span> {nl ? (ms.length === 1 ? 'model' : 'modellen') : (ms.length === 1 ? 'model' : 'models')}</p></div>
+  <div data-resultat={bijlage ? undefined : ''} aria-live="polite"><p class="mt-3 text-sm font-semibold text-navy-900"><span data-aantal>{ms.length}</span> {nl ? (ms.length === 1 ? 'model' : 'modellen') : (ms.length === 1 ? 'model' : 'models')}</p>
+    <p data-onbekend hidden class="mt-1 text-sm text-navy-700">{nl ? 'Niet getoond omdat het merk het niet opgeeft' : 'Not shown because the brand does not state it'}: <span></span>.</p>
+    {zoek && <p class="mt-1 text-sm text-navy-700">{nl ? 'Niet alle merken staan erin: van Gazelle alleen de bakfiets, en' : 'Not every brand is included: for Gazelle only the cargo bike, and'} {ONTBREEKT.slice(0, 5).join(', ')} {nl ? 'ontbreken.' : 'are missing.'} <a href={route('method', lang)} class="underline">{nl ? 'Waarom' : 'Why'}</a></p>}
+    <a data-duel hidden class="meer-knop" href="">{nl ? 'Vergelijk deze' : 'Compare these'} <span></span> {nl ? 'fietsen' : 'bikes'}</a></div>
   <div class="kaarten vol mt-2" data-kaarten data-stap={STAP}>{ms.map((m, i) => <ModelKaart m={m} lang={lang} vol eager={i < 2} />)}</div>
   <dialog class="fiets-venster" data-venster aria-labelledby="venster-naam"><button type="button" class="venster-dicht" data-dicht aria-label={nl ? 'Sluiten' : 'Close'}>×</button><div data-inhoud></div></dialog>
   <button type="button" class="meer-knop" data-meer hidden>{nl ? 'Toon meer modellen' : 'Show more models'}</button>
@@ -51,6 +55,7 @@ const STAP = 24;
     const meer = w.querySelector<HTMLButtonElement>('[data-meer]')!, leeg = w.querySelector<HTMLElement>('[data-leeg]')!, aantal = w.querySelector<HTMLElement>('[data-aantal]')!;
     const knop = w.querySelector<HTMLButtonElement>('[data-filter-knop]')!, vak = w.querySelector<HTMLElement>('[data-filter-meer]')!, teller = w.querySelector<HTMLElement>('[data-filter-aantal]')!;
     knop.addEventListener('click', () => knop.setAttribute('aria-expanded', String(vak.classList.toggle('open'))));
+    w.querySelector('[data-toon]')!.addEventListener('click', () => { vak.classList.remove('open'); knop.setAttribute('aria-expanded', 'false'); aantal.scrollIntoView({ block: 'center' }); });
     const el = (k: string) => f.querySelector<HTMLSelectElement | HTMLInputElement>(`[data-f="${k}"]`);
     const v = (k: string) => el(k)?.value ?? '';
     const kaal = (x: string) => x.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
@@ -60,14 +65,20 @@ const STAP = 24;
       const s = v('sort') || 'prijs', af = s.startsWith('-'), k = s.replace('-', ''), zoek = kaal(v('zoek'));
       const ks = [...grid.children] as HTMLElement[];
       ks.sort((a, b) => (Number(a.dataset[k]) - Number(b.dataset[k])) * (af ? -1 : 1)).forEach((x) => grid.appendChild(x));
-      let n = 0;
+      let n = 0; const past: string[] = [], onbekend: string[] = [];
       for (const x of ks) {
         const d = x.dataset;
-        const ok = (!v('merk') || d.merk === v('merk')) && (!v('soort') || d.soort === v('soort')) && (!v('max') || Number(d.prijs) <= Number(v('max'))) && Number(d.bereik) >= Number(v('bereik') || 0) && Number(d.kinderen) >= Number(v('kinderen') || 0) && (!zoek || kaal(d.naam!).includes(zoek));
+        const rest = (!v('merk') || d.merk === v('merk')) && (!v('soort') || d.soort === v('soort')) && (!v('max') || Number(d.prijs) <= Number(v('max'))) && (!zoek || kaal(d.naam!).includes(zoek));
+        const eis = (k: 'bereik' | 'kinderen') => Number(d[k]) >= Number(v(k) || 0), mist = (k: 'bereik' | 'kinderen') => !!v(k) && d[k] === '0';
+        const ok = rest && eis('bereik') && eis('kinderen');
+        if (ok) past.push(d.id!); else if (rest && (mist('bereik') || mist('kinderen')) && (mist('bereik') || eis('bereik')) && (mist('kinderen') || eis('kinderen'))) onbekend.push(d.naam!);
         if (ok) n++;
         x.hidden = !ok || n > grens;
       }
-      aantal.textContent = String(n);
+      aantal.textContent = String(n); w.querySelector('[data-aantal-knop]')!.textContent = String(n);
+      const ob = w.querySelector<HTMLElement>('[data-onbekend]')!, du = w.querySelector<HTMLAnchorElement>('[data-duel]')!;
+      ob.hidden = !onbekend.length; ob.querySelector('span')!.textContent = onbekend.join(', ');
+      du.hidden = past.length < 2 || past.length > 3; du.querySelector('span')!.textContent = String(past.length); du.href = `${f.dataset.duelpagina}?${past.slice(0, 3).map((id, i) => `${'abc'[i]}=${id}`).join('&')}`;
       const z = ['merk', 'soort', 'max', 'bereik', 'kinderen'].filter((k) => v(k)).length; teller.textContent = z ? ` (${z})` : ''; leeg.hidden = n > 0; meer.hidden = n <= grens;
     };
     const opnieuw = () => { grens = stap; toon(); };
