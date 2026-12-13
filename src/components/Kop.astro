@@ -11,7 +11,7 @@ interface Props { lang: Locale; kind?: string; resume: string; id: string; href?
 const { lang, kind, resume, id, href, tekstEerst = false } = Astro.props;
 const nl = lang === 'nl';
 ---
-<div id="outil" data-outil class="carte-outil relative -mt-12 scroll-mt-24">{tekstEerst && <Clamp text={kind ? exempleEnLigne(resume, kind, lang) : resume.replace(/<!--ex-->[\s\S]*?<!--\/ex-->/g, '')} lang={lang} id={`clamp-${id}`} sentences={2} class="mb-5" />}{kind ? <MiniSim client:load kind={kind} lang={lang} href={href} /> : <slot />}</div>
+<div id="outil" data-outil class:list={['carte-outil relative -mt-12 scroll-mt-24', !kind && 'kaal']}>{tekstEerst && <Clamp text={kind ? exempleEnLigne(resume, kind, lang) : resume.replace(/<!--ex-->[\s\S]*?<!--\/ex-->/g, '')} lang={lang} id={`clamp-${id}`} sentences={2} class="mb-5" />}{kind ? <MiniSim client:load kind={kind} lang={lang} href={href} /> : <slot />}</div>
 <p class="mt-3 text-sm text-navy-800">{nl ? 'Gratis en zonder account: we verkopen geen fiets, geen lease en geen verzekering en vragen geen naam, e-mail of telefoonnummer.' : 'Free, no account: we sell no bike, no lease and no insurance and ask for no name, email or phone number.'}</p>
 {!kind && <slot name="onder" />}
 {!tekstEerst && <Clamp text={kind ? exempleEnLigne(resume, kind, lang) : resume.replace(/<!--ex-->[\s\S]*?<!--\/ex-->/g, '')} lang={lang} id={`clamp-${id}`} sentences={2} class="mt-6 border-t border-navy-200 pt-4" />}

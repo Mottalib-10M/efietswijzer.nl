@@ -24,6 +24,7 @@ const wh = maxWh(m);
   <span class="kaart-prijs"><small>{m.aanbieding ? (nl ? 'aanbieding' : 'offer') : nl ? 'vanaf' : 'from'}</small> {formatMoney(m.prijs, 0, lang)}</span>
   <span class="kaart-cijfers"><span>{wh ? <Fragment><b>{num(wh)} Wh</b><small>{nl ? 'accu' : 'battery'}</small></Fragment> : m.bereik_max ? <Fragment><b>{num(m.bereik_max)} km</b><small>{nl ? 'bereik' : 'range'}</small></Fragment> : <small>{nl ? 'accu niet gepubliceerd' : 'battery not published'}</small>}</span><span>{m.gewicht ? <Fragment><b>{kg(Math.round(m.gewicht), lang)}</b><small>{nl ? 'gewicht' : 'weight'}</small></Fragment> : <small>{nl ? 'gewicht niet gepubliceerd' : 'weight not published'}</small>}</span></span>
   <span class="kaart-soort">{SOORTEN[m.categorie].kort[lang]}</span>
+  {vol && m.pagina && <span class="kaart-meer font-bold text-accent-600 underline">{nl ? 'Bekijk de fiche' : 'See the full page'}</span>}
   {open && (
     <details class="kaart-meer">
       <summary>{nl ? 'Alle gegevens' : 'All data'}</summary>

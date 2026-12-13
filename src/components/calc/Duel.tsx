@@ -26,9 +26,9 @@ export function KortOordeel({ ms, lang }: Omit<P, 'hrefs'>) {
 }
 export function Tabel({ ms, lang }: Omit<P, 'hrefs'>) {
   return (
-    <table className="steektabel" data-vergelijk-tabel>
+    <table className="steektabel empile" data-vergelijk-tabel>
       <thead><tr><th scope="col"><span className="sr-only">{lang === 'nl' ? 'Gegeven' : 'Item'}</span></th>{ms.map((m) => <th key={m.id} scope="col">{naam(m)}</th>)}</tr></thead>
-      <tbody>{rijen(ms, lang).map(([k, ...w]) => <tr key={k}><th scope="row">{k}</th>{w.map((x, i) => <td key={i} className={x === NP[lang] ? 'np' : undefined}>{x}</td>)}</tr>)}</tbody>
+      <tbody>{rijen(ms, lang).map(([k, ...w]) => <tr key={k}><th scope="row">{k}</th>{w.map((x, i) => <td key={i} data-label={naam(ms[i])} className={x === NP[lang] ? 'np' : undefined}>{x}</td>)}</tr>)}</tbody>
     </table>
   );
 }

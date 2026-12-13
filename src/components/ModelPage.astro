@@ -34,13 +34,13 @@ const rivalen = [...lijkt, ...MODELLEN.filter((o) => o.id !== m.id && o.categori
 const jsonLd = [webPageSchema({ name: x.h1, description: x.description, path, lang }), articleSchema({ title: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: nl ? 'Start' : 'Home', path: route('home', lang) }, { name: nl ? 'Alle modellen' : 'All models', path: overzicht }, { name: n, path }]), faqSchema(x.faqs, lang)];
 ---
 <PageLayout faqChrome title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={x.faqs} sources={[...bronPagina, ...bronnen(['anwbOnderhoud'], lang), bronFoto]} breadcrumbs={[{ label: nl ? 'Alle modellen' : 'All models', href: overzicht }, { label: n }]} hero={{ h1: x.h1, intro: x.intro }}>
-  <div class="grid items-start gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+  <div class="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
     <figure class="m-0" data-photo-modele>
       <img src={`/fotos/${m.foto.bestand}`} alt={`${n}, ${m.foto.toont[lang]}`} width="900" height="675" class="block h-auto w-full rounded-xl" loading="eager" />
       <figcaption data-chrome class="mt-1 text-xs text-navy-700">{nl ? 'Foto' : 'Photo'}: {m.foto.toont[lang]}. {m.foto.auteur}, <a href={m.foto.licentie_url} rel="license nofollow noopener" target="_blank" class="underline">{m.foto.licentie}</a>, <a href={m.foto.pagina} rel="nofollow noopener" target="_blank" class="underline">{nl ? 'bron' : 'source'}</a>.</figcaption>
     </figure>
     <div class="space-y-4">
-      <div class="cijferblok"><dl>{kern.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div>
+      <div class="cijferblok kern"><dl>{kern.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div>
       <div class="cijferblok"><dl>
         <div><dt><a href={route('elektrische-fiets-kosten', lang)} class="underline">{nl ? `Kosten per jaar bij ${H.num(X.km)} km` : `Cost a year at ${H.num(X.km)} km`}</a></dt><dd>{H.eur(k.totaal)}<small>{nl ? `waarvan ${H.eur(k.afschrijving)} waardeverlies` : `of which ${H.eur(k.afschrijving)} loss of value`}</small></dd></div>
         <div><dt><a href={route('fiets-van-de-zaak', lang)} class="underline">{nl ? 'Fiets van de zaak, ook privé' : 'Company bike, private use too'}</a></dt><dd>{H.eur(zaak.perMaand, 2)} {nl ? 'per maand' : 'a month'}<small>{nl ? `belasting bij ${H.eur(X.loon)} bruto per jaar` : `tax at ${H.eur(X.loon)} gross a year`}</small></dd></div>
