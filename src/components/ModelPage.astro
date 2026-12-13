@@ -40,7 +40,7 @@ const jsonLd = [webPageSchema({ name: x.h1, description: x.description, path, la
       <figcaption data-chrome class="mt-1 text-xs text-navy-700">{nl ? 'Foto' : 'Photo'}: {m.foto.toont[lang]}. {m.foto.auteur}, <a href={m.foto.licentie_url} rel="license nofollow noopener" target="_blank" class="underline">{m.foto.licentie}</a>, <a href={m.foto.pagina} rel="nofollow noopener" target="_blank" class="underline">{nl ? 'bron' : 'source'}</a>.</figcaption>
     </figure>
     <div class="space-y-4">
-      <form data-outil action={vergelijk} method="get" class="m-0">
+      <form data-outil action={vergelijk} method="get">
         <label for="ander-model" class="mb-1 block text-sm font-semibold text-navy-900">{nl ? 'Zet hem naast een andere fiets' : 'Set it beside another bike'}</label>
         <input type="hidden" name="a" value={m.id} />
         <div class="zoekbalk"><select id="ander-model" name="b" class="keuzelijst rounded-lg border border-navy-300 bg-white px-3 py-2.5 text-base text-navy-900">{rivalen.map((o) => <option value={o.id}>{M.naam(o)}</option>)}</select><button type="submit">{nl ? 'Vergelijk' : 'Compare'}</button></div>
@@ -52,6 +52,7 @@ const jsonLd = [webPageSchema({ name: x.h1, description: x.description, path, la
         <div><dt><a href={route('fiets-van-de-zaak', lang)} class="underline">{nl ? 'Fiets van de zaak, ook privé' : 'Company bike, private use too'}</a></dt><dd>{H.eur(zaak.perMaand, 2)} {nl ? 'per maand' : 'a month'}<small>{nl ? `belasting bij ${H.eur(X.loon)} bruto per jaar` : `tax at ${H.eur(X.loon)} gross a year`}</small></dd></div>
       </dl></div>
       </div>
+      <ul class="m-0 list-disc space-y-1 pl-5 text-navy-900">{m.kenmerken![lang].map((z) => <li>{z}</li>)}</ul>
     </div>
   </div>
   <div data-chrome><Clamp text={x.resume.replace(/<!--\/?ex-->/g, '')} lang={lang} id={`clamp-${m.id}`} sentences={2} class="mt-6 border-t border-navy-200 pt-4" /></div>

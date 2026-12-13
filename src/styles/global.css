@@ -203,6 +203,7 @@ main td[data-long] { text-align: left; }
   .duel-prijs { display: block; margin-top: 2px; font-weight: 700; white-space: nowrap; }
   .duel.drie .duel-prijs { white-space: normal; }
   .cijferblok { border: 1px solid var(--color-navy-200); border-left: 6px solid var(--color-nloranje); border-radius: 10px; padding: 16px 18px; background: var(--color-accent-50); } .cijferblok dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px 18px; margin: 0; } .cijferblok dt { font-size: 13px; color: var(--color-navy-700); font-weight: 600; } .cijferblok dd { margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--color-accent-700); line-height: 1.25; } .cijferblok dd small { display: block; font-size: 13px; font-weight: 500; color: var(--color-navy-700); }
+  main .steektabel:not(.empile) { display: table; width: 100%; }
   .cijferblok.kern dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .carte-outil.kaal { background: #fff; border: 1px solid var(--color-navy-200); border-top: 6px solid var(--color-nloranje); border-radius: .75rem; padding: 1.1rem; }
   .steektabel { width: 100%; border-collapse: collapse; font-size: 15px; } .steektabel :is(th, td) { padding: .55em .7em; border-bottom: 1px solid var(--color-navy-200); text-align: left; vertical-align: top; } .steektabel tbody th { font-weight: 500; color: var(--color-navy-700); } .steektabel .np { font-style: italic; color: var(--color-navy-600); }
