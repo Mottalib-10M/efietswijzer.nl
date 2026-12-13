@@ -36,7 +36,9 @@ const rijen = page.reeks ? REEKS.filter(page.reeks) : [];
 const hrefs = page.duel ? Object.fromEntries(MODELLEN.map((m) => [m.id, modelHref(m, lang)])) : {};
 const geschreven = page.duel && nl ? Object.fromEntries(DUELS.map((d) => [[d.a, d.b].sort().join('|'), [[model(d.a), model(d.b)].map(naam).join(' of '), route(d.id, lang)] as [string, string]])) : {};
 const merk = page.group === 'merken';
-const parts = x.body(H).split(/<!--mini:([A-Za-z0-9_]+)-->/);
+// Wat vóór <!--open--> staat, is het antwoord zelf (tabel met alle regelingen) : zichtbaar, niet opgevouwen.
+const [open, dicht] = x.body(H).includes('<!--open-->') ? x.body(H).split('<!--open-->') : ['', x.body(H)];
+const parts = dicht.split(/<!--mini:([A-Za-z0-9_]+)-->/);
 const faqs = x.faqs(H);
 const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }]), faqSchema(faqs, lang)];
 const related = page.related.filter((id) => hasRoute(id, lang)).map((id) => ({ href: route(id, lang), name: label(id, lang), description: pageById(id)?.[lang]?.card ?? (id.startsWith('duel-') ? 'Twee fietsen naast elkaar: prijs, accu en gewicht.' : 'Foto, prijs, accu en kosten per jaar.') }));
@@ -47,6 +49,7 @@ const related = page.related.filter((id) => hasRoute(id, lang)).map((id) => ({ h
       {page.duel ? <EigenDuel client:load lang={lang} start={[DUELS[0].a, DUELS[0].b]} hrefs={hrefs} geschreven={geschreven} /> : merk ? <MerkReeks rijen={rijen} model={lijst[0]} /> : g && <ModelGrid lang={lang} lijst={lijst} zoek={g === 'alle'} />}
     </Kop>
   </article>
+  {open && <section class="prose prose-slate mt-8 max-w-none" set:html={open} />}
   {!merk && rijen.length > 0 && <section class="mt-8"><h2 class="mb-1 text-2xl font-bold text-navy-900">Ook te koop, zonder foto</h2><p class="mb-3 text-navy-800">Prijzen van de eigen sites van {[...new Set(rijen.map((r) => r.merk))].join(', ')}. Van deze modellen vonden wij geen foto die wij mogen tonen.</p><MerkReeks rijen={rijen} metMerk /></section>}
   {merk && lijst.length > 0 && <section class="mt-8" data-chrome><h2 class="mb-3 text-2xl font-bold text-navy-900">Met foto in ons overzicht</h2><div class="kaarten">{lijst.map((m) => <ModelKaart m={m} lang={lang} />)}</div></section>}
   {page.mini && g && <section class="mt-8" data-chrome><h2 class="mb-3 text-2xl font-bold text-navy-900">{nl ? 'De modellen in foto’s' : 'The models in photos'}</h2><ModelGrid lang={lang} lijst={lijst} bijlage /></section>}

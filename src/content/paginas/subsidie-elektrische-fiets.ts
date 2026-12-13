@@ -44,6 +44,7 @@ export default definePage({
     body: (h) => `
 <h2>Subsidie elektrische fiets: alle regelingen op een rij</h2>
 ${tabel(h, true)}
+<!--open-->
 <h2>Eindhoven en Utrecht: alleen als er een auto weggaat</h2>
 <p>In Eindhoven moet u binnen de Ring wonen en een dieselauto met emissieklasse 4 of lager, of een benzine- of gasauto met klasse 3 of lager laten slopen. Daarvoor krijgt u ${h.eur(S(h).eindhoven_sloop)}, met een lager inkomen tot ${h.eur(S(h).eindhoven_sloop_laag)}. Tegelijk vraagt u de extra bijdrage aan voor een gewone of elektrische fiets, een bakfiets, een deelauto of het openbaar vervoer. In Utrecht is er geen aparte bijdrage voor een fiets, maar de gemeente noemt de elektrische fiets zelf als een van de alternatieven. De potten zijn niet oneindig. Vraag voor u sloopt of er nog geld is en welke papieren u nodig hebt.</p>
 <h2>Wat u leest over Rotterdam, Den Haag en Amsterdam</h2>
@@ -66,6 +67,7 @@ ${tabel(h, true)}
     body: (h) => `
 <h2>E-bike subsidy: every scheme side by side</h2>
 ${tabel(h, false)}
+<!--open-->
 <h2>Eindhoven and Utrecht: only if a car goes</h2>
 <p>In Eindhoven you must live inside the Ring and scrap a diesel car of emission class 4 or lower, or a petrol or gas car of class 3 or lower. That earns you ${h.eur(S(h).eindhoven_sloop)}, up to ${h.eur(S(h).eindhoven_sloop_laag)} on a lower income. In the same form you ask for the extra amount for a bike, electric or not, a cargo bike, a shared car or public transport. Utrecht has no separate amount for a bike, but the city itself names the electric bike as an alternative. Budgets are limited. Ask whether money is left, and which papers you need, before you scrap the car.</p>
 <h2>What you read about Rotterdam, The Hague and Amsterdam</h2>
