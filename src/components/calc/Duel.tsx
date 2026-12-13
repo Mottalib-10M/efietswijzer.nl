@@ -22,20 +22,22 @@ export function Tegenover({ ms, lang, hrefs, eager = false }: P & { eager?: bool
     : <div className="duel drie">{ms.map(fig)}</div>;
 }
 export function KortOordeel({ ms, lang }: Omit<P, 'hrefs'>) {
-  return <div className="cijferblok"><dl>{winnaars(ms, lang).map((w) => <div key={w.titel}><dt>{w.titel}</dt><dd>{w.wie}<small>{w.detail}</small></dd></div>)}</dl></div>;
+  return <div className="cijferblok oordeel"><dl>{winnaars(ms, lang).map((w) => <div key={w.titel}><dt>{w.titel}</dt><dd>{w.wie}<small>{w.detail}</small></dd></div>)}</dl></div>;
 }
+/** Symmetrisch : bij twee fietsen staat het gegeven in het midden, met een fiets aan elke kant ; op de telefoon en bij drie
+ *  fietsen staat het gecentreerd boven de waarden (.vgl in global.css). Het blijft een echte tabel voor schermlezers. */
 export function Tabel({ ms, lang }: Omit<P, 'hrefs'>) {
   return (
-    <table className="steektabel empile" data-vergelijk-tabel>
-      <thead><tr><th scope="col"><span className="sr-only">{lang === 'nl' ? 'Gegeven' : 'Item'}</span></th>{ms.map((m) => <th key={m.id} scope="col">{naam(m)}</th>)}</tr></thead>
-      <tbody>{rijen(ms, lang).map(([k, ...w]) => <tr key={k}><th scope="row">{k}</th>{w.map((x, i) => <td key={i} data-label={naam(ms[i])} className={x === NP[lang] ? 'np' : undefined}>{x}</td>)}</tr>)}</tbody>
+    <table role="table" className={`vgl ${ms.length === 3 ? 'drie' : 'twee'}`} data-vergelijk-tabel data-pas-de-fiches="">
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col"><span className="sr-only">{lang === 'nl' ? 'Gegeven' : 'Item'}</span></th>{ms.map((m) => <th key={m.id} role="columnheader" scope="col">{naam(m)}</th>)}</tr></thead>
+      <tbody role="rowgroup">{rijen(ms, lang).map(([k, ...w]) => <tr key={k} role="row"><th role="rowheader" scope="row">{k}</th>{w.map((x, i) => <td key={i} role="cell" className={x === NP[lang] ? 'np' : undefined}>{x}</td>)}</tr>)}</tbody>
     </table>
   );
 }
 export function VoorWie({ ms, lang, hrefs }: P) {
   return (
     <>
-      <ul className="m-0 list-none space-y-2 p-0">{voorWie(ms, lang).map(({ m, tekst }) => <li key={m.id}><a href={hrefs[m.id]} className="font-semibold text-accent-600 underline">{naam(m)}</a> {tekst}</li>)}</ul>
+      <ul className={`voor-wie ${ms.length === 3 ? 'drie' : ''}`}>{voorWie(ms, lang).map(({ m, tekst }) => <li key={m.id}><a href={hrefs[m.id]} className="font-semibold text-accent-600 underline">{naam(m)}</a> {tekst}</li>)}</ul>
       {zonderOordeel(ms, lang).map((z) => <p key={z} className="mt-2 text-sm text-navy-700">{z}</p>)}
     </>
   );

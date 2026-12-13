@@ -83,6 +83,7 @@ const STAP = 24;
       if (!k.querySelector('details')) return;
       const foto = k.querySelector('img')!.cloneNode() as HTMLImageElement, titel = document.createElement('h2');
       foto.sizes = '(max-width: 760px) 100vw, 720px'; foto.loading = 'eager'; foto.className = '';
+      foto.style.background = `center / cover url("${k.querySelector('img')!.currentSrc}")`; // de kleine foto staat er tot de grote geladen is
       titel.id = 'venster-naam'; titel.textContent = k.dataset.naam!;
       const delen = ['.kaart-prijs', '.kaart-cijfers', '.kaart-vergelijk', 'dl', '.kaart-bron'].map((s) => k.querySelector(s)?.cloneNode(true)).filter((x): x is Node => !!x);
       venster.querySelector('[data-inhoud]')!.replaceChildren(foto, titel, ...delen);

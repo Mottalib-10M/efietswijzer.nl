@@ -203,6 +203,14 @@ main td[data-long] { text-align: left; }
   .duel-prijs { display: block; margin-top: 2px; font-weight: 700; white-space: nowrap; }
   .duel.drie .duel-prijs { white-space: normal; }
   .cijferblok { border: 1px solid var(--color-navy-200); border-left: 6px solid var(--color-nloranje); border-radius: 10px; padding: 16px 18px; background: var(--color-accent-50); } .cijferblok dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px 18px; margin: 0; } .cijferblok dt { font-size: 13px; color: var(--color-navy-700); font-weight: 600; } .cijferblok dd { margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--color-accent-700); line-height: 1.25; } .cijferblok dd small { display: block; font-size: 13px; font-weight: 500; color: var(--color-navy-700); }
+  .duel figure { text-align: center; }
+  .cijferblok.oordeel { border-left-width: 1px; border-top: 6px solid var(--color-nloranje); border-left-color: var(--color-navy-200); text-align: center; } .cijferblok.oordeel dl { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 22px; } .cijferblok.oordeel dl > div { flex: 0 1 170px; }
+  .voor-wie { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; } .voor-wie.drie { grid-template-columns: repeat(3, minmax(0, 1fr)); } .voor-wie li { border: 1px solid var(--color-navy-200); border-radius: 10px; padding: 14px 16px; text-align: center; }
+  main table.vgl { display: block; width: 100%; max-width: 900px; margin-inline: auto; font-size: 15px; } .vgl :is(thead, tbody) { display: block; width: 100%; }
+  .vgl tr { display: grid; align-items: center; gap: 2px 16px; border-bottom: 1px solid var(--color-navy-200); padding: 10px 0; } .vgl.twee tr { grid-template-columns: repeat(3, minmax(0, 1fr)); } .vgl.drie tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  main table.vgl :is(th, td), main table.vgl td[data-long] { display: block; padding: 0; border: 0; text-align: center; background: none; overflow-wrap: anywhere; } .vgl td { font-weight: 600; } .vgl tbody th { font-weight: 500; font-size: 14px; color: var(--color-navy-700); } .vgl thead th { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 700; color: var(--color-navy-900); } .vgl td.np { font-weight: 400; font-style: italic; color: var(--color-navy-600); }
+  .vgl.twee tr > :nth-child(1) { order: 2; } .vgl.twee tr > :nth-child(2) { order: 1; } .vgl.twee tr > :nth-child(3) { order: 3; }
+  .vgl.drie tr > :first-child { grid-column: 1 / -1; } .vgl.drie thead tr > :first-child { display: none; }
   main .steektabel:not(.empile) { display: table; width: 100%; }
   .cijferblok.kern dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .carte-outil.kaal { background: #fff; border: 1px solid var(--color-navy-200); border-top: 6px solid var(--color-nloranje); border-radius: .75rem; padding: 1.1rem; }
@@ -211,6 +219,8 @@ main td[data-long] { text-align: left; }
     .kaarten, .tegels, .tegels.zes, .duos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .hulp { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 560px) {
+    .voor-wie, .voor-wie.drie { grid-template-columns: minmax(0, 1fr); }
+    main table.vgl { font-size: 14px; } .vgl tr { gap: 3px 10px; } .vgl.twee tr { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vgl.twee tr > :first-child { grid-column: 1 / -1; order: 0; } .vgl.twee thead tr > :first-child { display: none; } .vgl thead th { font-size: .95rem; } .vgl tbody th { font-size: 13px; }
     .zoekbalk { flex-wrap: wrap; } .zoekbalk select { flex: 1 0 100%; } .zoekbalk button { flex: 1; }
     .kaart { padding: 0 10px 10px; } .kaart-foto, .duo-fotos { margin-left: -10px; margin-right: -10px; margin-bottom: 8px; } .kaart-foto { width: calc(100% + 20px); }
     .kaart-naam { font-size: 1.02rem; } .kaart-cijfers { gap: 4px; } .kaart-cijfers b { font-size: 13px; } .kaart-cijfers small { font-size: 11px; }
